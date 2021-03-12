@@ -1,6 +1,6 @@
 『ゼロからの OS 自作入門』サポート WiKi です。
 
-サポートサイトの利用方法はこちら https://github.com/uchan-nos/os-from-zero
+サポートサイト全体の利用方法はこちら https://zero.osdev.jp/
 
 ## 個人ページ
 
