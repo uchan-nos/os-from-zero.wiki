@@ -114,3 +114,19 @@ Device Descriptor:
         wMaxPacketSize     0x0040  1x 64 bytes
         bInterval               0
 ```
+
+## CDC の仕様を確認する
+
+CDC の仕様書「Universal Serial Bus Class Definitions for Communications Devices」によると、各ディスクリプタの値は次のように決まっている。
+
+- デバイスディスクリプタ
+    - bDeviceClass: 2
+    - bDeviceSubClass, bDeviceProtocol: 0
+- Communication Class のインタフェースディスクリプタ
+    - bInterfaceClass: 2
+    - bInterfaceSubClass: サブクラスコード。ACM なら 2。
+    - bInterfaceProtocol: サポートするコマンド体系を表すコード。実験機器での値は 1（AT-commands V.250）
+- Data Class のインタフェースディスクリプタ
+    - bInterfaceClass: 10
+    - bInterfaceSubClass: 0
+    - bInterfaceProtocol: データフォーマットを表す（？）コード。実験機器での値は 0（規定しない）
