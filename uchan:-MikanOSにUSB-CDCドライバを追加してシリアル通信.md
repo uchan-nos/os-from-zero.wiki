@@ -117,7 +117,7 @@ Device Descriptor:
 
 ## CDC の仕様を確認する
 
-CDC の仕様書「Universal Serial Bus Class Definitions for Communications Devices」によると、各ディスクリプタの値は次のように決まっている。
+CDC の仕様書「USB Class Definitions for Communications Devices」によると、各ディスクリプタの値は次のように決まっています。
 
 - デバイスディスクリプタ
     - bDeviceClass: 2
@@ -130,3 +130,84 @@ CDC の仕様書「Universal Serial Bus Class Definitions for Communications Dev
     - bInterfaceClass: 10
     - bInterfaceSubClass: 0
     - bInterfaceProtocol: データフォーマットを表す（？）コード。実験機器での値は 0（規定しない）
+
+CDC では、インタフェースディスクリプタの後ろにファンクショナルディスクリプタ（Functional Descriptors）が並ぶ構造になっています。仕様書には「Header Functional Descriptor」や「Union Functional Descriptor」などが記載されています。lsusb の出力にある「CDC Header」や「CDC ACM」、「CDC Union」等がファンクショナルディスクリプタのようですね。ACM 独自のファンクショナルディスクリプタについては「USB Communications Class Subclass Specification for PSTN Devices」の方に規定されています。
+
+実験機器の情報から、特に重要そうな項目に関して仕様を確認してみます。今回調べる項目を抜き出して再掲します。
+
+```
+    Interface Descriptor:
+      ……
+      bInterfaceClass         2 Communications
+      bInterfaceSubClass      2 Abstract (modem)
+      bInterfaceProtocol      1 AT-commands (v.25ter)
+      ……
+      CDC Header:
+        bcdCDC               1.10
+      CDC ACM:
+        bmCapabilities       0x02
+          line coding and serial state
+      CDC Union:
+        bMasterInterface        0
+        bSlaveInterface         1 
+      CDC Call Management:
+        bmCapabilities       0x00
+        bDataInterface          1
+      Endpoint Descriptor:
+        ……
+        bEndpointAddress     0x81  EP 1 IN
+        bmAttributes            3
+          Transfer Type            Interrupt
+          Synch Type               None
+          Usage Type               Data
+        ……
+    Interface Descriptor:
+      ……
+      bInterfaceClass        10 CDC Data
+      bInterfaceSubClass      0 Unused
+      bInterfaceProtocol      0 
+      ……
+      Endpoint Descriptor:
+        ……
+        bEndpointAddress     0x02  EP 2 OUT
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        ……
+      Endpoint Descriptor:
+        ……
+        bEndpointAddress     0x82  EP 2 IN
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        ……
+```
+
+## コミュニケーションクラス
+
+実験機器には 2 つのインタフェースディスクリプタがあります。「コミュニケーションクラス」と「データクラス」です。まずはコミュニケーションクラスから調査します。
+
+コミュニケーションクラスのインタフェースディスクリプタには、サブクラスが ACM、プロトコルが AT Commands V.250 だということが記されています（lsusb の出力ではプロトコルが「v.25ter」となっていますが、CDC 仕様書にはプロトコル 1 は「AT Commands: V.250 etc」と定められています）。
+
+AT コマンドは知らなかったのですが、どうやらモデムを制御するコマンド体系だそうです。コマンド名が「AT」から始まるので「AT コマンド」というそうです。AT コマンドについては [AT コマンドの概要 - SORACOM で学ぶ AT コマンド入門](https://zenn.dev/bearmini/books/12ebf8331d6f9ea1d90d/viewer/78fdbc90b0a54e0c0a31) などが詳しそうな感じがします。RS-232C はもともとモデム（アナログ電話回線に通信データを流すための装置）を制御することに多用されていたので AT コマンドが登場するのかな？と思っていますが、真偽は不明です。
+
+さて、インタフェースディスクリプタの直後から続くファンクショナルディスクリプタを調べていきます。
+
+CDC Header は、この CDC 機器が対応している CDC リビジョン番号を表します。実験機器では 1.10 ですから、1998 年に発行された規格に準拠しますよ、という意味だと思います。2007 年に 1.2 が発行されているので、ちょっと古い規格に準拠しているな、ということが分かりました。
+
+CDC ACM は、この ACM 機器（正確には、このコンフィギュレーション）がサポートする機能を表します。ビットマップになっており、それぞれのビットが特定の機能を表します。実験機器では、ビット 1 だけが ON になっています。このビットが ON になっているので、機器は Set_Line_Coding, Set_Control_Line_State, Get_Line_Coding というリクエストと Serial_State という通知をサポートしていることが分かります。それぞれがどんな意味かは、後で調べようと思います。
+
+CDC Union は複数のインタフェース間の関係性を記述するものです。複数のインタフェースのうち 1 つは、全体の制御専用インタフェースです。これが b
+
+      CDC Union:
+        bMasterInterface        0
+        bSlaveInterface         1 
+      CDC Call Management:
+        bmCapabilities       0x00
+        bDataInterface          1
+
+
+
+TODO: Set_Line_Coding, Set_Control_Line_State, Get_Line_Coding というリクエストと Serial_State という通知について調べる
