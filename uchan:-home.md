@@ -6,3 +6,7 @@ uchan は「ゼロからの OS 自作入門」の筆者です。OS 自作が好�
 2018 年 4 月から 2021 年 3 月まで東京工業大学で助教をしていました。
 
 自作 OS「MikanOS」のソースコードは https://github.com/uchan-nos/mikanos にあります。
+
+## MikanOS 改造記事
+
+- [[MikanOS に USB CDC ドライバを追加してシリアル通信|uchan: MikanOSにUSB CDCドライバを追加してシリアル通信]]
