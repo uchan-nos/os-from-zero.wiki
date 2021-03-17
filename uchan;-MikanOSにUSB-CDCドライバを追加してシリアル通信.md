@@ -241,4 +241,112 @@ Set_Control_Line_State は制御信号を設定します。制御信号をビッ
 - sudo modprobe usbmon: usbmon モジュールをロードします。
     - モジュールをロードすると /sys/kernel/debug/usb/usbmon が生成されるはずです。
 
-これで準備完了です。後はキャプチャしたい USB 機器のバス番号を調べ、`tshark -i usbmon<バス番号> -V -x` でキャプチャをスタートします。
+これで準備完了です。後はキャプチャしたい USB 機器のバス番号を調べ、`tshark -i usbmon<バス番号>` でキャプチャをスタートします。
+
+## GtkTerm で通信テスト時のパケット
+
+パケットキャプチャを動作させた状態で、GtkTerm というシリアル通信のためのアプリを用いて、実験機器（PIC18F14K50）と通信してみました。GtkTerm を起動し、「abc」を送り、「bcd」がエコーバックされ、接続を切るまでの様子を示します。
+
+```
+$ tshark -i usbmon1
+Capturing on 'usbmon1'
+    1   0.000000         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 1]
+    2   0.000046        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 1]
+    3   0.000051         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 2]
+    4   0.000068        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 2]
+    5   0.000071         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 3]
+    6   0.000078        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 3]
+    7   0.000080         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 4]
+    8   0.000088        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 4]
+    9   0.000091         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 5]
+   10   0.000099        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 5]
+   11   0.000101         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 6]
+   12   0.000113        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 6]
+   13   0.000116         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 7]
+   14   0.000133        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 7]
+   15   0.000135         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 8]
+   16   0.000143        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 8]
+   17   0.000145         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 9]
+   18   0.000153        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 9]
+   19   0.000155         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 10]
+   20   0.000163        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 10]
+   21   0.000165         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 11]
+   22   0.000189        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 11]
+   23   0.000191         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 12]
+   24   0.000208        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 12]
+   25   0.000210         host → 1.1.1        USB 64 URB_INTERRUPT in
+   26   0.000219         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 1]
+   27   0.000237        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 1]
+   28   0.000239         host → 1.1.0        USBHUB 64 CLEAR_FEATURE Request  [Port 1: PORT_SUSPEND]
+   29   0.048176        1.1.0 → host         USBHUB 64 CLEAR_FEATURE Response [Port 1: PORT_SUSPEND]
+   30   0.048204        1.1.1 → host         USB 66 URB_INTERRUPT in
+   31   0.048209         host → 1.1.1        USB 64 URB_INTERRUPT in
+   32   0.096123         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 1]
+   33   0.096145        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 1]
+   34   0.116122         host → 1.1.0        USBHUB 64 CLEAR_FEATURE Request  [Port 1: C_PORT_SUSPEND]
+   35   0.116145        1.1.0 → host         USBHUB 64 CLEAR_FEATURE Response [Port 1: C_PORT_SUSPEND]
+   36   0.116150         host → 1.22.0       USB 64 GET STATUS Request
+   37   0.116287       1.22.0 → host         USB 66 GET STATUS Response
+   38   0.116333         host → 1.1.0        USBHUB 64 GET_STATUS Request     [Port 1]
+   39   0.116338         host → 1.22.1       USB 64 URB_INTERRUPT in
+   40   0.116351         host → 1.22.2       USB 64 URB_BULK in
+   41   0.116353        1.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 1]
+   42   0.116353         host → 1.22.2       USB 64 URB_BULK in
+   43   0.116354         host → 1.22.2       USB 64 URB_BULK in
+   44   0.116355         host → 1.22.2       USB 64 URB_BULK in
+   45   0.116355         host → 1.22.2       USB 64 URB_BULK in
+   46   0.116356         host → 1.22.2       USB 64 URB_BULK in
+   47   0.116356         host → 1.22.2       USB 64 URB_BULK in
+   48   0.116357         host → 1.22.2       USB 64 URB_BULK in
+   49   0.116358         host → 1.22.2       USB 64 URB_BULK in
+   50   0.116358         host → 1.22.2       USB 64 URB_BULK in
+   51   0.116359         host → 1.22.2       USB 64 URB_BULK in
+   52   0.116359         host → 1.22.2       USB 64 URB_BULK in
+   53   0.116360         host → 1.22.2       USB 64 URB_BULK in
+   54   0.116360         host → 1.22.2       USB 64 URB_BULK in
+   55   0.116361         host → 1.22.2       USB 64 URB_BULK in
+   56   0.116361         host → 1.22.2       USB 64 URB_BULK in
+   57   0.116369         host → 1.22.0       USB 64 URB_CONTROL out
+   58   0.116607       1.22.0 → host         USB 64 URB_CONTROL out
+   59   0.116664         host → 1.22.0       USB 71 URB_CONTROL out
+   60   0.116815       1.22.0 → host         USB 64 URB_CONTROL out
+＜ここで tshark の出力が一旦止まる。CDC の初期化プロトコルが一段落した感じ。この後「abc」を入力。＞
+   61   4.011489         host → 1.22.2       USB 65 URB_BULK out
+   62   4.011555       1.22.2 → host         USB 64 URB_BULK out
+   63   4.011615       1.22.2 → host         USB 65 URB_BULK in
+   64   4.011645         host → 1.22.2       USB 64 URB_BULK in
+   65   4.283069         host → 1.22.2       USB 65 URB_BULK out
+   66   4.283203       1.22.2 → host         USB 64 URB_BULK out
+   67   4.283249       1.22.2 → host         USB 65 URB_BULK in
+   68   4.283294         host → 1.22.2       USB 64 URB_BULK in
+   69   4.479766         host → 1.22.2       USB 65 URB_BULK out
+   70   4.479852       1.22.2 → host         USB 64 URB_BULK out
+   71   4.479898       1.22.2 → host         USB 65 URB_BULK in
+   72   4.479910         host → 1.22.2       USB 64 URB_BULK in
+＜ここで再度 tshark の出力が一旦止まる。「abc」の入力と「bcd」のエコーバックが完了したのだろう。＞
+   73   9.500228         host → 1.22.0       USB 71 URB_CONTROL out
+   74   9.500398       1.22.0 → host         USB 64 URB_CONTROL out
+   75   9.500486         host → 1.22.0       USB 64 URB_CONTROL out
+   76   9.500651       1.22.0 → host         USB 64 URB_CONTROL out
+   77   9.500741       1.22.1 → host         USB 64 URB_INTERRUPT in
+   78   9.500771       1.22.2 → host         USB 64 URB_BULK in
+   79   9.500818       1.22.2 → host         USB 64 URB_BULK in
+   80   9.500873       1.22.2 → host         USB 64 URB_BULK in
+   81   9.500915       1.22.2 → host         USB 64 URB_BULK in
+   82   9.500953       1.22.2 → host         USB 64 URB_BULK in
+   83   9.500994       1.22.2 → host         USB 64 URB_BULK in
+   84   9.501032       1.22.2 → host         USB 64 URB_BULK in
+   85   9.501074       1.22.2 → host         USB 64 URB_BULK in
+   86   9.501113       1.22.2 → host         USB 64 URB_BULK in
+   87   9.501154       1.22.2 → host         USB 64 URB_BULK in
+   88   9.501192       1.22.2 → host         USB 64 URB_BULK in
+   89   9.501234       1.22.2 → host         USB 64 URB_BULK in
+   90   9.501272       1.22.2 → host         USB 64 URB_BULK in
+   91   9.501314       1.22.2 → host         USB 64 URB_BULK in
+   92   9.501352       1.22.2 → host         USB 64 URB_BULK in
+   93   9.501394       1.22.2 → host         USB 64 URB_BULK in
+   94  11.864744         host → 1.1.0        USBHUB 64 SET_FEATURE Request    [Port 1: PORT_SUSPEND]
+   95  11.884237        1.1.0 → host         USBHUB 64 SET_FEATURE Response   [Port 1: PORT_SUSPEND]
+   96  11.904357        1.1.1 → host         USB 64 URB_INTERRUPT in
+＜ここで再度 tshark の出力が一旦止まる。GtkTerm の終了処理が完了したのだろう。＞
+```
