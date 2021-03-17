@@ -365,46 +365,7 @@ Capturing on 'usbmon1'
 
 ```
 Frame 61: 65 bytes on wire (520 bits), 65 bytes captured (520 bits) on interface 0
-    Interface id: 0 (usbmon1)
-        Interface name: usbmon1
-    Encapsulation type: USB packets with Linux header and padding (115)
-    Arrival Time: Mar 17, 2021 16:59:46.559439000 JST
-    [Time shift for this packet: 0.000000000 seconds]
-    Epoch Time: 1615967986.559439000 seconds
-    [Time delta from previous captured frame: 4.938647000 seconds]
-    [Time delta from previous displayed frame: 4.938647000 seconds]
-    [Time since reference or first frame: 5.055377000 seconds]
-    Frame Number: 61
-    Frame Length: 65 bytes (520 bits)
-    Capture Length: 65 bytes (520 bits)
-    [Frame is marked: False]
-    [Frame is ignored: False]
-    [Protocols in frame: usb]
-USB URB
-    [Source: host]
-    [Destination: 1.22.2]
-    URB id: 0xffff93ba98320c00
-    URB type: URB_SUBMIT ('S')
-    URB transfer type: URB_BULK (0x03)
-    Endpoint: 0x02, Direction: OUT
-        0... .... = Direction: OUT (0)
-        .... 0010 = Endpoint number: 2
-    Device: 22
-    URB bus id: 1
-    Device setup request: not relevant ('-')
-    Data: present (0)
-    URB sec: 1615967986
-    URB usec: 559439
-    URB status: Operation now in progress (-EINPROGRESS) (-115)
-    URB length [bytes]: 1
-    Data length [bytes]: 1
-    [bInterfaceClass: Unknown (0xffff)]
-    Unused Setup Header
-    Interval: 0
-    Start frame: 0
-    Copy of Transfer Flags: 0x00000004
-    Number of ISO descriptors: 0
-Leftover Capture Data: 61
+＜中略＞
 
 0000  00 0c 32 98 ba 93 ff ff 53 03 02 16 01 00 2d 00   ..2.....S.....-.
 0010  f2 b6 51 60 00 00 00 00 4f 89 08 00 8d ff ff ff   ..Q`....O.......
@@ -413,47 +374,7 @@ Leftover Capture Data: 61
 0040  61                                                a
 
 Frame 62: 64 bytes on wire (512 bits), 64 bytes captured (512 bits) on interface 0
-    Interface id: 0 (usbmon1)
-        Interface name: usbmon1
-    Encapsulation type: USB packets with Linux header and padding (115)
-    Arrival Time: Mar 17, 2021 16:59:46.559525000 JST
-    [Time shift for this packet: 0.000000000 seconds]
-    Epoch Time: 1615967986.559525000 seconds
-    [Time delta from previous captured frame: 0.000086000 seconds]
-    [Time delta from previous displayed frame: 0.000086000 seconds]
-    [Time since reference or first frame: 5.055463000 seconds]
-    Frame Number: 62
-    Frame Length: 64 bytes (512 bits)
-    Capture Length: 64 bytes (512 bits)
-    [Frame is marked: False]
-    [Frame is ignored: False]
-    [Protocols in frame: usb]
-USB URB
-    [Source: 1.22.2]
-    [Destination: host]
-    URB id: 0xffff93ba98320c00
-    URB type: URB_COMPLETE ('C')
-    URB transfer type: URB_BULK (0x03)
-    Endpoint: 0x02, Direction: OUT
-        0... .... = Direction: OUT (0)
-        .... 0010 = Endpoint number: 2
-    Device: 22
-    URB bus id: 1
-    Device setup request: not relevant ('-')
-    Data: not present ('>')
-    URB sec: 1615967986
-    URB usec: 559525
-    URB status: Success (0)
-    URB length [bytes]: 1
-    Data length [bytes]: 0
-    [Request in: 61]
-    [Time from request: 0.000086000 seconds]
-    [bInterfaceClass: Unknown (0xffff)]
-    Unused Setup Header
-    Interval: 0
-    Start frame: 0
-    Copy of Transfer Flags: 0x00000004
-    Number of ISO descriptors: 0
+＜中略＞
 
 0000  00 0c 32 98 ba 93 ff ff 43 03 02 16 01 00 2d 3e   ..2.....C.....->
 0010  f2 b6 51 60 00 00 00 00 a5 89 08 00 00 00 00 00   ..Q`............
@@ -461,48 +382,7 @@ USB URB
 0030  00 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00   ................
 
 Frame 63: 65 bytes on wire (520 bits), 65 bytes captured (520 bits) on interface 0
-    Interface id: 0 (usbmon1)
-        Interface name: usbmon1
-    Encapsulation type: USB packets with Linux header and padding (115)
-    Arrival Time: Mar 17, 2021 16:59:46.559723000 JST
-    [Time shift for this packet: 0.000000000 seconds]
-    Epoch Time: 1615967986.559723000 seconds
-    [Time delta from previous captured frame: 0.000198000 seconds]
-    [Time delta from previous displayed frame: 0.000198000 seconds]
-    [Time since reference or first frame: 5.055661000 seconds]
-    Frame Number: 63
-    Frame Length: 65 bytes (520 bits)
-    Capture Length: 65 bytes (520 bits)
-    [Frame is marked: False]
-    [Frame is ignored: False]
-    [Protocols in frame: usb]
-USB URB
-    [Source: 1.22.2]
-    [Destination: host]
-    URB id: 0xffff93ba6592fb40
-    URB type: URB_COMPLETE ('C')
-    URB transfer type: URB_BULK (0x03)
-    Endpoint: 0x82, Direction: IN
-        1... .... = Direction: IN (1)
-        .... 0010 = Endpoint number: 2
-    Device: 22
-    URB bus id: 1
-    Device setup request: not relevant ('-')
-    Data: present (0)
-    URB sec: 1615967986
-    URB usec: 559723
-    URB status: Success (0)
-    URB length [bytes]: 1
-    Data length [bytes]: 1
-    [Request in: 39]
-    [Time from request: 4.939425000 seconds]
-    [bInterfaceClass: Unknown (0xffff)]
-    Unused Setup Header
-    Interval: 0
-    Start frame: 0
-    Copy of Transfer Flags: 0x00000204
-    Number of ISO descriptors: 0
-Leftover Capture Data: 62
+＜中略＞
 
 0000  40 fb 92 65 ba 93 ff ff 43 03 82 16 01 00 2d 00   @..e....C.....-.
 0010  f2 b6 51 60 00 00 00 00 6b 8a 08 00 00 00 00 00   ..Q`....k.......
@@ -511,45 +391,7 @@ Leftover Capture Data: 62
 0040  62                                                b
 
 Frame 64: 64 bytes on wire (512 bits), 64 bytes captured (512 bits) on interface 0
-    Interface id: 0 (usbmon1)
-        Interface name: usbmon1
-    Encapsulation type: USB packets with Linux header and padding (115)
-    Arrival Time: Mar 17, 2021 16:59:46.559742000 JST
-    [Time shift for this packet: 0.000000000 seconds]
-    Epoch Time: 1615967986.559742000 seconds
-    [Time delta from previous captured frame: 0.000019000 seconds]
-    [Time delta from previous displayed frame: 0.000019000 seconds]
-    [Time since reference or first frame: 5.055680000 seconds]
-    Frame Number: 64
-    Frame Length: 64 bytes (512 bits)
-    Capture Length: 64 bytes (512 bits)
-    [Frame is marked: False]
-    [Frame is ignored: False]
-    [Protocols in frame: usb]
-USB URB
-    [Source: host]
-    [Destination: 1.22.2]
-    URB id: 0xffff93ba6592fb40
-    URB type: URB_SUBMIT ('S')
-    URB transfer type: URB_BULK (0x03)
-    Endpoint: 0x82, Direction: IN
-        1... .... = Direction: IN (1)
-        .... 0010 = Endpoint number: 2
-    Device: 22
-    URB bus id: 1
-    Device setup request: not relevant ('-')
-    Data: not present ('<')
-    URB sec: 1615967986
-    URB usec: 559742
-    URB status: Operation now in progress (-EINPROGRESS) (-115)
-    URB length [bytes]: 128
-    Data length [bytes]: 0
-    [bInterfaceClass: Unknown (0xffff)]
-    Unused Setup Header
-    Interval: 0
-    Start frame: 0
-    Copy of Transfer Flags: 0x00000204
-    Number of ISO descriptors: 0
+＜中略＞
 
 0000  40 fb 92 65 ba 93 ff ff 53 03 82 16 01 00 2d 3c   @..e....S.....-<
 0010  f2 b6 51 60 00 00 00 00 7e 8a 08 00 8d ff ff ff   ..Q`....~.......
