@@ -9,4 +9,4 @@ uchan は「ゼロからの OS 自作入門」の筆者です。OS 自作が好�
 
 ## MikanOS 改造記事
 
-- [[MikanOS に USB CDC ドライバを追加してシリアル通信|uchan: MikanOSにUSB CDCドライバを追加してシリアル通信]]
+- [[MikanOS に USB CDC ドライバを追加してシリアル通信|uchan; MikanOSにUSB CDCドライバを追加してシリアル通信]]
