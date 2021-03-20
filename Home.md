@@ -20,7 +20,7 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 -->
 
 - [[uchan|uchan;-home]]
-
+- [[mratassyu|mratassyu;-home]]
 ## FAQ
 
 [よくある質問と回答はこちら](https://zero.osdev.jp/faq.html)
