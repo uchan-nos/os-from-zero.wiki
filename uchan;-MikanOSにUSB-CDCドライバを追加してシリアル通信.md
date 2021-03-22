@@ -531,13 +531,9 @@ bmRequestType = 0x21 かつ bRequest = 34 = 0x22 に対応するメッセージ�
     Data Fragment: 80250000000008
 ```
 
-bmRequestType = 0x21 かつ bRequest = 32 = 0x20 は Set_Line_Coding リクエストです。このリクエストはデータを伴うため、データ部分を見てみます。
+bmRequestType = 0x21 かつ bRequest = 32 = 0x20 は Set_Line_Coding リクエストです。このリクエストは仕様で 7 バイトのデータが伴うことになっていまして、実際のリクエストにも 7 バイトのデータ（80250000000008）が付いてますね。
 
-```
-0040  80 25 00 00 00 00 08
-```
-
-これと CDC の仕様を照らし合わせると、次の通りです。一般的な設定をしていることが分かりますね。
+このデータと CDC の仕様を照らし合わせると、次のように解釈できます。一般的な設定をしていることが分かりますね。
 
 | Offset | Size | 実際の値 | 意味 |
 |--------|------|----------|------|
@@ -547,3 +543,114 @@ bmRequestType = 0x21 かつ bRequest = 32 = 0x20 は Set_Line_Coding リクエ�
 | 6      | 1    | 8        | データビット数（5, 6, 7, 8, 16） |
 
 続く URB_CONTROL は先ほどのリクエストを無事に受理したよ、という返答です。
+
+## 接続終了時の通信
+
+Frame 73 以降が接続終了時の通信です。先頭から見ていきます。
+
+最初はおなじみ Control Out 転送で、値は次の通りです。
+
+```
+    bmRequestType: 0x21
+        0... .... = Direction: Host-to-device
+        .01. .... = Type: Class (0x1)
+        ...0 0001 = Recipient: Interface (0x01)
+    bRequest: 32
+    wValue: 0x0000
+    wIndex: 0 (0x0000)
+    wLength: 7
+    Data Fragment: 00c20100000008
+```
+
+これは Set_Line_Coding リクエストです。値を解釈すると次の通りになります。
+
+| Offset | Size | 実際の値 | 意味 |
+|--------|------|----------|------|
+| 0      | 4    | 0x1c200 = 115200 | 転送速度（bits/sec） |
+| 4      | 1    | 0        | ストップビット数（0 = 1、1 = 1.5、2 = 2） |
+| 5      | 1    | 0        | パリティ（0 = 無し、1 = 奇数、2 = 偶数、3 = mark、4 = space） |
+| 6      | 1    | 8        | データビット数（5, 6, 7, 8, 16） |
+
+なぜ、接続を切断するときに 115,200bps に設定し直しているのかよく分かりませんね。続く Frame 74 はもちろんリクエストに対する返答です。
+
+Frame 75 も Control Out 転送で、値は次の通りです。
+
+```
+    bmRequestType: 0x21
+        0... .... = Direction: Host-to-device
+        .01. .... = Type: Class (0x1)
+        ...0 0001 = Recipient: Interface (0x01)
+    bRequest: 34
+    wValue: 0x0000
+    wIndex: 0 (0x0000)
+    wLength: 0
+```
+
+これは Set_Control_Line_State リクエストです。wValue = 0 なので、DTR = 0 かつ RTS = 0 ということですね。ホスト側がデータ受信できない状態になったことを意味します。まあ、これから切断しようとしているのですから、自然な設定ですね。続く Frame 76 はリクエストに対する返答です。
+
+Frame 77 は Interrupt In 転送です。通信方向が実験機器→ホストなので、これは Frame 39 の Interrupt In リクエストに対する応答ぽいです。詳細ログから URB id を確認すると、どちらも同じなので応答ということで確定です。インタラプト転送は、ホスト側から Interrupt In リクエストをかけておいて、デバイス側がデータを送りたいタイミングでリクエストに対する返答が来る、という通信のやり方です。Frame 39 以降、送るデータが無く、Frame 77 ではじめて送るデータが発生した、というわけです。
+
+Frame 78 から 16 個の Bulk In が並んでいます。これはおそらく、準備段階にある 16 個の Bulk In と関連がある気がします。準備段階での Bulk In 転送と通信方向が逆なので、もしかしたら 16 個の Bulk In に対する応答でしょうか。詳細ログで URB id を追いかけてみます。
+
+Bulk In の URB id の時系列：
+
+1.  host→1.22.2 Bulk In 要求 0xffff93ba6592fb40 = X
+2.  host→1.22.2 Bulk In 要求 0xffff93ba6592f240 = Y
+3.  host→1.22.2 Bulk In 要求 0xffff93ba6592f300 = Z
+4.  host→1.22.2 Bulk In 要求 0xffff93ba6592fc00
+5.  host→1.22.2 Bulk In 要求 0xffff93ba6592f000
+6.  host→1.22.2 Bulk In 要求 0xffff93ba6592fd80
+7.  host→1.22.2 Bulk In 要求 0xffff93ba6592f3c0
+8.  host→1.22.2 Bulk In 要求 0xffff93ba6592fcc0
+9.  host→1.22.2 Bulk In 要求 0xffff93ba6592f180
+10. host→1.22.2 Bulk In 要求 0xffff93ba6592f480
+11. host→1.22.2 Bulk In 要求 0xffff93ba6592f540
+12. host→1.22.2 Bulk In 要求 0xffff93ba973f2e40
+13. host→1.22.2 Bulk In 要求 0xffff93b8c6a0d540
+14. host→1.22.2 Bulk In 要求 0xffff93b8c6a0d000
+15. host→1.22.2 Bulk In 要求 0xffff93ba97185e40
+16. host→1.22.2 Bulk In 要求 0xffff93ba97185900
+17. host→1.22.2 Bulk Out 要求 0xffff93ba98320c00 = O（「a」の送信）
+18. 1.22.2→host Bulk Out 応答 0xffff93ba98320c00 = O
+19. 1.22.2→host Bulk In 応答 0xffff93ba6592fb40 = X（「b」の受信）
+20. host→1.22.2 Bulk In 要求 0xffff93ba6592fb40 = X
+21. host→1.22.2 Bulk Out 要求 0xffff93ba98320c00 = O（「b」の送信）
+22. 1.22.2→host Bulk Out 応答 0xffff93ba98320c00 = O
+23. 1.22.2→host Bulk In 応答 0xffff93ba6592f240 = Y（「c」の受信）
+24. host→1.22.2 Bulk In 要求 0xffff93ba6592f240 = Y
+25. host→1.22.2 Bulk Out 要求 0xffff93ba98320c00 = O（「c」の送信）
+26. 1.22.2→host Bulk Out 応答 0xffff93ba98320c00 = O
+27. 1.22.2→host Bulk In 応答 0xffff93ba6592f300 = Z（「d」の受信）
+28. host→1.22.2 Bulk In 要求 0xffff93ba6592f300 = Z
+29. 1.22.2→host Bulk In 応答 0xffff93ba6592fb40 = X
+30. 1.22.2→host Bulk In 応答 0xffff93ba6592f240 = Y
+31. 1.22.2→host Bulk In 応答 0xffff93ba6592f300 = Z
+32. 1.22.2→host Bulk In 応答 0xffff93ba6592fc00
+33. 1.22.2→host Bulk In 応答 0xffff93ba6592f000
+34. 1.22.2→host Bulk In 応答 0xffff93ba6592fd80
+35. 1.22.2→host Bulk In 応答 0xffff93ba6592f3c0
+36. 1.22.2→host Bulk In 応答 0xffff93ba6592fcc0
+37. 1.22.2→host Bulk In 応答 0xffff93ba6592f180
+38. 1.22.2→host Bulk In 応答 0xffff93ba6592f480
+39. 1.22.2→host Bulk In 応答 0xffff93ba6592f540
+40. 1.22.2→host Bulk In 応答 0xffff93ba973f2e40
+41. 1.22.2→host Bulk In 応答 0xffff93b8c6a0d540
+42. 1.22.2→host Bulk In 応答 0xffff93b8c6a0d000
+43. 1.22.2→host Bulk In 応答 0xffff93ba97185e40
+44. 1.22.2→host Bulk In 応答 0xffff93ba97185900
+
+URB id は長くて見にくいので、いくつの URB id に別名（X、Y、Z、O）を付けてみました。
+
+## バルク転送と 16 個の Bulk In の謎
+
+筆者が注目したのが「b」の受信（X）です。これは Bulk In 応答として実現されているのですが、もちろん「応答」なので、対応する「要求」が前にあるはずです。どこにあるかというと、準備段階に 16 個連続で送られた Bulk In 要求の先頭ですね。
+
+これを見ると、Bulk In も Interrupt In と同様に、まずホストが Bulk In 要求をかけておいて、デバイス側に送信待機データが発生したときに応答が返ってくる、という仕組みだと分かります。ホストは応答を受信した直後、改めて Bulk In 要求を発行しなおしていますね。
+
+次に「c」の受信（Y）を見てみます。これも同様に、準備段階で発行された Bulk In 要求に対する応答です。ホストは、この応答を受信した直後に Bulk In 要求を発行しています。
+
+ここから分かるのは、Linux のデバイスドライバは、Bulk In 要求が常に 16 個になるように調整しているということです。最初に 16 個の Bulk In 要求を出した段階では、デバイスに 16 個の使用可能な Bulk In が貯まっている状態になっています。デバイスが何らかのデータを送信したくなり、1 つの Bulk In を選んで応答します。このとき、デバイスが利用可能な Bulk In 要求は 15 個に減ります。Bulk In 応答を受信した Linux デバイスドライバは、すかさず 1 つの Bulk In 要求を出し、デバイスが使用可能な Bulk In 要求を補充します。
+
+事前に要求を出しておいて、デバイスの好きなタイミングで応答を返す、というのは Interrupt In と同じです。しかし、バルク転送は大量データ送信向けの転送モードですので、複数の Bulk In 要求を出しておく、という違いがあるようです。16 個という数が仕様で決まっているのか、Linux のデバイスドライバがたまたまその数なのかは分かりませんが、なんとなくバルク転送のやり方が分かりました！
+
+通信終了時に並ぶ 16 個の Bulk In 応答は、中身を見ると送信データが空です。これは、おそらくデバイスにたまった 16 個の Bulk In 要求に、空の応答を返しているだけだと思います。malloc で確保したメモリを free で片付ける、というのと同じような、単なるリソース解放処理だろうと思います。
