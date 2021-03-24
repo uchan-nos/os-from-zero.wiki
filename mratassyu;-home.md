@@ -1,4 +1,5 @@
-[東上☆海美☆](http:://atassyu.rosx.net/vtuber/index.html "VTuber")「
+[東上☆海美☆](http:://atassyu.rosx.net/vtuber/index.html)「
+
 手提鞄あたっしゅ(てさげかばん・あたっしゅ)、mratassyu ミスターあたっしゅ を紹介するみみ。
 - 表現の自由戦士 / ボカロ P / VTuber。
 - 元変身ヒーロー A veteran "Power Ranger"
@@ -12,4 +13,5 @@
 改造した奴を CD-R や USB メモリに書き込むことには、挫折したみみ。
 
 http://atassyu.rosx.net/cpp/os.htm
+
 」
