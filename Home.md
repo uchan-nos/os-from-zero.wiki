@@ -41,4 +41,4 @@ https://blog.tinect.jp/?p=68951
 
 | 開発環境 | 主な開発ツール | 記事へのリンク |
 |---------|---------------|---------------|
-| macOS BigSur, Intel CPU | LLVM, Nasm | [Mac で始める「ゼロからのOS自作入門」](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) |
+| macOS BigSur, Intel Mac/Apple Silicon Mac | LLVM, Nasm | [Mac で始める「ゼロからのOS自作入門」](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) |
