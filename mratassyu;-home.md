@@ -1,7 +1,8 @@
- [東上☆海美☆(とうじょう・うみみ)](http://atassyu.rosx.net/vtuber/index.html )「
+VTuber [東上☆海美☆(とうじょう・うみみ)](http://atassyu.rosx.net/vtuber/index.html )「
 
 手提鞄あたっしゅ(てさげかばん・あたっしゅ)、mratassyu ミスターあたっしゅ を紹介するみみ。
-- 表現の自由戦士 / ボカロ P / VTuber。
+- 表現の自由戦士 / ボカロ P 。
+    - 動画 up しましたみみ [超時空劇場版ねたばれリオン](https://www.nicovideo.jp/watch/sm38482790 )
 - 元変身ヒーロー A veteran "Power Ranger"
     - TV じゃなくて、商店街の駐車場とかでやる変身ヒーローショーの中の人みみ。変身ヒーローより、敵役をやるの方が多かったみみ。
 - 昭和生まれの最後の暗号資産(仮想通貨)相場師
