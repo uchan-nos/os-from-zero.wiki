@@ -25,7 +25,7 @@
     - Storage: SSD 256 GB
 
 #### 0 章 (2021/03/25)
-#### [1 章](https://twitter.com/zulinx86/status/1375073348326105099)
+#### [1 章](https://twitter.com/zulinx86/status/1375073348326105099) (2021/03/25)
 - バイナリエディタ [Hex Friend](https://hexfiend.com/) をインストール
 - 「Disk Utility」から USB を「MS-DOS (FAT)」にフォーマットし、BOOTX64.EFI をコピー
 - 実機で動作確認
