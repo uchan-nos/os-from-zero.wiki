@@ -122,7 +122,7 @@ CDC の仕様書「USB Class Definitions for Communications Devices」による�
 - デバイスディスクリプタ
     - bDeviceClass: 2
     - bDeviceSubClass, bDeviceProtocol: 0
-- Communication Class のインタフェースディスクリプタ
+- Communications Class のインタフェースディスクリプタ
     - bInterfaceClass: 2
     - bInterfaceSubClass: サブクラスコード。ACM なら 2。
     - bInterfaceProtocol: サポートするコマンド体系を表すコード。実験機器での値は 1（AT-commands V.250）
@@ -588,7 +588,7 @@ Frame 75 も Control Out 転送で、値は次の通りです。
 
 これは Set_Control_Line_State リクエストです。wValue = 0 なので、DTR = 0 かつ RTS = 0 ということですね。ホスト側がデータ受信できない状態になったことを意味します。まあ、これから切断しようとしているのですから、自然な設定ですね。続く Frame 76 はリクエストに対する返答です。
 
-Frame 77 は Interrupt In 転送です。通信方向が実験機器→ホストなので、これは Frame 39 の Interrupt In リクエストに対する応答ぽいです。詳細ログから URB id を確認すると、どちらも同じなので応答ということで確定です。インタラプト転送は、ホスト側から Interrupt In リクエストをかけておいて、デバイス側がデータを送りたいタイミングでリクエストに対する返答が来る、という通信のやり方です。Frame 39 以降、送るデータが無く、Frame 77 ではじめて送るデータが発生した、というわけです。
+Frame 77 は Interrupt In 転送です。通信方向が実験機器→ホストなので、これは Frame 39 の Interrupt In リクエストに対する応答ぽいです。詳細ログから URB id を確認すると、どちらも同じなので応答ということで確定です。インタラプト転送は、ホスト側から Interrupt In リクエストをかけておいて、デバイス側がデータを送りたいタイミングでリクエストに対する返答が来る、という通信のやり方です。Frame 39 以降、送るデータが無く、Frame 77 ではじめて応答が返ってきたというわけです。応答の中身を見るとデータは何も無いので、Interrupt In リクエストを仕掛けたものの、最後まで転送すべきデータは発生しなかった、ということでしょう。
 
 Frame 78 から 16 個の Bulk In が並んでいます。これはおそらく、準備段階にある 16 個の Bulk In と関連がある気がします。準備段階での Bulk In 転送と通信方向が逆なので、もしかしたら 16 個の Bulk In に対する応答でしょうか。詳細ログで URB id を追いかけてみます。
 
@@ -654,3 +654,44 @@ URB id は長くて見にくいので、いくつの URB id に別名（X、Y、
 事前に要求を出しておいて、デバイスの好きなタイミングで応答を返す、というのは Interrupt In と同じです。しかし、バルク転送は大量データ送信向けの転送モードですので、複数の Bulk In 要求を出しておく、という違いがあるようです。16 個という数が仕様で決まっているのか、Linux のデバイスドライバがたまたまその数なのかは分かりませんが、なんとなくバルク転送のやり方が分かりました！
 
 通信終了時に並ぶ 16 個の Bulk In 応答は、中身を見ると送信データが空です。これは、おそらくデバイスにたまった 16 個の Bulk In 要求に、空の応答を返しているだけだと思います。malloc で確保したメモリを free で片付ける、というのと同じような、単なるリソース解放処理だろうと思います。
+
+## CDC ドライバの設計
+
+ここまでの調査結果をまとめると、PIC18F14K50 で自作した実験機器は 2 つのインタフェース（Communications と Data）を持ち、文字データは Data インタフェースが持つバルクエンドポイントでやり取りされることが分かりました。Communications インタフェースが持つインタラプトエンドポイントは、今回の実験では活躍しませんでしたが、仕様では DSR と DCD の状態をホストへ通知するのに使われることになっています。
+
+ここからは、いよいよこの機器の振る舞いに対応した CDC ドライバを作成していきます。
+
+MikanOS の USB ドライバは「ゼロからの OS 自作入門」でほとんど触れていないので、多少詳しめに解説していきます。まず、変更点を考える起点として、クラスドライバを生成する関数 [`NewClassDriver()`](https://github.com/uchan-nos/mikanos/blob/59251b6d0eb76f6e21b164cae91eb28cdad55a8e/kernel/usb/device.cpp#L56) を見てみます。
+
+```cpp
+usb::ClassDriver* NewClassDriver(usb::Device* dev, const usb::InterfaceDescriptor& if_desc) {
+  if (if_desc.interface_class == 3 &&
+      if_desc.interface_sub_class == 1) {  // HID boot interface
+    if (if_desc.interface_protocol == 1) {  // keyboard
+      auto keyboard_driver = new usb::HIDKeyboardDriver{dev, if_desc.interface_number};
+      if (usb::HIDKeyboardDriver::default_observer) {
+        keyboard_driver->SubscribeKeyPush(usb::HIDKeyboardDriver::default_observer);
+      }
+      return keyboard_driver;
+    } else if (if_desc.interface_protocol == 2) {  // mouse
+      auto mouse_driver = new usb::HIDMouseDriver{dev, if_desc.interface_number};
+      if (usb::HIDMouseDriver::default_observer) {
+        mouse_driver->SubscribeMouseMove(usb::HIDMouseDriver::default_observer);
+      }
+      return mouse_driver;
+    }
+  }
+  return nullptr;
+}
+```
+
+この関数は、デバイスから得たインタフェースディスクリプタの情報を使って、適切なクラスドライバを生成します。この関数を改造して、CDC 機器だったら CDC クラス用のドライバを生成する、というのが基本的な方向性ですね。
+
+この関数を作った当時は、筆者は USB HID クラスしか詳しく知りませんでした。HID クラスでは、デバイス全体のクラスコード（bDeviceClass）は 0 になっていて、各インタフェースでクラスを指定する仕様になっています。この理由を推測すると、HID というのは他の種類の機器に付随するクラスであり得るからだと思います。例えば、USB スピーカーは全体としてはオーディオの機器と考えられますが、音量つまみは HID の機能です。ですので、デバイス全体として HID としてしまうのではなく、インタフェース単位でクラスを指定する仕様になっているんだと思います。ということで、`NewClassDriver()` はインタフェースディスクリプタだけを受け取るようになっています。
+
+一方、CDC クラスはデバイス全体のクラスコードが 2 となる仕様です。デバイスの一部の機能として CDC を含められないことを意味します。なぜこの仕様になっているのかは分かりませんが、もしかしたら、1 つの CDC デバイスは 2 つの異なるインタフェース Communications Class（bInterfaceClass = 2）と Data Class（bInterfaceClass = 10）を含むからかもしれません。2 種類のインタフェースが組み合わさって 1 つの CDC という機能を提供するため、インタフェース単位では全体的なクラスを決められません。
+
+さて、そう考えると `NewClassDriver()` は CDC クラスに関しては使えません。CDC のクラスドライバは、デバイス全体に対して 1 つのクラスドライバを作る必要があるからです。ですので、設計方針は次のようにしようと思います。
+
+- デバイスクラス（bDeviceClass）が 0 の場合、今までどおりにインタフェース毎に `NewClassDriver()` を呼び出す。
+- デバイスクラスが非 0 の場合、デバイス全体を見てクラスドライバを生成する関数（新しく作る）を呼び出す。
