@@ -15,8 +15,33 @@
 
 ### 「ゼロからのOS自作入門」読書記録
 #### 環境
-- macOS Catalina 10.15.7
+- 開発環境
+  - macOS Catalina 10.15.7
+- 実機環境
+  - [ASUS ZenBook UX310UQ](https://www.amazon.co.jp/dp/B077HLV9MN)
+    - CPU: Intel Core i5-7200U
+    - GPU: NVIDIA GeForce 940MX
+    - Memory: 8 GB (DDR4-2133)
+    - Storage: SSD 256 GB
 
 #### 0 章 (2021/03/25)
-#### 1 章
-- バイナリエディタをインストール: [Hex Friend](https://hexfiend.com/)
+#### [1 章](https://twitter.com/zulinx86/status/1375073348326105099)
+- バイナリエディタ [Hex Friend](https://hexfiend.com/) をインストール
+- 「Disk Utility」から USB を「MS-DOS (FAT)」にフォーマットし、BOOTX64.EFI をコピー
+- 実機で動作確認
+- QEMU で動作確認
+```
+$ git clone https://github.com/uchan-nos/mikanos-build.git
+$ MIKANOS=<mikanos-build へのパス>
+
+$ qemu-img create -f raw disk.img 200M
+$ hdiutil attach -nomount disk.img
+/dev/disk3     
+$ newfs_msdos /dev/disk3
+$ mkdir mount
+$ mount -t msdos /dev/disk3 mnt/
+$ mkdir -p mnt/EFI/BOOT
+$ cp BOOTX64.EFI mnt/EFI/BOOT
+$ diskutil eject disk3
+$ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS/devenv/OVMF_CODE.fd -drive if=pflash,file=$MIKANOS/devenv/OVMF_VARS.fd -hda disk.img
+```
