@@ -21,6 +21,7 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 
 - [[uchan|uchan;-home]]
 - [[mratassyu|mratassyu;-home]]
+- [[zulinx86|zulinx86;-home]]
 
 ## FAQ
 
