@@ -19,4 +19,5 @@
 自分の環境が特殊すぎるのか、USBに書き込んでもうまく動かんのでQEMUでやろうとしたら
 ```mount: ./mnt: mount failed: Operation not permitted.```
 なんてエラーが出て詰まってる。<br>
-ちなみにこちらWSL2のUbuntu 20.04環境です。
+ちなみにこちらWSL2のUbuntu 20.04環境です。<br>
+実行環境はVaio VJP111B01Nです。中に入ってるOSはCloudReady 87 Home。それとiMac (21.5-inch, Late 2009)とMacBook Air (13-inch, Mid 2011)があります。UEFI BIOSのものはね。
