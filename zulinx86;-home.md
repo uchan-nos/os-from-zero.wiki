@@ -11,6 +11,7 @@
 
 ### SNS
 - [Twitter](https://twitter.com/zulinx86)
+- [GitHub](https://github.com/zulinx86)
 
 ### 「ゼロからのOS自作入門」読書記録
 - 2021/03/25
