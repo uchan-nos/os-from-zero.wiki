@@ -6,6 +6,19 @@
 [https://sorakime.github.io/me/](https://sorakime.github.io/me/)<br>
 ちなみに、すべてHTML自分で書きました。デザインとかも。
 
+## 環境
+|||
+|:--|:--|
+|メインPC|HP Pavilion Slimline s5-135jp(YouTubeで動画作りました)|
+|CPU|Intel Core i5-3450|
+|メモリ|DDR3-1600 8GB|
+|ストレージ|HDD 500GB Windowsの起動とかが遅いのでSSDに換装したい)|
+|OS|Windows 10 Home 64bit 20H2|
+|動作確認用PC|Vaio VJP111B01N|
+|CPU|第５世代かなんかのCore i5|
+|ストレージ|128GB|
+|OS|CloudReady Home Edition 87|
+
 # ページ集
 - [進捗状況やメモ(2021/03/26)](https://github.com/uchan-nos/os-from-zero/wiki/Sorakime;-進捗状況やメモ)
 
