@@ -16,7 +16,8 @@
 ### 「ゼロからのOS自作入門」読書記録
 #### 環境
 - 開発環境
-  - macOS Catalina 10.15.7
+  - ローカル PC: macOS Catalina 10.15.7
+  - ビルド環境: Ubuntu 18.04 on EC2
 - 実機環境
   - [ASUS ZenBook UX310UQ](https://www.amazon.co.jp/dp/B077HLV9MN)
     - CPU: Intel Core i5-7200U
