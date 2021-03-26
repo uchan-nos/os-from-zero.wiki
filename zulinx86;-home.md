@@ -35,7 +35,7 @@
   - QEMU で動作確認
 ```
 $ git clone https://github.com/uchan-nos/mikanos-build.git
-$ MIKANOS=<mikanos-build へのパス>
+$ MIKANOS_BUILD=<mikanos-build へのパス>
 
 $ qemu-img create -f raw disk.img 200M
 $ hdiutil attach -nomount disk.img
@@ -46,7 +46,7 @@ $ mount -t msdos /dev/disk3 mnt/
 $ mkdir -p mnt/EFI/BOOT
 $ cp BOOTX64.EFI mnt/EFI/BOOT
 $ diskutil eject disk3
-$ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS/devenv/OVMF_CODE.fd -drive if=pflash,file=$MIKANOS/devenv/OVMF_VARS.fd -hda disk.img
+$ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_VARS.fd -hda disk.img
 ```
 - 1.9 C 言語でハローワールド
   - [Ubuntu 18.04 上に開発環境構築](https://github.com/uchan-nos/mikanos-build)
