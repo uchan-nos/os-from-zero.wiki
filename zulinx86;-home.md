@@ -29,8 +29,10 @@
 #### [1 章](https://twitter.com/zulinx86/status/1375073348326105099) (2021/03/25)
 - バイナリエディタ [Hex Friend](https://hexfiend.com/) をインストール
 - 「Disk Utility」から USB を「MS-DOS (FAT)」にフォーマットし、BOOTX64.EFI をコピー
-- 実機で動作確認
-- QEMU で動作確認
+- 1.1 ハローワールド
+  - 実機で動作確認
+- 1.4 エミュレータでのやり方
+  - QEMU で動作確認
 ```
 $ git clone https://github.com/uchan-nos/mikanos-build.git
 $ MIKANOS=<mikanos-build へのパス>
@@ -46,3 +48,8 @@ $ cp BOOTX64.EFI mnt/EFI/BOOT
 $ diskutil eject disk3
 $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS/devenv/OVMF_CODE.fd -drive if=pflash,file=$MIKANOS/devenv/OVMF_VARS.fd -hda disk.img
 ```
+- 1.9 C 言語でハローワールド
+  - [Ubuntu 18.04 上に開発環境構築](https://github.com/uchan-nos/mikanos-build)
+    - [Mac 環境でやってらっしゃる方](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) もいらっしゃいましたが、私のような初心者はとりあえず環境を合わせてやることにしました。
+  - 実機と QEMU で動作確認
+  
