@@ -17,7 +17,7 @@
 #### 環境
 - 開発環境
   - ローカル PC: macOS Catalina 10.15.7
-  - ビルド環境: Ubuntu 18.04 on EC2
+  - ビルド環境: Ubuntu 18.04 on EC2 (AMI: ami-0ef85cf6e604e5650)
 - 実機環境
   - [ASUS ZenBook UX310UQ](https://www.amazon.co.jp/dp/B077HLV9MN)
     - CPU: Intel Core i5-7200U
@@ -52,4 +52,9 @@ $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -d
   - [Ubuntu 18.04 上に開発環境構築](https://github.com/uchan-nos/mikanos-build)
     - [Mac 環境でやってらっしゃる方](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) もいらっしゃいましたが、私のような初心者はとりあえず環境を合わせてやることにしました。
   - 実機と QEMU で動作確認
-  
+
+#### [2 章](https://twitter.com/zulinx86/status/1375452418037620739)
+- EDK II による `build` 時に `No module named 'distutils.util'` エラーが出たら、python3-distutils をインストール
+```
+$ sudo apt install python3-distutils
+```
