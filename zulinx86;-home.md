@@ -53,7 +53,7 @@ $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -d
     - [Mac 環境でやってらっしゃる方](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) もいらっしゃいましたが、私のような初心者はとりあえず環境を合わせてやることにしました。
   - 実機と QEMU で動作確認
 
-#### [2 章](https://twitter.com/zulinx86/status/1375452418037620739)
+#### [2 章](https://twitter.com/zulinx86/status/1375452418037620739) (2021/03/26)
 - EDK II による `build` 時に `No module named 'distutils.util'` エラーが出たら、python3-distutils をインストール
 ```
 $ sudo apt install python3-distutils
