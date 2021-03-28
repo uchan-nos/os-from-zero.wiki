@@ -58,3 +58,6 @@ $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -d
 ```
 $ sudo apt install python3-distutils
 ```
+
+#### 3 章
+- [3.3 初めてのカーネル](https://twitter.com/zulinx86/status/1376306206168387586)
