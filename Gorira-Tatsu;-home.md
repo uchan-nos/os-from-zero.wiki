@@ -31,6 +31,9 @@ Gorira-Tatsu 13歳 Pycharm 偽りの入門書（オライリーとかの入門�
 普段はPythonを使ってコードを書いています。  
 最近だとLIKEというSNSを作っています。アイデアがあったらissueください。[コードはこちらから](https://github.com/perify/LIKE)  
 
+## 記事
+https://github.com/uchan-nos/os-from-zero/wiki/Gorira-Tatsu;-log
+
 ## おすすめの本（ただ書きたいだけ）
 ・1984年  
 ・30日でできる！OS自作入門  
