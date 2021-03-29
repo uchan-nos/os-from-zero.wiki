@@ -45,7 +45,7 @@ $ mkdir mount
 $ mount -t msdos /dev/disk3 mnt/
 $ mkdir -p mnt/EFI/BOOT
 $ cp BOOTX64.EFI mnt/EFI/BOOT
-$ diskutil eject disk3
+$ hdiutil deatch disk3
 $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_VARS.fd -hda disk.img
 ```
 - 1.9 C 言語でハローワールド
