@@ -61,3 +61,5 @@ $ sudo apt install python3-distutils
 
 #### 3 章
 - [3.3 初めてのカーネル](https://twitter.com/zulinx86/status/1376306206168387586)
+- [3.4 ブートローダからピクセルを描く](https://twitter.com/zulinx86/status/1376338866852876292)
+- [3.5 カーネルからピクセルを描く](https://twitter.com/zulinx86/status/1376346047308460034)
