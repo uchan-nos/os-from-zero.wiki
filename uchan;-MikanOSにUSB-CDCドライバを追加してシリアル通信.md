@@ -60,6 +60,12 @@ usb::ClassDriver* NewClassDriver(usb::Device* dev, const usb::InterfaceDescripto
 
 調べると、QEMU で USB デバイスをパススルーさせることができるようです。QEMU のドキュメントの [USB emulation](https://qemu.readthedocs.io/en/latest/system/usb.html) によれば、`-device usb-host,hostbus=bus,hostaddr=addr` というオプションを使えば、バス番号とデバイス番号で指定した USB デバイスをパススルーできるようです。lsusb コマンドで番号を確認したところ、実験機器はバス 1、アドレス 28 だったので、MikanOS を起動するコマンドラインは次の通りです。
 
-    $ sudo QEMU_OPTS="-device usb-host,hostbus=1,hostaddr=28" ./build.sh run
+    $ sudo -E QEMU_OPTS="-device usb-host,hostbus=1,hostaddr=28" ./build.sh run
 
-USB パススルーを使う場合は、QEMU を特権モードで起動する必要があるため、先頭に sudo を付けます。この他、必要に応じて APPS_DIR や RESOURCE_DIR といった変数を指定することもできます。これらの変数の意味は書籍を参照してください。
+USB パススルーを使う場合は、QEMU を特権モードで起動する必要があるため、先頭に sudo を付けます。sudo はデフォルトでは環境変数を引き継ぎませんが、MikanOS のビルドには CPPFLAGS などの環境変数の設定が必要なので `-E` オプションを指定して環境変数を引き継ぎます。この他、必要に応じて APPS_DIR や RESOURCE_DIR といった変数を指定することもできます。これらの変数の意味は書籍を参照してください。
+
+MikanOS からパススルーした機器を認識できることを確認するために、デバイスクラスが 0 でなかったら番号を印字するよう、USB ドライバを修正してみました。該当のコミットはこちらです。 https://github.com/uchan-nos/mikanos/commit/d968e54ac719a3c56200e9e2c3e1508d9cea6b4e
+
+このコミットを適用した MikanOS を、USB パススルーを設定した QEMU で動作させると、次のような表示になりました。CDC のデバイスクラス番号は 2 なので、正しく認識できているみたいですね。
+
+[[images/uchan/mikanos-screenshot-d968e54ac719a3c56200e9e2c3e1508d9cea6b4e.png]]
