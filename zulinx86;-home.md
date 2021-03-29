@@ -50,7 +50,7 @@ $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -d
 ```
 - 1.9 C 言語でハローワールド
   - [Ubuntu 18.04 上に開発環境構築](https://github.com/uchan-nos/mikanos-build)
-    - [Mac 環境でやってらっしゃる方](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) もいらっしゃいましたが、私のような初心者はとりあえず環境を合わせてやることにしました。
+    - [Mac 環境でやってらっしゃる方](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) もいらっしゃいましたが、私のような初心者はとりあえず環境を合わせてやることに。
   - 実機と QEMU で動作確認
 
 #### [2 章](https://twitter.com/zulinx86/status/1375452418037620739) (2021/03/26)
@@ -62,4 +62,7 @@ $ sudo apt install python3-distutils
 #### 3 章
 - [3.3 初めてのカーネル](https://twitter.com/zulinx86/status/1376306206168387586)
 - [3.4 ブートローダからピクセルを描く](https://twitter.com/zulinx86/status/1376338866852876292)
+  - 実機だと "Kernel: " の行だけじゃなく、左上の部分が大きく黒くなった。推測でしかないが、別のフレームバッファが存在していて、何らかの更新があった場合に、そのフレームバッファ全体が描画されてそう。
 - [3.5 カーネルからピクセルを描く](https://twitter.com/zulinx86/status/1376346047308460034)
+- [3.6 エラー処理をしよう](https://twitter.com/zulinx86/status/1376354478064988163)
+  - `kernel_file_size` に大きな値を入れて、わざとページ割り当てに失敗するようにして、エラー処理ができていることを確認。
