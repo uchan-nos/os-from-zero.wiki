@@ -37,4 +37,27 @@ $ git checkout osbook_day02a
 ```
 自分はどうやら成功したみたい。やったー
 
-あと、間違えてたら連絡ください。iztob1350[あっと]yahoo.co.jpにメールください。よくある感じで[あっと]は@に変えてください。スパム防止ー
+
+## 3/30(火): コマンド入力で手こずった
+やり方はわかってる。
+```bash
+$ clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
+> -fno-exceptions -fno-rtti -std=c++17 main.cpp
+```
+
+ただ、なぜかめっちゃミスる。入力で。はじめはこれだよ!
+```bash
+$ clang++ -02 -Wall -g -target=x86_64-elf -ffreestanding -mno-red-zone \
+> -fno-exceptions -fno-rtti -std=c kernel/main.cpp
+```
+あと、カレントディレクトリを移動してないせいで最後のところ`kernel/main.cpp`ってなってましたけど、これは普通にいけました。<br>
+正直、表記が
+```bash
+$ clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
+ -fno-exceptions -fno-rtti -std=c++17 main.cpp
+```
+てなってるのは読みにくいかな(´・ω・`)<br>
+どうせならもっと上に書いた感じに書いてくれたら読みやすいのになぁ。。
+
+---
+間違えてたら連絡ください。iztob1350[あっと]yahoo.co.jpにメールください。よくある感じで[あっと]は@に変えてください。スパム防止ー
