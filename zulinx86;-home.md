@@ -59,7 +59,7 @@ $ qemu-system-x86_64 -drive if=pflash,file=$MIKANOS_BUILD/devenv/OVMF_CODE.fd -d
 $ sudo apt install python3-distutils
 ```
 
-#### 3 章
+#### 3 章 (2021/03/29)
 - [3.3 初めてのカーネル](https://twitter.com/zulinx86/status/1376306206168387586)
 - [3.4 ブートローダからピクセルを描く](https://twitter.com/zulinx86/status/1376338866852876292)
   - 実機だと "Kernel: " の行だけじゃなく、左上の部分が大きく黒くなった。推測でしかないが、別のフレームバッファが存在していて、何らかの更新があった場合に、そのフレームバッファ全体が描画されてそう。
