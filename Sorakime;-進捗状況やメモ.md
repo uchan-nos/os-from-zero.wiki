@@ -41,8 +41,8 @@ $ git checkout osbook_day02a
 ## 3/30(火): コマンド入力で手こずった
 やり方はわかってる。
 ```bash
-$ clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
-> -fno-exceptions -fno-rtti -std=c++17 main.cpp
+$ clang++ -02 -Wall -g -target=x86_64-elf -ffreestanding -mno-red-zone \
+> -fno-exceptions -fno-rtti -std=c++17 -c main.cpp
 ```
 
 ただ、なぜかめっちゃミスる。入力で。はじめはこれだよ!
