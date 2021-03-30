@@ -30,8 +30,6 @@
 [ブログ](https://sorakime.theblog.me)<br>
 [note](https://note.com/Sorakime/)
 
-
-
-
+<br><br><br><br><br>
 [てーけーぶん]<br>
 あと、間違えてたら連絡ください。iztob1350[あっと]yahoo.co.jpにメールください。よくある感じで[あっと]は@に変えてください。スパム防止ー
