@@ -1,3 +1,8 @@
+作成: 2021年3月2?日<br>
+最終更新: 2021年3月30日
+
+---
+
 こんにちは、ここはSorakimeのページとなっております。<br>
 初めてゼロからOS自作に挑戦しております。Linuxは好きでいじくりまわしてるんだけども、、
 
@@ -21,7 +26,7 @@
 
 # ページ集
 - [ソースコード(ほぼ毎日ブランチ作ってます)](https://github.com/Sorakime/MikanOS_source)
-- [進捗状況やメモ(2021/03/26)](https://github.com/uchan-nos/os-from-zero/wiki/Sorakime;-進捗状況やメモ)
+- [進捗状況やメモ(2021/03/26 ~ 2021/03/30)](https://github.com/uchan-nos/os-from-zero/wiki/Sorakime;-進捗状況やメモ)
 
 ## こっちも見てね
 こっちのほうが見てほしかったり。
