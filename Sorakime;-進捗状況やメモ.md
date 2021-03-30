@@ -59,5 +59,13 @@ $ clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
 てなってるのは読みにくいかな(´・ω・`)<br>
 どうせならもっと上に書いた感じに書いてくれたら読みやすいのになぁ。。
 
+## `$HOME/edk2`で`build`できない
+シンプルな理由。<br>
+```bash
+source edksetup.sh 
+```
+これ実行してないからだったわ。環境がおかしいとかなんとか、そういう話じゃなくてよかった。。。<br>
+とりあえず[ここ](https://teratail.com/questions/210793)見てました。
+
 ---
 間違えてたら連絡ください。iztob1350[あっと]yahoo.co.jpにメールください。よくある感じで[あっと]は@に変えてください。スパム防止ー
