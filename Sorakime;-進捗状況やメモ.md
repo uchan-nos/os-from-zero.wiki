@@ -62,7 +62,7 @@ $ clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
 ## `$HOME/edk2`で`build`できない
 シンプルな理由。<br>
 ```bash
-source edksetup.sh 
+$ source edksetup.sh 
 ```
 これ実行してないからだったわ。環境がおかしいとかなんとか、そういう話じゃなくてよかった。。。<br>
 とりあえず[ここ](https://teratail.com/questions/210793)見てました。
