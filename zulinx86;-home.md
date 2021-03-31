@@ -66,3 +66,9 @@ $ sudo apt install python3-distutils
 - [3.5 カーネルからピクセルを描く](https://twitter.com/zulinx86/status/1376346047308460034)
 - [3.6 エラー処理をしよう](https://twitter.com/zulinx86/status/1376354478064988163)
   - `kernel_file_size` に大きな値を入れて、わざとページ割り当てに失敗するようにして、エラー処理ができていることを確認。
+
+#### 4 章 (2021/03/31)
+- [4.2 ピクセルを自在に描く](https://twitter.com/zulinx86/status/1376391742203686914)
+- [4.3 C++ の機能を使って書き直す](https://twitter.com/zulinx86/status/1377201569670733828)
+  - C++ のクラスと継承の復習
+  - 配置 new の勉強
