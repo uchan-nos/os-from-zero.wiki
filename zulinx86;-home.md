@@ -72,3 +72,10 @@ $ sudo apt install python3-distutils
 - [4.3 C++ の機能を使って書き直す](https://twitter.com/zulinx86/status/1377201569670733828)
   - C++ のクラスと継承の復習
   - 配置 new の勉強
+
+#### 5 章 (2021/03/31)
+- [5.1 文字を書いてみる](https://twitter.com/zulinx86/status/1377213100177326080)
+- [5.3 フォントを増やそう](https://twitter.com/zulinx86/status/1377225101234499585)
+- [5.4 文字列描画と sprintf()](https://twitter.com/zulinx86/status/1377231567479734278)
+- [5.5 コンソールクラス](https://twitter.com/zulinx86/status/1377244372622745601)
+- [5.6 printk()](https://twitter.com/zulinx86/status/1377247010185637889)
