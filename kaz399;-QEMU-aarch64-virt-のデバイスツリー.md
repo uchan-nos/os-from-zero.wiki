@@ -3,7 +3,7 @@
 qemuのオプションに`-machine dumpdb=出力ファイル名.dtb`を追加すると、dtb (Device Tree Blob) が出力されます。  
 これをdtcコマンドでdts (Device Tree Source)に変換して人間が読めるようにします。
 
-tdcコマンドはdevice-tree-compilerパッケージをインストールすると使えるようになります。
+dtcコマンドはdevice-tree-compilerパッケージをインストールすると使えるようになります。
 
 ```:bash
 apt install device-tree-compiler
