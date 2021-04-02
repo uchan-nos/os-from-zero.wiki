@@ -79,3 +79,9 @@ $ sudo apt install python3-distutils
 - [5.4 文字列描画と sprintf()](https://twitter.com/zulinx86/status/1377231567479734278)
 - [5.5 コンソールクラス](https://twitter.com/zulinx86/status/1377244372622745601)
 - [5.6 printk()](https://twitter.com/zulinx86/status/1377247010185637889)
+
+#### 6 章 (2021/04/01 ~)
+- [6.1 マウスカーソル](https://twitter.com/zulinx86/status/1377596183867129858)
+- [6.2 PCI デバイスの探索](https://twitter.com/zulinx86/status/1378064568417615872)
+- 6.4 ポーリングでマウス入力
+  - USB 関連のドライバーも理解したくて、uchan さんの [USB 3.0 ホストドライバ自作入門 - Hello uchan world - BOOTH](https://booth.pm/ja/items/1056355) を購入
