@@ -74,8 +74,45 @@ export LDFLAGS="-L$BASEDIR/lib"
 
 `gRT` を使うように改造した MikanOS を皆さんの手元でビルドするには、`$HOME/osbook` の中で `git pull` を実行し、mikanos-build を最新版にしておきましょう。
 
+## 現在時刻を取得する
+
+ここまで来れば後は簡単です。ランタイムサービスを使って現在時刻を取得し、表示するターミナルコマンドを作ってみましょう。名前は date としました。
+
+kernel/terminal.cpp:
+```c++
+#include "uefi.hpp"
+《中略》
+  } else if (strcmp(command, "date") == 0) {
+    EFI_TIME t;
+    uefi_rt->GetTime(&t, nullptr);
+    if (t.TimeZone == EFI_UNSPECIFIED_TIMEZONE) {
+      PrintToFD(*files_[1], "%d-%02d-%02d %02d:%02d:%02d\n",
+          t.Year, t.Month, t.Day, t.Hour, t.Minute, t.Second);
+    } else {
+      PrintToFD(*files_[1], "%d-%02d-%02d %02d:%02d:%02d ",
+          t.Year, t.Month, t.Day, t.Hour, t.Minute, t.Second);
+      if (t.TimeZone >= 0) {
+        PrintToFD(*files_[1], "+%02d%02d\n", t.TimeZone / 60, t.TimeZone % 60);
+      } else {
+        PrintToFD(*files_[1], "-%02d%02d\n", -t.TimeZone / 60, -t.TimeZone % 60);
+      }
+    }
+  } else if (strcmp(command, "reboot") == 0) {
+```
+
+`uefi_rt` というポインタには、`KernelMainNewStack()` の中で `gRT` の値がコピーされています。したがって、そのまま関数を呼び出せばランタイムサービスを利用できるというわけです。
+
+`GetTime()` の使い方は、詳しくは UEFI の仕様書に書いてあります。簡単に使うには、第 1 引数に `EFI_TIME` 型の変数へのポインタを指定し、第 2 引数はヌルポインタにしておきます。すると、現在時刻が第 1 引数で指定した変数へ書き込まれます。
+
+`GetTime()` がタイムゾーンをサポートしている場合、`t.TimeZone` には UTC からの時差が分単位で記録されています。タイムゾーンがサポートされていない場合は `EFI_UNSPECIFIED_TIMEZONE` という特別な値になります。筆者の QEMU ではタイムゾーンはサポートされていませんでした。
+
+QEMU で実行すると次のようになりました。時刻が（UTC で）取得できています。
+
+[[images/uchan/mikanos-screenshot-date-command.png]]
 
 ## 関連コミット
+
+最後に、この記事に関連するコミットの URL を示します。
 
 - mikanos https://github.com/uchan-nos/mikanos/commit/b3c77a6690897c26ad09563aedb232f87b96fed4
 - mikanos-build https://github.com/uchan-nos/mikanos-build/commit/9959e06c8c2a0d6e80971cbad4a5f15eb7d9bb1d
