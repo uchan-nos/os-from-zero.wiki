@@ -10,3 +10,7 @@
 ## 好きなプログラミング言語
 
 F#, Rust, Haskell, OCaml, Scala, Racket, FORTH
+
+## １日目
+
+https://twitter.com/0918nobita/status/1379291520172392448
