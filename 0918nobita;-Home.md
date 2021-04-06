@@ -1,5 +1,7 @@
 初めてゼロからのOS自作にチャレンジしています。
 
+Twitter: [@0918nobita](https://twitter.com/0918nobita)
+
 ## 趣味プログラミングでこれまで触れてきた分野
 
 - Web フロントエンド
