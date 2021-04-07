@@ -19,3 +19,10 @@ F#, Rust, Haskell, OCaml, Scala, Racket, FORTH
 Hello, world! を出力するだけの UEFI アプリケーション `BOOTX64.EFI` をバイナリエディタで手書きして作成し、実機できちんと動くことを確認した
 
 https://twitter.com/0918nobita/status/1379291520172392448
+
+## ２日目
+
+昨日作成した `main.c` (Hello, world! を出力する UEFI アプリ) を C++ に移植した
+
+https://github.com/0918nobita/osdev/blob/ca62fc2935ca43b3534e332f7ec40777f7ff5a29/main.cc
+
