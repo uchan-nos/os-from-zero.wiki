@@ -26,3 +26,6 @@ https://twitter.com/0918nobita/status/1379291520172392448
 
 https://github.com/0918nobita/osdev/blob/ca62fc2935ca43b3534e332f7ec40777f7ff5a29/main.cc
 
+ビルドやディスクイメージの作成を楽にする各種シェルスクリプトを用意した
+
+https://github.com/0918nobita/osdev/commit/0524d183482f1ffda76bf38c0d838ee530fbd342
