@@ -30,6 +30,6 @@ https://twitter.com/0918nobita/status/1379291520172392448
 
 ## ３日目
 
-現状で最新の stable 版 EDK2 と MikanLoaderPkg を自動セットアップしてくれるシェルスクリプト `setup.bash` を書いた
+今日時点で最新の stable 版 EDK2 と MikanLoaderPkg を自動セットアップしてくれるシェルスクリプト `setup.bash` を書いた
 
 https://github.com/0918nobita/osdev/blob/1da5f3c23a1156bd93b7760c287e30c8d8695a45/setup.bash
