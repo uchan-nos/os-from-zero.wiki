@@ -32,8 +32,8 @@ uchan は「ゼロからの OS 自作入門」の筆者です。OS 自作が好�
             LICENSE
             MikanLoaderPkg
             README.md
-        osbook_day02b
-        osbook_day03a
+        osbook_day02b      Git タグ osbook_day02b の内容を展開したディレクトリ
+        osbook_day03a      Git タグ osbook_day03a の内容を展開したディレクトリ
         ……
 
 シェルで mikanos ディレクトリに移動し、次のコマンドを実行すると、`../tags/osbook_dayX` にタグの内容が展開されます。
