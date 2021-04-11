@@ -81,7 +81,14 @@ $ sudo apt install python3-distutils
 - [5.6 printk()](https://twitter.com/zulinx86/status/1377247010185637889)
 
 #### 6 章 (2021/04/01 ~)
-- [6.1 マウスカーソル](https://twitter.com/zulinx86/status/1377596183867129858)
-- [6.2 PCI デバイスの探索](https://twitter.com/zulinx86/status/1378064568417615872)
+- [6.1 マウスカーソル](https://twitter.com/zulinx86/status/1377596183867129858) (2021/04/01)
+- [6.2 PCI デバイスの探索](https://twitter.com/zulinx86/status/1378064568417615872) (2021/04/01)
 - 6.4 ポーリングでマウス入力
   - USB 関連のドライバーも理解したくて、uchan さんの「[USB 3.0 ホストドライバ自作入門 - Hello uchan world - BOOTH](https://booth.pm/ja/items/1056355)」を購入
+  - [なぜか QEMU でも、実機でもマウスが動いれくれず。。。](https://twitter.com/zulinx86/status/1378530160702488581) (2021/04/04)
+  - [uchan さんがアドバイスをくださいました！](https://twitter.com/uchan_nos/status/1378950578013806594) (2021/04/05)
+
+#### 7 章 (2021/04/11)
+- [マウスが動かない問題を解決したいが、別の優先しなければいけないタスクがあり、とりあえず読み進めることにする](https://twitter.com/zulinx86/status/1381158641584119809)
+
+
