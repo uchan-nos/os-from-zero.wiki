@@ -60,9 +60,20 @@ usb::ClassDriver* NewClassDriver(usb::Device* dev, const usb::InterfaceDescripto
 
 調べると、QEMU で USB デバイスをパススルーさせることができるようです。QEMU のドキュメントの [USB emulation](https://qemu.readthedocs.io/en/latest/system/usb.html) によれば、`-device usb-host,hostbus=bus,hostaddr=addr` というオプションを使えば、バス番号とデバイス番号で指定した USB デバイスをパススルーできるようです。lsusb コマンドで番号を確認したところ、実験機器はバス 1、アドレス 28 だったので、MikanOS を起動するコマンドラインは次の通りです。
 
-    $ sudo -E QEMU_OPTS="-device usb-host,hostbus=1,hostaddr=28" ./build.sh run
+    $ QEMU_OPTS="-device usb-host,hostbus=1,hostaddr=28" ./build.sh run
 
-USB パススルーを使う場合は、QEMU を特権モードで起動する必要があるため、先頭に sudo を付けます。sudo はデフォルトでは環境変数を引き継ぎませんが、MikanOS のビルドには CPPFLAGS などの環境変数の設定が必要なので `-E` オプションを指定して環境変数を引き継ぎます。この他、必要に応じて APPS_DIR や RESOURCE_DIR といった変数を指定することもできます。これらの変数の意味は書籍を参照してください。
+ただし、初期設定のままでは USB パススルーが権限不足でエラーになります。一番簡単な回避方法は build.sh を root として実行する（上記のコマンドラインに sudo を追加する）ことです。そうすると QEMU も root で実行することになるため、権限エラーが出なくなります。しかし、コンパイル処理も root になり、生成される .o ファイルが root 所有になってしまって面倒なことになります（一般ユーザとしてビルドするときに権限不足で .o を変更できないなど）。
+
+そこで、筆者は特定の USB デバイスを一般ユーザで開けるように設定しました。Ubuntu は udev でデバイスを管理しているため、次の 1 行を /etc/udev/rules.d/10-qemu-hw-users.rules というファイルに書けば良いです（この設定は [Run qemu without root for usb passthrough?](https://bbs.archlinux.org/viewtopic.php?id=209185) を参考にしました）。
+
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", TAG+="uaccess"
+
+これをファイルに書いたら、次の 2 つのコマンドを実行します。
+
+    $ sudo udevadm control -R
+    $ sudo udevadm trigger
+
+以上で、一般ユーザが実験機器を USB パススルーできるようになりました。他の USB 機器をパススルーしたくなったら、設定を追加すれば良いですね。
 
 MikanOS からパススルーした機器を認識できることを確認するために、デバイスクラスが 0 でなかったら番号を印字するよう、USB ドライバを修正してみました。該当のコミットはこちらです。 https://github.com/uchan-nos/mikanos/commit/d968e54ac719a3c56200e9e2c3e1508d9cea6b4e
 
