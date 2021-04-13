@@ -78,6 +78,7 @@ MikanOS からパススルーした機器を認識できることを確認する
 [[images/uchan/mikanos-screenshot-lsusb-command.png]]
 
 コミットはこちらです： https://github.com/uchan-nos/mikanos/commit/e21b58981c9f08647a1e52407178582520bc156d
+QEMU に USB パススルーで接続したデバイス（ベンダ ID 04d8）がきちんと表示されていることが分かります。成功です。
 
 仕組みは xHC に接続されているデバイスを、スロット番号の順に取得し、ベンダ ID などを表示する、というものです。
 スロット番号は 1 から 255 まで有効なので、for 文で繰り返します。
