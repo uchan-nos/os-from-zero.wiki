@@ -29,3 +29,6 @@ failed: E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (
 <pre><code>sudo apt --fix-broken install　を実行</code></pre>
 
 その後、（A)のコマンドを再実行したらエラーも出ずに完了出来た。
+
+
+付録A.01,A.02はUbtuntu on VirtualBoxには不要のためスキップ
