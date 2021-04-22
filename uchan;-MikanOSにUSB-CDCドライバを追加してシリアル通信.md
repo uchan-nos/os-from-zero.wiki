@@ -99,3 +99,39 @@ QEMU に USB パススルーで接続したデバイス（ベンダ ID 04d8）�
 
 幸い、初期化の過程で取得したデバイスディスクリプタは `usb::Device` の `device_desc_` に記録されているので、それを参照するだけで大丈夫です。
 `device_desc_` を取得するメソッドがなかったので増やしました（ `DeviceDesc()` ）。
+
+## デバイス側プログラムの解析
+
+USB ドライバからデバイスへのデータ送信の方が、データ受信より作りやすいと思います。そのため、次の目標は実験機器に向けてデータを送信することとします。それを達成するためには、まず実験機器のデータ受信部の処理を学ぶのが近道だと考え、機器側のドライバの動作を解析してみました。[[USB CDC 機器側のドライバ動作解析|uchan;-USB-CDC機器側のドライバ動作解析]]
+
+## バルク送信試験コマンドの作成
+
+バルク通信を用いて、実験機器へ指定した 1 バイトを送るコマンド usbtest を作ります。機器側では 1 を受信したら LED を点灯、2 を受信したら消灯させるようにして、通信成功を確認することができます。このコマンドは [[USB CDC 機器側のドライバ動作解析|uchan;-USB-CDC機器側のドライバ動作解析]] で試行錯誤する際に作ったものですが、基本的なデータ送信を説明する良いサンプルなので、ここで説明します。
+
+[解説対象のソースコード差分を見る](https://github.com/uchan-nos/mikanos/compare/e21b58981c9f08647a1e52407178582520bc156d..f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c)
+
+まず、追加した usbtest コマンドの実装を見てみます。
+
+https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/terminal.cpp#L527-L534
+
+グローバル変数として新たに作成した `usb::cdc::driver` という変数を使って、実験機器にデータを送信します。グローバル変数として CDC ドライバを表す変数を作る方法は、あまりきれいな方法ではありません。本来なら、配列などで複数に対応できるようにしたうえで、送信対象の機器を選べるようなインタフェースにすべきでしょう。例えば `usbtest x /dev/usb0` のようにパスで指定するとか。ただ、今は USB CDC の仕様を勉強しながらドライバを書く段階なので、最もソースコードの変更が少ない方法で済ませることにしました。
+
+次に、このグローバル変数へ値を書いている部分を見ます。それは新しく作った [`NewClassDriver()`](https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/usb/device.cpp#L147) の中です。この関数は USB 機器が発見されるたびに呼び出され、適切なクラスドライバを生成します。
+
+`device_desc.device_class == 2` であれば CDC クラス用のドライバを生成します。CDC クラスは必ずコミュニケーションクラスのインタフェースを持ち、オプションとしてデータクラスのインタフェースを持ちます。`if_comm` と `if_data` はそれらのインタフェースを指すポインタです。
+
+[while 文](https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/usb/device.cpp#L116) でそれら 2 つのインタフェースを探します。CDC クラスの仕様から、インタフェースクラス値 2 がコミュニケーションクラス、10 がデータクラスに対応することが分かりますから、その通り探します。
+
+それぞれのインタフェースには 1 つ以上のエンドポイントが対応しますので、[for 文](https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/usb/device.cpp#L124) でエンドポイント記述子を取得します。エンドポイント記述子から `EndpointConfig` 構造体を作り、`ep_configs` に保存しておきましょう。`ep_configs` は、後に xHCI ドライバがエンドポイントを設定する際に利用する配列です。
+
+今は実験機器さえ動けばいいや、という試験的な実装なので、CDC クラスに特有の記述子（`HeaderDescriptor` や `ACMDescriptor` など）はすべて無視しています。幅広い CDC デバイスに対応するには、これらを適切に記録しておき、後で利用する必要があります。
+
+## CDC クラスドライバの実装
+
+グローバル変数 `usb::cdc::driver` を生成する処理を説明しました。次は CDC ドライバの中身を見ていきます。特に重要な [`SendSerial()`](https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/usb/classdriver/cdc.cpp#L42) に焦点を当てます。
+
+## Device クラスにバルク送受信機能を追加
+
+次に、やりやすそうな改造として `usb::Device` クラスにバルク送受信の機能を付けようと思います。バルク送受信はシリアル通信のデータを送受信するのに必須です。
+
+`usb::Device` クラスは現状でコントロール転送とインタラプト転送をサポートしています（[device.hpp](https://github.com/uchan-nos/mikanos/blob/a68d282796d81d161dc99b7196ac86bd6fe42f60/kernel/usb/device.hpp#L22-L27)）。ここにバルク転送を行うメソッドを加えれば良いでしょう。このクラスは `usb::xhci::Device` が継承しているため、こちらにも同様にメソッドを加える必要があります。
