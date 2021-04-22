@@ -1,0 +1,31 @@
+開発環境：Ubuntu 18.04　on VirtualBox on Windows8.1
+
+0章
+OSの役割
+1.アプリとのインターフェース（周辺機器制御）
+2.人間とのインターフェース（アプリ制御）
+3.計算資源分配（マルチタスク）
+
+1章
+バイナリファイルのソースはどこ？
+https://github.com/uchan-nos/mikanos-build/blob/master/day01/bin/hello.efi
+
+
+ビルド環境構築　https://github.com/uchan-nos/mikanos-build
+ここで詰まる
+（A)　ansible-playbook -K -i ansible_inventory ansible_provision.yml
+上記コマンド実行後、反応がないので固まったのかと思いctrl+Cで中断。再実行後、以下のようなエラー
+
+<pre><code>
+TASK [ensure development tools are at the latest version] ***********************************************************************************************************
+fatal: [localhost]: FAILED! => {"cache_update_time": 1619012387, "cache_updated": false, "changed": false, "msg": 
+"'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\"     install 'llvm-7-dev'
+ 'lld-7' 'clang-7' 'nasm' 'acpica-tools' 'uuid-dev' 'qemu-system-x86' 'qemu-utils' 'unzip' -o APT::Install-Recommends=no' 
+failed: E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).\n", "rc": 100, 
+"std　・・・（以下略）
+</code></pre>
+
+ E: Unmet dependencies. Try 'apt --fix-broken install' with no packages　とあるので、
+<pre><code>sudo apt --fix-broken install　を実行</code></pre>
+
+その後、（A)のコマンドを再実行したらエラーも出ずに完了出来た。
