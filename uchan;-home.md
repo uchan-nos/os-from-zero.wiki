@@ -16,6 +16,10 @@ uchan は「ゼロからの OS 自作入門」の筆者です。OS 自作が好�
 
 [システム開発プロジェクト応用第一 第5,6回 Gitによるバージョン管理](https://www.youtube.com/watch?v=WMIiPcgGC4Q)
 
+## その他の MikanOS 関連記事
+
+- [[GPD Micro PC で起動しない|uchan; GPD Micro PCでMikanOSが起動しない]]
+
 ## MikanOS 開発に役立つコマンド集
 
 ### mikanos リポジトリの全タグをディレクトリに展開する

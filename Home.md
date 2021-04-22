@@ -54,5 +54,5 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 |---------|---------------|---------------|
 | macOS BigSur, Intel Mac/Apple Silicon Mac | LLVM, Nasm | [Mac で始める「ゼロからのOS自作入門」](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) |
 | Docker (Windows, macOS, Linux) | | [Docker ではじめる "ゼロからのOS自作入門"](https://zenn.dev/sarisia/articles/6b57ea835344b6)<br>[sarisia/mikanos-docker: Docker Image for developing MikanOS](https://github.com/sarisia/mikanos-docker) |
-| Target:AArch64<br>WSL2 (Ubuntu 20.04) | clang, aarch64-linux-gnu-gcc, musl libc | [MikanOS を AArch64 で動かしたい（環境構築編）](https://qiita.com/kaz399/items/fc7c14738a2b11f42c16) |
+| Target:AArch64<br>WSL2 (Ubuntu 20.04) | clang, aarch64-linux-gnu-gcc, musl libc | [AArch64向けの環境構築手順](https://github.com/uchan-nos/os-from-zero/wiki/kaz399;-AArch64%E5%90%91%E3%81%91%E3%81%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%89%8B%E9%A0%86)
 | iPad + Raspberry Pi4 (headless) | （本の内容）+ VNCによる画面転送 | [パソコンを持っていない私が「ゼロからのOS自作入門」した](https://full-stuck-engineer.dev/osbook-start/) |
