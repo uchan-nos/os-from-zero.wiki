@@ -108,11 +108,21 @@ USB ドライバからデバイスへのデータ送信の方が、データ受�
 
 バルク通信を用いて、実験機器へ指定した 1 バイトを送るコマンド usbtest を作ります。機器側では 1 を受信したら LED を点灯、2 を受信したら消灯させるようにして、通信成功を確認することができます。このコマンドは [[USB CDC 機器側のドライバ動作解析|uchan;-USB-CDC機器側のドライバ動作解析]] で試行錯誤する際に作ったものですが、基本的なデータ送信を説明する良いサンプルなので、ここで説明します。
 
-[解説対象のソースコード差分を見る](https://github.com/uchan-nos/mikanos/compare/e21b58981c9f08647a1e52407178582520bc156d..f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c)
+[解説対象のソースコード差分全体を見る](https://github.com/uchan-nos/mikanos/compare/e21b58981c9f08647a1e52407178582520bc156d..f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c)
 
 まず、追加した usbtest コマンドの実装を見てみます。
 
-https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/terminal.cpp#L527-L534
+```c++
+  } else if (strcmp(command, "usbtest") == 0) {
+    if (!usb::cdc::driver) {
+      PrintToFD(*files_[2], "CDC device not exist\n");
+    } else if (first_arg && first_arg[0]) {
+      usb::cdc::driver->SendSerial(first_arg, 1);
+    } else {
+      usb::cdc::driver->SendSerial("a", 1);
+    }
+  } else if (command[0] != 0) {
+```
 
 グローバル変数として新たに作成した `usb::cdc::driver` という変数を使って、実験機器にデータを送信します。グローバル変数として CDC ドライバを表す変数を作る方法は、あまりきれいな方法ではありません。本来なら、配列などで複数に対応できるようにしたうえで、送信対象の機器を選べるようなインタフェースにすべきでしょう。例えば `usbtest x /dev/usb0` のようにパスで指定するとか。ただ、今は USB CDC の仕様を勉強しながらドライバを書く段階なので、最もソースコードの変更が少ない方法で済ませることにしました。
 
