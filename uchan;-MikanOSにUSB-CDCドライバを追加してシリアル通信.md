@@ -140,8 +140,12 @@ USB ドライバからデバイスへのデータ送信の方が、データ受�
 
 グローバル変数 `usb::cdc::driver` を生成する処理を説明しました。次は CDC ドライバの中身を見ていきます。特に重要な [`SendSerial()`](https://github.com/uchan-nos/mikanos/blob/f2d2f48eb53b24c3f815a045cc6df4bbb4d2de1c/kernel/usb/classdriver/cdc.cpp#L42) に焦点を当てます。
 
-## Device クラスにバルク送受信機能を追加
+この関数がやっているのは大きく 2 つ、Bulk Out 転送と Bulk In 転送です。まず関数に渡されたバッファを Bulk Out により送信します。すると、実験機器はデータを受信して、1/2 であれば LED4 の On/Off を制御します。次に Bulk In 転送により実験機器からデータを受信します。Bulk In で読み取ったデータは不要なのですが、実験機器が次のデータを受け取る態勢になるためには受信操作が必要です。簡単のために `new uint8_t[8]` として生成した一時的なバッファを指定していますが、これは明らかにメモリリークします。本来なら `new` で生成したバッファを、データ転送完了時に `delete` しなければなりません。あるいは、動的メモリ管理が不要な静的変数などを用いてデータの送受信をします。今回はデータ送信を単純な方法で試してみたかったので、メモリリークには目をつぶっています。（MikanOS の master ブランチにマージするまでに修正する予定です。）
 
-次に、やりやすそうな改造として `usb::Device` クラスにバルク送受信の機能を付けようと思います。バルク送受信はシリアル通信のデータを送受信するのに必須です。
+`NormalOut()` はホスト→デバイス方向の転送を行う関数です。Interrupt Out と Bulk Out のどちらにも対応しています。というより、Interrupt と Bulk はエンドポイントに紐付いた属性であり、`NormalOut()` に渡したエンドポイント番号（`ep_bulk_out_`）から一意に決まるため、関数を分ける必要はありません。ということに気付いて、既にあった `InterruptOut()` と新しく作った `BulkOut()` を統合したのです。同様に `NormalIn()` はデバイス→ホスト方向の転送を行う関数です。
 
-`usb::Device` クラスは現状でコントロール転送とインタラプト転送をサポートしています（[device.hpp](https://github.com/uchan-nos/mikanos/blob/a68d282796d81d161dc99b7196ac86bd6fe42f60/kernel/usb/device.hpp#L22-L27)）。ここにバルク転送を行うメソッドを加えれば良いでしょう。このクラスは `usb::xhci::Device` が継承しているため、こちらにも同様にメソッドを加える必要があります。
+実際は、`NormalOut()` と `NormalIn()` は転送の予約を xHC のキューに積むだけで、データ転送自体は xHC により非同期に行われます。データ転送が完了すると `Device::OnInterruptCompleted()` が呼ばれ、[その中で `CDCDriver::OnInterruptCompleted()` が呼ばれます](https://github.com/uchan-nos/mikanos/blob/a68d282796d81d161dc99b7196ac86bd6fe42f60/kernel/usb/device.cpp#L186)。`CDCDriver::OnInterruptCompleted()` の中では単にログを出すだけで、その他の処理はしていません。この中で `delete` をするようにすればメモリリークは防げるでしょう。
+
+## 今後の展望
+
+この記事はここでおしまいにする予定です。ですが、今回実装したソースコードの改良は続けて、master にマージする予定です。その頃には関数の構造などが変わっているかもしれませんが、USB 通信のエッセンスは変わらないので、この記事は依然として新しい USB クラスドライバを付け足すときの参考にはなると思います。
