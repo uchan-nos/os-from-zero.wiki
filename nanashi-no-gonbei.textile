@@ -37,3 +37,8 @@ failed: E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (
 Basin Input output System 基本的な入出力機能。OS起動前にコンピュータ内部を初期化したり、OS(ブートローダ)をストレージから読みだす機能を提供するシステム
 【UEFIとは】
 Unified Extensible Firmware Interface 統一された拡張可能なファームウェアインターフェースとよばれる標準仕様
+【PE、COFF、ELF】
+PE・・・Windows標準の実行可能ファイル形式(.exeファイルのこと)
+COFF・・・オブジェクトファイル。PE形式のファイルを作る過程の中間ファイル
+ELF・・・Linux標準の実行可能ファイル形式(オブジェクトファイルの形式としても使用できる)
+※実行可能ファイルとは・・・機械語で書かれたプログラム
