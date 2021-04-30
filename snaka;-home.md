@@ -2,6 +2,11 @@
 
 - https://github.com/snaka
 
+## 環境
+
+- 開発環境: Windows10 WSL2 (Ubuntu-20.04)
+- テスト環境: QEMU 
+
 ## 読書記録
 
 - [x] 第1章 PC の仕組みとハローワールド
