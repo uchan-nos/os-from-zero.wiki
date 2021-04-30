@@ -40,3 +40,4 @@ QEMUで動作確認
 $ ~/osbook/devenv/run_qemu.sh Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi \
   ~/workspece/mikanos/kernel/kernel.elf
 ```
+
