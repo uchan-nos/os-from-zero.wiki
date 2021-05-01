@@ -22,5 +22,8 @@ USB ドライバの構造 (「ゼロからのOS自作入門」内田公太著、
   - 部品とマザーボードを繋ぐための規格
   - USBホストコントローラである xHC 以外にも､SSD, ネットワークカード, GPU etc. が接続されている
 
+`osbook_day06b` 実行結果
+
+<img src=https://i.gyazo.com/cffec4e0cc1a5dc34485a354c60d91c2.png width=400>
 
 
