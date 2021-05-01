@@ -22,3 +22,7 @@ $ objcopy -I binary -O elf64-x86-64 -B i386:x86-64 hankaku.bin hankaku.o
      special symbols that are created by the conversion process.  These symbols are called _binary_objfile_start, _binary_objfile_end and
      _binary_objfile_size.  e.g. you can transform a picture file into an object file and then access it in your code using these symbols.
 ```
+
+`osbook_day05c` の実行結果
+
+<img src=https://i.gyazo.com/e51a07fc834edfb8ff5d93314e2521d5.png width=400>
