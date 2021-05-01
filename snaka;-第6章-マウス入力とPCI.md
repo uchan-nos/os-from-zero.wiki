@@ -34,3 +34,17 @@ USB ドライバの構造 (「ゼロからのOS自作入門」内田公太著、
 
 PCI コンフィギュレーション空間 (「ゼロからのOS自作入門」内田公太著、マイナビ出版 P.142 から引用)
 <img src=https://i.gyazo.com/e91f3a9a51c82b0ef7a766cab691968d.png width=600>
+
+
+main 関数の中で マウスイベントを処理し続ける
+
+```cpp
+# main.cpp
+
+  while (1) {
+    if (auto err = ProcessEvent(xhc)) {
+      Log(kError, "Error while ProcessEvent: %s at %s:%d\n",
+          err.Name(), err.File(), err.Line());
+    }
+  }
+```
