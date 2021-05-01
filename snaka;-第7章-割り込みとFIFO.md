@@ -15,3 +15,8 @@
 
 <img src=https://i.gyazo.com/4a20b6fa3d99bb73793be79d983b8be7.png width=500>
 
+- ビットフィールド
+  - ビット単位に名前をつけられる
+  - 型にあまり意味はなく､設定されているビット幅以上の符号なし整数を指定する
+
+<img src=https://i.gyazo.com/81df2d93c1c96047cf473aab6a0f75eb.png>
