@@ -42,6 +42,10 @@
 
 ## Tips
 
+### WSL のターミナルから Windows のクリップボードにコピー
+
+- 参照: [WSLの標準出力の内容をWindowsのクリップボードに流し込む](https://qiita.com/snaka/items/9e2bebc3bd835540ee7a)
+
 ### git diff で差分を見る
 
 ｢3.3 初めてのカーネル(`osbook_day03a`)｣ と｢3.4 ブートローダからピウセルを描く(`osbook_day03b`)｣の差分を確認したい場合以下のコマンドで確認できる｡
