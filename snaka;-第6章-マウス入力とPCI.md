@@ -26,4 +26,10 @@ USB ドライバの構造 (「ゼロからのOS自作入門」内田公太著、
 
 <img src=https://i.gyazo.com/cffec4e0cc1a5dc34485a354c60d91c2.png width=400>
 
+- MMIO
+  - Memory Mapped Input/Output
+  - メモリと同じようにアドレスを使って読み書きできるレジスタ
+  - XHC を制御するレジスタ群は MMIO となっている
+    - PIC コンフィギュレーション空間の BAR0 (Base Address Register 0) に記録されている
 
+<img src=https://i.gyazo.com/e91f3a9a51c82b0ef7a766cab691968d.png width=600>
