@@ -42,7 +42,7 @@
 
 ## Tips
 
-### WSL のターミナルから Windows のクリップボードにコピー
+### WSL から Windows のクリップボードにコピー
 
 - 参照: [WSLの標準出力の内容をWindowsのクリップボードに流し込む](https://qiita.com/snaka/items/9e2bebc3bd835540ee7a)
 
