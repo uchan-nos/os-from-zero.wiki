@@ -40,3 +40,15 @@
   - 型にあまり意味はなく､設定されているビット幅以上の符号なし整数を指定する
 
 <img src=https://i.gyazo.com/81df2d93c1c96047cf473aab6a0f75eb.png>
+
+- MSI割り込み
+  - Message Signaled Interrupts
+
+<img src=https://i.gyazo.com/ce1d574040e647623949b4a77fe69164.png width=400>
+
+- 特定のアドレス (Message Address) に対して 32 ビットの値 (Message Data) を書き込むことで割り込みを発生させる
+- Destination ID
+  - 通知する CPU コアの番号を設定する
+- Vector
+  - 割り込みベクタ番号
+
