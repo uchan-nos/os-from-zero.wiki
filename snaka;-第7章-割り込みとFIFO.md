@@ -15,6 +15,26 @@
 
 <img src=https://i.gyazo.com/4a20b6fa3d99bb73793be79d983b8be7.png width=500>
 
+- offset_low, offset_middle, offset_high
+  - 割り込みハンドラのアドレスを設定するフィールド
+  - 3つを組み合わせて64ビットアドレスとして利用する
+- segment_selector
+  - 割り込みハンドラを実行する際のコードセグメントを指定する
+- attr (ビットフィールド)
+  - type
+    - 記述子の種別
+      - `14` (Interrupt Gate) ← 通常の割り込みはコレ
+      - `15` (Trap Gate)
+  - DPL (descriptor_privilege_level)
+    - 割り込みハンドラの実行権限
+    - ほとんどのケースで `0` で良い ??
+  - IST (interrupt_stack_table)
+    - ?? 常に `0`
+  - present
+    - 記述子が有効であることを示すフラグ
+    - `1` を設定する
+
+
 - ビットフィールド
   - ビット単位に名前をつけられる
   - 型にあまり意味はなく､設定されているビット幅以上の符号なし整数を指定する
