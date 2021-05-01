@@ -30,3 +30,7 @@ $ objcopy -I binary -O elf64-x86-64 -B i386:x86-64 hankaku.bin hankaku.o
 `osbook_day05d` の実行結果
 
 <img src=https://i.gyazo.com/42cdca477bade9025b8b9b2a79f1033c.png width=400>
+
+`osbook_day05e` の実行結果
+
+<img src=https://i.gyazo.com/64ecb988ee4cd35dae9ca0c5de8b83a8.png width=400>
