@@ -13,3 +13,7 @@
 `osbook_day10d` の実行結果(描画範囲を限定することでチラツキがほとんどなくなった)
 
 [<img src=https://i.gyazo.com/e64110039f78cc381e586b37fe734220.gif width=400>](https://i.gyazo.com/e64110039f78cc381e586b37fe734220.gif)
+
+`osbook_day10f` の実行結果(ウィンドウが移動可能になった)
+
+[<img src=https://i.gyazo.com/72485b08ee1e68d6735c20805281729d.gif width=400>](https://i.gyazo.com/72485b08ee1e68d6735c20805281729d.gif)
