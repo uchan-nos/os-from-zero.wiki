@@ -156,3 +156,9 @@ index f7f50be..e214c58 100644
 ```
 
 </details>
+
+### 現在 checkout されている tag を調べる
+
+```bash
+$ git describe --tags
+```
