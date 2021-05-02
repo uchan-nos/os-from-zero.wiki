@@ -21,6 +21,8 @@
     - Mask は `1` (=割り込み不許可)
     - Timer Mode は `0` (=単発モード)
 
+[<img src=https://i.gyazo.com/2a6a9694f01dd5a1d8c51ea296e06148.png width=400>](https://i.gyazo.com/2a6a9694f01dd5a1d8c51ea296e06148.png)
+
 `osbook_day09b` の実行結果(改善前) 
 
 [<img src=https://i.gyazo.com/1420cc018910a929f3e00cf93d276a21.gif width=400>](https://i.gyazo.com/1420cc018910a929f3e00cf93d276a21.gif)
