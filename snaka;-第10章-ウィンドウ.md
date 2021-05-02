@@ -10,6 +10,6 @@
 
 [<img src=https://i.gyazo.com/b7e5a9d8882857a4b7dfdb999bb62102.gif width=400>](https://i.gyazo.com/b7e5a9d8882857a4b7dfdb999bb62102.gif)
 
-`osbook_day10d` の実行結果(チラツキがほとんどなくなった)
+`osbook_day10d` の実行結果(描画範囲を限定することでチラツキがほとんどなくなった)
 
 [<img src=https://i.gyazo.com/e64110039f78cc381e586b37fe734220.gif width=400>](https://i.gyazo.com/e64110039f78cc381e586b37fe734220.gif)
