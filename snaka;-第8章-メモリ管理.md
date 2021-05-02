@@ -24,3 +24,6 @@
   - 本書では実質的に利用されない
 - コードセグメントレジスタ
   - すべての命令は CS が指すディスクリプタの設定内容に従ってアクセス権の検査が行われる
+
+[<img src=https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png width=500>](https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png)
+
