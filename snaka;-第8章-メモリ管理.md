@@ -27,3 +27,11 @@
 
 [<img src=https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png width=500>](https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png)
 
+
+- CR3 レジスタ
+  - CPU がアドレス変換をする際に使用する PML4 (Page Map Level 4) テーブルの物理アドレスを設定する
+
+- size_t
+  > size_tは、オブジェクトのバイト数を表現できる程度に十分に大きい符号なし整数型である。
+  >
+  > [cpprefjp - C++日本語リファレンス](https://cpprefjp.github.io/reference/cstddef/size_t.html) より引用
