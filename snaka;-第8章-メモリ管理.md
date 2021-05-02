@@ -14,6 +14,8 @@
     - セグメンテーションによって CPU の動作権限を決める
   - ページテーブル
 
+ (「ゼロからのOS自作入門」内田公太著、マイナビ出版 P.xxx から引用)
+
 [<img src=https://gyazo.com/0e5feafb2b2f4bd58349d50da70533bf.png width=400>](https://gyazo.com/0e5feafb2b2f4bd58349d50da70533bf)
 
 - セグメントレジスタ
@@ -24,6 +26,8 @@
   - 本書では実質的に利用されない
 - コードセグメントレジスタ
   - すべての命令は CS が指すディスクリプタの設定内容に従ってアクセス権の検査が行われる
+
+ (「ゼロからのOS自作入門」内田公太著、マイナビ出版 P.xxx から引用)
 
 [<img src=https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png width=500>](https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png)
 
@@ -38,3 +42,5 @@
 
 `osbook_day08c` の実行結果(勝手に再起動を繰り返すが､なにか問題あるんだろうか... 🤔 )
 [<img src=https://i.gyazo.com/82f3f8efface39deee1cdc534410513b.gif width=600>](https://i.gyazo.com/82f3f8efface39deee1cdc534410513b.gif)
+
+↑ブートローダのコンパイルし直しが必要だったっぽい
