@@ -10,3 +10,4 @@
 `osbook_day09a` の実行結果(描画レイヤーの概念ができた)
 
 [<img src=https://i.gyazo.com/dd89120efd9614608991384a542d499d.png width=400>](https://i.gyazo.com/dd89120efd9614608991384a542d499d.png)
+
