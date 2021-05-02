@@ -37,4 +37,4 @@
   > [cpprefjp - C++日本語リファレンス](https://cpprefjp.github.io/reference/cstddef/size_t.html) より引用
 
 `osbook_day08c` の実行結果(勝手に再起動を繰り返すが､なにか問題あるんだろうか... 🤔 )
-[<img src=https://i.gyazo.com/82f3f8efface39deee1cdc534410513b.gif width=800>](https://i.gyazo.com/82f3f8efface39deee1cdc534410513b.gif)
+[<img src=https://i.gyazo.com/82f3f8efface39deee1cdc534410513b.gif width=600>](https://i.gyazo.com/82f3f8efface39deee1cdc534410513b.gif)
