@@ -21,10 +21,10 @@
     - Mask は `1` (=割り込み不許可)
     - Timer Mode は `0` (=単発モード)
 
-`osbook_day09b` の実行結果(最適化前) 
+`osbook_day09b` の実行結果(改善前) 
 
 [<img src=https://i.gyazo.com/1420cc018910a929f3e00cf93d276a21.gif width=400>](https://i.gyazo.com/1420cc018910a929f3e00cf93d276a21.gif)
 
-`osbook_day09c` の実行結果(memcopyで速度改善)
+`osbook_day09e` の実行結果(memcopyで速度改善)
 
-[<img src=https://i.gyazo.com/78f0814fad6a75fb0977bf3d9bcb4f43.gif width=400>](https://i.gyazo.com/78f0814fad6a75fb0977bf3d9bcb4f43.gif)
+[<img src=https://i.gyazo.com/3988206832ded3b3a35acab92aeff5de.gif width=400>](https://i.gyazo.com/3988206832ded3b3a35acab92aeff5de.gif)
