@@ -3,3 +3,15 @@
 メモリマップの表示 (`osbook_day08a` 実行結果)
 
 [<img src=https://i.gyazo.com/dcd21c92777bb6d9d8ccbcb70bf54403.png width=400>](https://i.gyazo.com/dcd21c92777bb6d9d8ccbcb70bf54403.png)
+
+- `IsAvailable() が未使用と判定しないメモリ領域`
+  - 二重否定でわかりにくい
+  - 言い換えると `IsAvailable() が使用可能と判定するメモリ領域` か
+- メモリ割当の前に UEFI 管理領域から OS 管理領域へ移動するべきデータ構造
+  - スタック領域
+    - RSP レジスタの値が指し示すアドレス
+  - GDT (Global Descriptor Table)
+    - セグメンテーションによって CPU の動作権限を決める
+  - ページテーブル
+
+[<img src=https://gyazo.com/0e5feafb2b2f4bd58349d50da70533bf.png width=400>](https://gyazo.com/0e5feafb2b2f4bd58349d50da70533bf)
