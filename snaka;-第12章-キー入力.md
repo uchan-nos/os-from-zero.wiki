@@ -12,3 +12,7 @@
 `osbook_day12e` 実行結果(テキストボックス追加)
 
 [<img src=https://i.gyazo.com/58d957a11519965d8cd14758044c1ad9.png width=400>](https://i.gyazo.com/58d957a11519965d8cd14758044c1ad9.png)
+
+`osbook_day12f` 実行結果(カーソルの実装)
+
+[<img src=https://i.gyazo.com/e1ec34b268293817378dd187171fb7ec.gif width=400>](https://i.gyazo.com/e1ec34b268293817378dd187171fb7ec.gif)
