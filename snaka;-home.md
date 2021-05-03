@@ -188,3 +188,4 @@ $ git describe --tags
 ## トラブルシュート
 
 - [[QEMU が起動しない|snaka; QEMU が起動しない]]
+- [[make が失敗する|snaka; make が失敗する]]
