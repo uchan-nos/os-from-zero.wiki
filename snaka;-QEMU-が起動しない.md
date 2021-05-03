@@ -1,3 +1,5 @@
+[[home|snaka;-home]]
+
 ## `Unable init server` と出て QEMU が起動しない
 
 ### 症状
