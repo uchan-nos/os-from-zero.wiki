@@ -184,3 +184,7 @@ index f7f50be..e214c58 100644
 ```bash
 $ git describe --tags
 ```
+
+## トラブルシュート
+
+- [[QEMU が起動しない|snaka; QEMU が起動しない]]
