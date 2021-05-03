@@ -30,4 +30,3 @@
 
 [<img src=https://i.gyazo.com/db85d2fa42febc4aee7fecd73695b31b.png width=400>](https://i.gyazo.com/db85d2fa42febc4aee7fecd73695b31b.png)
 
-[<img src=https://i.gyazo.com/fefe463196311d4649e9a29530a291ba.png width=500>](https://i.gyazo.com/fefe463196311d4649e9a29530a291ba.png)
