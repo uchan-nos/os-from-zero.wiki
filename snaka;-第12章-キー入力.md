@@ -8,3 +8,7 @@
 `osbook_day12d` 実行結果(シフトキーに対応)
 
 [<img src=https://i.gyazo.com/0ab030a1c714a1eca1cb87b7d312a9f7.png width=400>](https://i.gyazo.com/0ab030a1c714a1eca1cb87b7d312a9f7.png)
+
+`osbook_day12e` 実行結果(テキストボックス追加)
+
+[<img src=https://i.gyazo.com/58d957a11519965d8cd14758044c1ad9.png width=400>](https://i.gyazo.com/58d957a11519965d8cd14758044c1ad9.png)
