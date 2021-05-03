@@ -27,7 +27,25 @@
 
 - [x] 第1章 PC の仕組みとハローワールド
 - [x] [[第2章 EDKⅡ 入門とメモリマップ|snaka; 第2章 EDKⅡ 入門とメモリマップ]]
+  - <details>
+    ビルド
+
+    ```
+    $ cd ~/edk2
+    $ source edksetup.sh
+    $ build
+    ```
+
+    実行
+    ```
+    $ ~/osbook/devenv/run_qemu.sh Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi   ~/workspece/mikanos/kernel/kernel.elf
+    ```
+
+    </details>
 - [x] [[第3章 画面表示の練習とブートローダ|snaka; 第3章 画面表示の練習とブートローダ]]
+  ```
+  $ cd ~/ 
+  ```
 - [x] [[第4章 ピクセル描画とmake入門|snaka; 第4章 ピクセル描画とmake入門|]]
 - [x] [[第5章 文字表示とコンソールクラス|snaka; 第5章 文字表示とコンソールクラス]]
 - [x] [[第6章 マウス入力とPCI|snaka; 第6章 マウス入力とPCI]]
