@@ -86,3 +86,6 @@ EFI_FILE_PROTOCOL** ptr_ptr = &memmap_file;
 root_dir->Open(
   `root_dir, ptr_ptr, 
 ```
+3章
+
+[QEMUモニタの使い方](https://en.wikibooks.org/wiki/QEMU/Monitor)
