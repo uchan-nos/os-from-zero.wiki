@@ -32,7 +32,7 @@
 [<img src=https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png width=500>](https://i.gyazo.com/07fe668485f3984c77d7b60a33f32bbd.png)
 
 
-- CR3 レジスタ
+- <a id="C3">CR3 レジスタ</a>
   - CPU がアドレス変換をする際に使用する PML4 (Page Map Level 4) テーブルの物理アドレスを設定する
 
 - size_t
