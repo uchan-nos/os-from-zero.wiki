@@ -1,6 +1,7 @@
 ## 自己紹介
 
-- https://github.com/snaka
+- [Twitter (snaka)](https://twitter.com/snaka)
+- [Github (snaka)](https://github.com/snaka)
 
 ## 環境
 
