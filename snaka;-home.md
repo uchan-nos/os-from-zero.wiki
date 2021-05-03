@@ -16,12 +16,21 @@
 
 ### X Server 起動
 
+<details>
+
+XLaunch を実行
+
 <img src=https://i.gyazo.com/b150ad26165266c04180827aca9c5aae.png width=400>
+
+"start no client" を選択
 
 <img src=https://i.gyazo.com/dee4957b7ea04fac6961be46b31047c8.png width=400>
 
+"Disable access control" を選択
+
 <img src=https://i.gyazo.com/2606000be5ec24c3c9c768dffc8b3b69.png width=400>
 
+</details>
 
 ## 読書記録
 
