@@ -7,6 +7,22 @@
 - 開発環境: Windows10 WSL2 (Ubuntu-20.04)
 - テスト環境: QEMU 
 
+## 準備
+
+前提
+
+- WSL2 の環境は用意済み
+- X Server (VcXsrv) インストール済み
+
+### X Server 起動
+
+<img src=https://i.gyazo.com/b150ad26165266c04180827aca9c5aae.png width=400>
+
+<img src=https://i.gyazo.com/dee4957b7ea04fac6961be46b31047c8.png width=400>
+
+<img src=https://i.gyazo.com/2606000be5ec24c3c9c768dffc8b3b69.png width=400>
+
+
 ## 読書記録
 
 - [x] 第1章 PC の仕組みとハローワールド
