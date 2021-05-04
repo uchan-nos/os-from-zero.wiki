@@ -86,7 +86,7 @@ EFI_FILE_PROTOCOL** ptr_ptr = &memmap_file;
 root_dir->Open(
   `root_dir, ptr_ptr, 
 ```
-3章
+### 3章
 
 [QEMUモニタの使い方](https://en.wikibooks.org/wiki/QEMU/Monitor)
 
@@ -95,4 +95,14 @@ P73
 `clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \`
  `-fno-exceptions -fno-rtti -std=c++17 -c main.cpp`
 
--O2 はオーツーであってゼロツーではないことに注意
+-O2 はオーツーであってゼロツーではないことに注意  
+  
+  
+```
+[16:00:34 edk2 $]build
+```
+を実行する前には、
+```
+source edksetup.sh
+```
+を実行してbuildのパスを通しておくこと。
