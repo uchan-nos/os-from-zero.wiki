@@ -92,8 +92,10 @@ root_dir->Open(
 
 
 P73
-`clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \`
- `-fno-exceptions -fno-rtti -std=c++17 -c main.cpp`
+```
+clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
+ -fno-exceptions -fno-rtti -std=c++17 -c main.cpp
+```
 
 -O2 はオーツーであってゼロツーではないことに注意  
   
