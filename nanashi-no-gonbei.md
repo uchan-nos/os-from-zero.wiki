@@ -120,3 +120,5 @@ ld.lld $LDFLAGS --entry KernelMain -z norelro --image-base 0x100000 --static -o 
 build
 osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi workspace/mikanos/kernel/kernel.elf
 ```
+
+kernelの実行ファイルを作成し、ブートローダーをビルド後、QEMUを実行している。
