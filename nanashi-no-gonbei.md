@@ -108,3 +108,8 @@ clang++ -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
 source edksetup.sh
 ```
 を実行してbuildのパスを通しておくこと。
+
+QEMU実行
+```
+[20:36:33 ~ $]osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.ef
+```
