@@ -10,6 +10,7 @@
 
 ```
 $ source ~/.profile
+$ source ~/osbook/devenv/buildenv.sh
 $ cd ~/workspace/mikanos
 
 # カーネルとアプリケーションの make と QEMU の起動まで
