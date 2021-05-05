@@ -111,7 +111,7 @@ source edksetup.sh
 
 QEMU実行
 ```
-[20:36:33 ~ $]osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.ef
+[20:36:33 ~ $]osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi
 ```
 #### 3-5 カーネルからピクセルを描く（ビルド～QEMU実行）
 ```
