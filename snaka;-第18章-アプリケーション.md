@@ -16,3 +16,7 @@ $ cd ~/workspace/mikanos
 # カーネルとアプリケーションの make と QEMU の起動まで
 $ ./build.sh run
 ```
+
+`osbook_day18c` の実行結果(C++で実装した逆ポーランド記法電卓が動くようになった)
+
+[<img src=https://i.gyazo.com/e5b9d677ce2a123c9da2e2b07122517f.png width=400>](https://i.gyazo.com/e5b9d677ce2a123c9da2e2b07122517f.png)
