@@ -38,9 +38,10 @@ XLaunch を実行
 - [x] 第1章 PC の仕組みとハローワールド
 - [x] [[第2章 EDKⅡ 入門とメモリマップ|snaka; 第2章 EDKⅡ 入門とメモリマップ]]
   - <details>
+
     ブートローダのビルド
 
-    ```
+    ```bash
     $ cd ~/edk2
     $ source ~/.profile
     $ source edksetup.sh
@@ -48,7 +49,7 @@ XLaunch を実行
     ```
 
     QEMU で実行
-    ```
+    ```bash
     $ ~/osbook/devenv/run_qemu.sh Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi   ~/workspece/mikanos/kernel/kernel.elf
     ```
 
@@ -57,7 +58,7 @@ XLaunch を実行
   - <details>
 
     kernel のビルド
-    ```
+    ```bash
     $ cd ~/workspace/mikanos/kernel
     $ source ~/osbook/devenv/buildenv.sh
     $ make
@@ -84,8 +85,7 @@ XLaunch を実行
 - [x] [[第18章 アプリケーション|snaka; 第18章 アプリケーション]]
   - <details>
 
-    ビルド&実行方法
-
+    kernel とアプリケーションをまとめてビルドし､その結果を QEMU で実行する方法
     ```bash
     $ source ~/.profile
     $ source ~/osbook/devenv/buildenv.sh
