@@ -9,3 +9,7 @@
 `osbook_day16b` の実行結果(echoコマンドが実装された)
 
 [<img src=https://i.gyazo.com/964743a6437645148771af2ec9c2d45d.png width=400>](https://i.gyazo.com/964743a6437645148771af2ec9c2d45d.png)
+
+## 参考文献
+
+- [Universal Serial Bus HID Usage Tables Version 1.12](https://www.usb.org/sites/default/files/hut1_21_0.pdf)
