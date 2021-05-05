@@ -26,6 +26,10 @@ FATファイルシステムに関する基本情報
 
 [<img src=https://i.gyazo.com/5a45e23f42edaa3703c6e95210c1c162.png width=400>](https://i.gyazo.com/5a45e23f42edaa3703c6e95210c1c162.png)
 
+`osbook_day17b` 実行結果(ls コマンドが動くようになった)
+
+[<img src=https://i.gyazo.com/fc41855021c75b21db67f40685b9ca84.png width=400>](https://i.gyazo.com/fc41855021c75b21db67f40685b9ca84.png)
+
 ## 参考文献
 
 - 参考文献[15] Microsoft Extensible Firmware Initiative FAT32 File System Specification
