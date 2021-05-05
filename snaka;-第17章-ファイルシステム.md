@@ -22,7 +22,9 @@ FATファイルシステムに関する基本情報
   - いくつかのブロックをまとめたもの
   - FAT はクラスタを基本単位として管理する
 
+`osbook_day17a` 実行結果
 
+[<img src=https://i.gyazo.com/5a45e23f42edaa3703c6e95210c1c162.png width=400>](https://i.gyazo.com/5a45e23f42edaa3703c6e95210c1c162.png)
 
 ## 参考文献
 
