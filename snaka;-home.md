@@ -82,6 +82,20 @@ XLaunch を実行
 - [x] [[第16章 コマンド|snaka; 第16章 コマンド]]
 - [x] [[第17章 ファイルシステム|snaka; 第17章 ファイルシステム]]
 - [x] [[第18章 アプリケーション|snaka; 第18章 アプリケーション]]
+  - <details>
+
+    ビルド&実行方法
+
+    ```bash
+    $ source ~/.profile
+    $ source ~/osbook/devenv/buildenv.sh
+    $ cd ~/workspace/mikanos
+    
+    # カーネルとアプリケーションの make と QEMU の起動まで
+    $ ./build.sh run
+    ```
+
+    </details>
 - [ ] [[第19章 ページング|snaka; 第19章 ページング]]
 - [ ] [[第20章 システムコール|snaka; 第20章 システムコール]]
 - [ ] 第21章
