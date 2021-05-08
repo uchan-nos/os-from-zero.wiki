@@ -10,3 +10,19 @@
 # Links
 [Twitter](https://twitter.com/Unk_nowned)<br>
 [はりぼて改造したやつ(いろいろあってビルドするには修正必須)](https://github.com/HonokaNo/NNOS)
+
+# 雑記
+mikanosをすぐ開発再開するためのシェルファイル
+___
+cd edk2/<br>
+source edksetup.sh<br>
+cd ..<br>
+cd osbook/devenv/<br>
+source buildenv.sh<br>
+cd ../../<br>
+cd mikanos/<br>
+clear<br>
+___
+これをmikanos.shとでもしておいて
+source mikanos.sh
+とすればいつでも開発が再開できる!
