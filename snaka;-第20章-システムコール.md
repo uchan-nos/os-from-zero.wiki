@@ -10,3 +10,10 @@ $ nm -C kernel/kerne.elf | grep printk
 
 [<img src=https://i.gyazo.com/dca35f58107bd009e4351113efbfa208.png width=400>](https://i.gyazo.com/dca35f58107bd009e4351113efbfa208.png)
 
+保護のリング
+
+[<img src=https://i.gyazo.com/3fbdff7e31f9672db34261bbc8e70802.png width=200>](https://i.gyazo.com/3fbdff7e31f9672db34261bbc8e70802.png)
+
+- リング0 : すべての命令が実行できる
+- リング3 : `hlt` 命令が実行できない
+
