@@ -15,6 +15,14 @@
 - WSL2 の環境は用意済み
 - X Server (VcXsrv) インストール済み
 
+### ディレクトリ構成
+
+```
+$HOME/edk2
+$HOME/osbook
+$HOME/workspace/mikanos
+```
+
 ### X Server 起動
 
 <details>
