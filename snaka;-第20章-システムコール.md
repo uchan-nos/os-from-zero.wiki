@@ -17,3 +17,8 @@ $ nm -C kernel/kerne.elf | grep printk
 - リング0 : すべての命令が実行できる
 - リング3 : `hlt` 命令が実行できない
 
+- CS レジスタ
+  - セグメントレジスタ
+  - [<img src=https://i.gyazo.com/4fec90a9eaa28c3c8cf2ab6bfb85904d.jpg width=200>](https://i.gyazo.com/4fec90a9eaa28c3c8cf2ab6bfb85904d.jpg)
+  - RPL フィールドは CPL (Current Privilege Level) = CPU の現在の動作権限レベル
+
