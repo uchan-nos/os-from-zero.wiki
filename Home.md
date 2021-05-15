@@ -31,6 +31,7 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 - [[snaka|snaka;-home]]
 - [[ponono-ponono|ponono-ponono;-home]]
 - [[rkarsnk|rkarsnk;-home]]
+- [[rintositenaioda|rintositenaioda;-home]]
 
 ## FAQ
 
