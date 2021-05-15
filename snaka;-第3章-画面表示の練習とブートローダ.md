@@ -41,3 +41,6 @@ $ ~/osbook/devenv/run_qemu.sh Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi 
   ~/workspece/mikanos/kernel/kernel.elf
 ```
 
+レジスタ
+
+[<img src=https://i.gyazo.com/74cc482aee766df8ba5b7a73ddcb70a6.png>](https://i.gyazo.com/74cc482aee766df8ba5b7a73ddcb70a6.png)
