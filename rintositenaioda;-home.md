@@ -1,6 +1,6 @@
 # rintositenaioda の個人ページ
 
-自作OS入門中… MikanOSやへにゃぺんてさんのOSを動かしながら遊んでます。
+自作OS入門中… MikanOS動かしたりLinuxを読もうと試みたりしながら遊んでます。
 
 - [Twitter (rintositenaioda)](https://twitter.com/rintositenaioda)
 
