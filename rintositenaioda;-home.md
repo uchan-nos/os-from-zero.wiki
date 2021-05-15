@@ -14,4 +14,4 @@ TODO　：　Logicoolのマラソンマウス(Unifying receiver)に対応した�
 
 ## MikanOS TroubleShoot記事
 
-TODO　：　実機でマウスが動かない件について
+TODO　：　実機でマウスが動かない件についてどうトラブルシュートしてどう直したか(mouse.cppのlengthを8にした件)
