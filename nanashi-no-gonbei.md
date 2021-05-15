@@ -122,4 +122,14 @@ build
 osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi workspace/mikanos/kernel/kernel.elf
 ```
 
-kernelの実行ファイルを作成し、ブートローダーをビルド後、QEMUを実行している。
+kernelの実行ファイルを作成し、ブートローダーをビルド後、QEMUを実行している。  
+
+#### 4.3 C++の機能を使って書き直す  
+ビルド手順(カーネルで緑の四角を描く)
+```
+source ~/osbook/devenv/buildenv.sh
+cd ~/workspace/mikanos/kernel && make
+source ~/edk2/edksetup.sh
+build
+cd && osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi workspace/mikanos/kernel/kernel.elf
+```
