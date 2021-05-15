@@ -6,7 +6,7 @@
 
 BOOT周りの仕様を趣味で調べ始めた事を契機にOS自作入門。
 大神さんのOSを動かし実機(PC)を動かす事に楽しさを感じる。
-PS/2じゃなくUSBでマウスを動かしたくてMikanOSを使ってみる。
+最近はPS/2じゃなくUSBでマウスを動かしたくてMikanOSで遊んでいます。
 
 - [Twitter (rintositenaioda)](https://twitter.com/rintositenaioda)
 
