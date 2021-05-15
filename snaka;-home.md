@@ -250,3 +250,9 @@ $ git describe --tags
 
 - [[QEMU が起動しない|snaka; QEMU が起動しない]]
 - [[make が失敗する|snaka; make が失敗する]]
+
+
+# 参考文献
+
+- intel 64 and IA-32 Architectures Software Developer' s Manual - 2019 年 Intel Corporation
+  - https://software.intel.com/en-us/articles/intel-sdm
