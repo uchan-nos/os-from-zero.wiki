@@ -43,4 +43,4 @@ $ ~/osbook/devenv/run_qemu.sh Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi 
 
 レジスタ
 
-[<img src=https://i.gyazo.com/74cc482aee766df8ba5b7a73ddcb70a6.png>](https://i.gyazo.com/74cc482aee766df8ba5b7a73ddcb70a6.png)
+[<img src=https://i.gyazo.com/e79af8d5ef8e45150a46a2bafeb6d5ce.png>](https://i.gyazo.com/e79af8d5ef8e45150a46a2bafeb6d5ce.png)
