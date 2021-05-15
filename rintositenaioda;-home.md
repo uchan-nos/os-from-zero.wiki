@@ -1,6 +1,10 @@
 # rintositenaioda の個人ページ
 
-自作OS入門中… MikanOS動かしたりLinuxを読もうと試みたりしながら遊んでます。
+10年程前CSを学びプロセッサの研究(シミュレーション)をしていた。
+その後は組み込み屋ソフト屋さんとしてマイコン使いながら働いている。
+BOOT周りの仕様を趣味で調べ始めた事を契機にOS自作入門。
+大神さんのOSを動かし実機(PC)を動かす事に楽しさを感じる。
+最近はMikanOS動かしたりしながら遊んでます。
 
 - [Twitter (rintositenaioda)](https://twitter.com/rintositenaioda)
 
