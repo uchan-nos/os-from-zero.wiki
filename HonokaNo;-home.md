@@ -27,5 +27,5 @@ ___
 source mikanos.sh
 とすればいつでも開発が再開できる!
 
-コードの変更点をブラウザで
+コードの変更点をブラウザで<br>
 github.com/uchan-nos/mikanos/compare/ブランチ1...ブランチ2
