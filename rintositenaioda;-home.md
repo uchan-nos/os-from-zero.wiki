@@ -16,4 +16,4 @@ TODO　：　Logicoolのマラソンマウス(Unifying receiver)に対応した�
 
 ## MikanOS TroubleShoot記事
 
-[[マウスを動かすとBabbleError|rintositenaioda;-マウスを動かすとBabbleError]]
+- [[マウスを動かすとBabbleError|rintositenaioda;-マウスを動かすとBabbleError]]
