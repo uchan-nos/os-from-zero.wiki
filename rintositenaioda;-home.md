@@ -16,8 +16,4 @@ TODO　：　Logicoolのマラソンマウス(Unifying receiver)に対応した�
 
 ## MikanOS TroubleShoot記事
 
-TODO　：　実機でマウスが動かない件についてどうトラブルシュートしてどう直したか詳細
-
-10行目の3を4にしたら動作した。
-
-https://github.com/uchan-nos/mikanos/blob/master/kernel/usb/classdriver/mouse.cpp
+[[マウスを動かすとBabbleError|rintositenaioda;-マウスを動かすとBabbleError]]
