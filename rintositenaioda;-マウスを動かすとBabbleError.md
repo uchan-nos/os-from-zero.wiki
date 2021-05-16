@@ -10,11 +10,16 @@ Error while ProcessEvent: kTransferFailed at usb/xhci/device.cpp:241
 
 ## 解決方法
 
-10行目の3を4に変更する。
+MikanOSの[マウスのクラスドライバ](https://github.com/uchan-nos/mikanos/blob/master/kernel/usb/classdriver/mouse.cpp)の10行目で指定しているTransfer Lengthの大きさを3から4に変更する。
 
-https://github.com/uchan-nos/mikanos/blob/master/kernel/usb/classdriver/mouse.cpp
-
-## 発生デバイス
+## 事象発生確認デバイス
 
 tbd
 
+## トラブルシュート詳細
+
+まずはBabble detected errorとは何のことであるかを調べる。これは[xHC(拡張ホストコントローラー)](https://www.intel.co.jp/content/www/jp/ja/products/docs/io/universal-serial-bus/extensible-host-controler-interface-usb-xhci.html)の仕様を調べるとわかる。4.10.2.4 Babble Detected Errorに記載がある。これを見るとホストコントローラーが想定しているよりも長いデータがデバイス側から送付された時発生するエラーだという事がわかる。また、一度このエラーが発生すると当該Endpointが無効化され、それ以降通信が止められる事も解る。
+
+次にxHCがどのような長さのデータが来ると想定しているか調べて、その長さをデバイスが送付してくるデータの長さまで拡張する。このためxHCとデバイスの通信を確立するまでの仕様を調べることになるのだが、概念図などを使った概要説明なしに上記資料を全て読むのは非常に大変。このため何らかの技術書から前提知識を得る方が良い。USBデバイスとホストコントローラーICの関係性や、やりとりするデータのフォーマットについては下記[uchanさんの書籍](https://uchan.booth.pm/items/1056355)が分かり易かった。
+
+最終的に問題が起きていたのはInterrupt In Endpointであり、そのTransfer Lengthが上記クラスドライバで固定長で3に設定されていたため、これを8にした結果(4で良かったが最大値なので大きめにした)上記デバイスにおけるエラーは発生しなくなった。
