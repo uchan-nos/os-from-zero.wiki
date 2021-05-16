@@ -11,6 +11,7 @@ Error while ProcessEvent: kTransferFailed at usb/xhci/device.cpp:241
 ## 解決方法
 
 10行目の3を4に変更する。
+
 https://github.com/uchan-nos/mikanos/blob/master/kernel/usb/classdriver/mouse.cpp
 
 ## 発生デバイス
