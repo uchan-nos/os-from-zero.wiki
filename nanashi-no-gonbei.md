@@ -129,7 +129,7 @@ kernelの実行ファイルを作成し、ブートローダーをビルド後�
 ```
 source ~/osbook/devenv/buildenv.sh
 cd ~/workspace/mikanos/kernel && make
-source ~/edk2/edksetup.sh
+cd ~/edk2 && . edksetup.sh
 build
 cd && osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi workspace/mikanos/kernel/kernel.elf
 ```
