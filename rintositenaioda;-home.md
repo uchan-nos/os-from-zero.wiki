@@ -10,7 +10,7 @@ BOOT周りの仕様を趣味で調べ始めた事を契機にOS自作入門。
 
 中長期の目標はカジュアルにlinuxとかのoss実装や規格の類を調べられるようになること。楽しみながら身につけること。
 
-- [Twitter (rintositenaioda)](https://twitter.com/rintositenaioda)
+- [@rintositenaioda](https://twitter.com/rintositenaioda)
 
 ## MikanOS 改造記事
 
