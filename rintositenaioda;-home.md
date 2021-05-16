@@ -8,6 +8,8 @@ BOOT周りの仕様を趣味で調べ始めた事を契機にOS自作入門。
 大神さんのOSを動かし実機(PC)を動かす事に楽しさを感じる。
 最近はPS/2じゃなくUSBでマウスを動かしたくてMikanOSで遊んでいます。
 
+中長期の目標はカジュアルにlinuxとかのoss実装や規格の類を調べられるようになること。楽しみながら身につけること。
+
 - [Twitter (rintositenaioda)](https://twitter.com/rintositenaioda)
 
 ## MikanOS 改造記事
