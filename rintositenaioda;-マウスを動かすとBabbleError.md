@@ -10,7 +10,7 @@ QEMUでは動作するが実機で動作しない場合があったのでトラ�
 
 ## 解決方法
 
-MikanOSの[マウスのクラスドライバ](https://github.com/uchan-nos/mikanos/blob/master/kernel/usb/classdriver/mouse.cpp)の10行目で指定しているTransfer Lengthの大きさを3から4に変更する。
+MikanOSの[マウスのクラスドライバ](https://github.com/uchan-nos/mikanos/blob/master/kernel/usb/classdriver/mouse.cpp)の10行目で指定しているTransfer Lengthの大きさを3から4に変更する。(あくまで応急処置で本来はデバイス側からLengthを取得すべきと思われるので留意下さい。)
 
 ## 事象発生確認デバイス
 
