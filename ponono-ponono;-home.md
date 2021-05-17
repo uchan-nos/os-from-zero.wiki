@@ -21,20 +21,7 @@ PC黎明期をリアルタイムで経験しているウン＋歳(遠い目)。
 
 ### ■ 開発トピック
 [・ シェルにZSHを使う場合のポイント (osbook_day03c)](https://github.com/uchan-nos/os-from-zero/wiki/%E3%82%B7%E3%82%A7%E3%83%AB%E3%81%ABZSH%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-(osbook_day03c))  
-  
-###      ・ qemu実行時に出るエラー  
-
-```
-(qemu) qemu-system-x86_64: warning: TCG doesn't support requested feature: CPUID.01H:ECX.vmx [bit 5]
-```
-
-         この警告メッセージ、調べたらqemuの実行パラメータに-machine ubuntuを  
-         追加すると良いみたいなのをQ&Aサイトで見かけて、試したけど変化なし。  
-         そして、更に調べてみるとどうやらCPUがRyzenだと出る警告っぽい。Ryzenが  
-         リリースされてから時間が経ってるんだから、それぐらい対応してほしいなぁと  
-         思いつつも、Q&Aサイトで見られるようなこの警告が出た後にqemuがフリーズすると  
-         いうようなことはなく、ちゃんとQEMU monitorにも入力できるので、実質、  
-         実害はないかな。  
+[・ qemu実行時に出るエラー](https://github.com/uchan-nos/os-from-zero/wiki/%E3%83%BB-qemu%E5%AE%9F%E8%A1%8C%E6%99%82%E3%81%AB%E5%87%BA%E3%82%8B%E3%82%A8%E3%83%A9%E3%83%BC)  
   
   
 ### ■ 読書履歴
