@@ -6,9 +6,10 @@ Loader.efiのビルド忘れによるエラーが起きないようになって�
 以下の内容は <u>osbook_06b</u> osbook_day06c 時点のものですが、OBJS 変数のところを変更することで以降の章でも対応できると思います。
 (OBJS 変数以外の箇所に変更が入った場合は適宜対応おねがいします)
 
-※) 2021/05/24 11:22 osbook_06c対応版に差し替え  
-    変更点:1.OBJSにファイルを追加  
-    変更点:2.CPPFLAGSの引数が１つ(最後の -I.)が抜けていたので追加  
+※) 2021/05/24 12:03 osbook_06c対応版に差し替え  
+    変更点:1.OBJS にファイルを追加  
+    変更点:2.CPPFLAGS の引数が１つ(最後の -I.)が抜けていたので追加  
+    変更点:3.clean ルールで Loader.efi ファイルを消してから make を実行しても Loader.efi ファイルが再生成されなかったため、ディレクトリを削除するように変更。
 2がないと、USBドライバのファイルでerror.hppのインポートエラーが発生する
 
 ``` Makefile
@@ -63,6 +64,7 @@ clean:
   rm -rf *.bin
   rm -rf *.img
   rm -rf *.elf
+  rm -rf $(HOME)/edk2/Build/MikanLoaderX64
 
 .PHONY: run_qemu
 run_qemu: all
