@@ -23,7 +23,7 @@ PC黎明期をリアルタイムで経験しているウン＋歳(遠い目)。
 ### ■ 開発トピック
 [・ シェルにZSHを使う場合のポイント (osbook_day03c)](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-%E3%82%B7%E3%82%A7%E3%83%AB%E3%81%ABZSH%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-(osbook_day03c))  
 [・ qemu実行時に出るwarning](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-qemu%E5%AE%9F%E8%A1%8C%E6%99%82%E3%81%AB%E5%87%BA%E3%82%8Bwarning)  
-[・ ](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-buildenv.sh%E3%82%84qemu%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%93%E3%81%A0Makefile)  
+[・ buildenv.shやqemuの実行を取り込んだMakefile](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-buildenv.sh%E3%82%84qemu%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%93%E3%81%A0Makefile)  
   
 ### ■ 読書履歴
 ###   ・0章〜3章 (2021/05/05〜2021/05/14)
