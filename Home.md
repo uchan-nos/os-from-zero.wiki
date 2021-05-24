@@ -64,7 +64,7 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 | Linux + zsh | clang, ld | [zsh上でコンパイル&リンクする方法(osbook_day03c)](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-%E3%82%B7%E3%82%A7%E3%83%AB%E3%81%ABZSH%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-(osbook_day03c)) |
 | x86-64   | Rust         | MikanOS の Rust 移植 [Mandarin OS](https://github.com/algon-320/mandarin) は USB ドライバも Rust に移植している |
 | x86-64   | Rust         | MikanOS の Rust 移植 [sabios](https://github.com/gifnksm/sabios) 解説記事→ [ゼロからのOS自作入門 カテゴリーの記事一覧 - gifnksmの雑多なメモ](http://gifnksm.hatenablog.jp/archive/category/%E3%82%BC%E3%83%AD%E3%81%8B%E3%82%89%E3%81%AEOS%E8%87%AA%E4%BD%9C%E5%85%A5%E9%96%80) |
-| Linux | make (Makefile) | [・ buildenv.shやqemuの実行を取り込んだMakefile](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-buildenv.sh%E3%82%84qemu%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%93%E3%81%A0Makefile) |
+| Linux | make (Makefile) | [buildenv.shやqemuの実行を取り込んだMakefile](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-buildenv.sh%E3%82%84qemu%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%93%E3%81%A0Makefile) |
 
 ## Debugに関する参考情報
 
