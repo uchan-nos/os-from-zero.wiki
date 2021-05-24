@@ -3,8 +3,12 @@ makeするたびにbuildenv.shを実行したり、qemuの実行コマンドが�
 Loader.efiのビルド忘れによるエラーが起きないようになっています。
 
 大した内容ではないですが、自分でMakefileを弄るのが面倒な方は、よければ使ってみてください。
-以下の内容は osbook_06b 時点のものですが、OBJS 変数のところを変更することで以降の章でも対応できると思います。
+以下の内容は <u>osbook_06b</u> osbook_day06c 時点のものですが、OBJS 変数のところを変更することで以降の章でも対応できると思います。
 (OBJS 変数以外の箇所に変更が入った場合は適宜対応おねがいします)
+
+※) 2021/05/24 11:22 osbook_06c対応版に差し替え
+    変更点:1.OBJSにファイルを追加
+          2.CPPFLAGSの引数が１つ(最後の -I.)が抜けていたので追加
 
 ``` Makefile
 SHELL := /bin/bash
@@ -16,8 +20,14 @@ OBJCOPY  = objcopy
 
 EFI_TARGET    = Loader.efi
 KERNEL_TARGET = kernel.elf
-OBJS          = main.o graphics.o font.o hankaku.o \
-                newlib_support.o console.o pci.o asmfunc.o
+OBJS          = main.o graphics.o mouse.o font.o hankaku.o \
+                newlib_support.o console.o pci.o asmfunc.o \
+                libcxx_support.o logger.o \
+                usb/memory.o usb/device.o usb/xhci/ring.o usb/xhci/trb.o \
+                usb/xhci/xhci.o usb/xhci/port.o usb/xhci/device.o \
+                usb/xhci/devmgr.o usb/xhci/registers.o \
+                usb/classdriver/base.o usb/classdriver/hid.o \
+                usb/classdriver/keyboard.o usb/classdriver/mouse.o
 
 DEPENDS = $(join $(dir $(OBJS)),$(addprefix .,$(notdir $(OBJS:.o=.d))))
 
@@ -37,7 +47,7 @@ CPPFLAGS += -I$(BASE_DIR)/include/c++/v1 -I$(BASE_DIR)/include \
             -I$(BASE_DIR)/include/freetype2 -I$(EDK2_DIR)/MdePkg/Include \
             -I$(EDK2_DIR)/MdePkg/Include/X64 \
             -nostdlibinc -D__ELF__ -D_LDBL_EQ_DBL -D_GNU_SOURCE \
-            -D_POSIX_TIMERS -DEFIAPI='__attribute__((ms_abi))'
+            -D_POSIX_TIMERS -DEFIAPI='__attribute__((ms_abi))' -I.
 CFLAGS   += -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone
 CXXFLAGS += -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
             -fno-exceptions -fno-rtti -std=c++17
