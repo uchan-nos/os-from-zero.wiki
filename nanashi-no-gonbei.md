@@ -133,3 +133,10 @@ cd ~/edk2 && . edksetup.sh
 build
 cd && osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.efi workspace/mikanos/kernel/kernel.elf
 ```
+
+### 5章
+#### 5.2 分割コンパイル
+makefileについて  
+・コンパイル、リンクなどのビルド作業を自動化するための設定ファイル  
+$(変数:.o=.d)　変数.oを変数.dに変えたもの  
+ 
