@@ -139,5 +139,5 @@ cd && osbook/devenv/run_qemu.sh edk2/Build/MikanLoaderX64/DEBUG_CLANG38/X64/Load
 makefileについて  
 ・コンパイル、リンクなどのビルド作業を自動化するための設定ファイル  
 $(変数:.o=.d)　変数.oを変数.dに変えたもの  
-.%.dは何のために生成している？
+.%.dは何のために生成している？ 
 .dファイル(隠しファイル)を削除したいときは rm -f .*.d
