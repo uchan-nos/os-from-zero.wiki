@@ -209,7 +209,7 @@ ln -s /home/uchan/workspace/mikanos/MikanLoaderPkg ./
 
 ## mv
 
-`mv` コマンドはファイルやディレクトリを移動します。
+`mv` コマンドはファイルやディレクトリを移動します。移動を表す英単語 Move の略ですね。
 
 ```
 $ mv src dest
@@ -228,3 +228,33 @@ $ mv mikanos $HOME/workspace/
 
 ファイルやディレクトリを移動できるということは、名前を変えるのにも利用できるということです。
 同じディレクトリ内で「移動」すればいいわけですからね。
+
+## . と ..
+
+絶対パスと相対パスの概念は [pwd と cd](https://github.com/uchan-nos/os-from-zero/wiki/Basic-Linux-Commands#pwd-%E3%81%A8-cd) で登場しました。
+絶対パスはルートディレクトリからのパス、相対パスは現在地からのパスのことでしたね。
+
+相対パスで良く使う特殊な名前として「.」と「..」があります。
+「.」は現在地を表す名前、「..」は「1 つ上のディレクトリ」を表す名前です。
+
+例えば、$HOME/edk2/mikanos を $HOME/workspace/mikanos に移動（mv）したい場合、次のように書くことができます。
+
+```
+$ cd $HOME/edk2
+$ mv ./mikanos ../workspace/
+```
+
+移動元 ./mikanos を詳しく見てみます。「.」は現在のディレクトリ $HOME/edk2 を表します。したがって ./mikanos は $HOME/edk2/mikanos を表すのです。
+
+移動先 ../workspace/ も詳しく見てみます。「..」は 1 つ上のディレクトリ、つまり $HOME を表します。したがって ../workspace は $HOME/workspace を表します。
+
+## mv の最後の「/」
+
+`mv ./mikanos ../workspace/` というコマンドにおいて、最後の「/」は書いても書かなくても関係ありません。
+`mv` コマンドは、移動先が実在して、それがディレクトリだということが分かると、その中にファイルを移動してくれます。
+つまり $HOME/edk2/mikanos/README.md というファイルは $HOME/workspace/mikanos/README.md に移動されることになります。
+
+ただし、$HOME 直下に workspace というディレクトリが存在しない場合、事情が変わってきます。
+
+$HOME/workspace というディレクトリが無い状態で `mv ./mikanos ../workspace/` を実行すると、mikanos ディレクトリが workspace という名前に変更されてしまいます。
+結果として $HOME/workspace/README.md というファイル配置になります。
