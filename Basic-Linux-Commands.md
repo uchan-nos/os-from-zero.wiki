@@ -1,5 +1,20 @@
 MikanOS を実験する際に必要となる基礎的な Linux コマンド、およびその周辺知識について、手短に説明します。
 
+## 参考文献
+
+さらに詳しく知りたい方のために、参考になりそうな文献をいくつか紹介します。
+（uchan はこれらを読んだことがありません。ごめんなさい。）
+
+- [Linux＋コマンド入門](https://gihyo.jp/book/2021/978-4-297-12024-5)
+    - 西村めぐみ 著
+- [Linuxコマンドブック ビギナーズ 第5版](https://www.sbcr.jp/product/4815602826/)
+    - 川口 拓之、田谷 文彦、三澤 明 著
+- [新しいLinuxの教科書](https://www.sbcr.jp/product/4797380941/)
+    - 三宅 英明、大角 祐介 著
+- [UNIX(Linux) 入門](https://itcweb.cc.affrc.go.jp/affrit/_media/documents/guide/unix-nyumon.pdf)
+    - 農林水産研究情報総合センター 著
+    - Web で無料公開
+
 ## ls
 
 ディレクトリ内のファイルを一覧するためのコマンドです。
