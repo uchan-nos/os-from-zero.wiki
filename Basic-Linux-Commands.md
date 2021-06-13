@@ -307,7 +307,7 @@ $ echo $?
 `echo $?` を連続で実行すると、2 回目からは `$?` の値は「直前の `echo $?` の成否」で上書きされることに注意してください。
 
 ```
-~$ ls workroom
+$ ls workroom
 ls: cannot access 'workroom': No such file or directory
 $ echo $?
 2
