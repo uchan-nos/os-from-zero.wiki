@@ -36,7 +36,7 @@ Windowsで最初やってましたけどWSLを使ってやるとめっちゃや�
 # ページ集
 <!-- [ソースコード(ほぼ毎日ブランチ作ってます大嘘)](https://github.com/Sorakime/MikanOS_source)-->
 - [進捗状況やメモ](https://github.com/uchan-nos/os-from-zero/wiki/Sorakime;-進捗状況やメモ)
-- [進捗状況やメモ(改)](https://github.com/uchan-nos/os-from-zero/wiki/Sorakime;進捗状況やメモ(改))
+- [進捗状況やメモ(改)](https://github.com/uchan-nos/os-from-zero/wiki/Sorakime;-進捗状況やメモ(改))
 
 ## こっちも見てね
 こっちのほうが見てほしかったり。
