@@ -133,32 +133,5 @@ localhost            : ok=7 changed=6 unreachable=0 failed=0
 
 一応C言語は勉強したことあるんですよ。ちょっとだけ。->ってなんだよ。アロー演算子。何言うてるんかよくわからんくて()
 
-## `edksetup.sh`実行でエラー発生！！！
-以下見てください。
-```bash
-$ sh edksetup.sh
-edksetup.sh: 23: edksetup.sh: Syntax error: "(" unexpected
-```
-はーーーーっ！！！と思いました。
-
-### 解決策
-実行時、
-```bash
-$ sh edksetup.sh
-```
-ではなくて
-```bash
-$ bash edksetup.sh
-```
-で実行するのと、
-edksetup.shの214行目にある、
-```bash
-return $?
-```
-をコメントアウトするか、消せばいいと思います。僕はこんな感じにしてます。
-```bash
-# return $?
-```
-
 ### Q.どこまで読んだの？
 47ページまで読みました。第二章まで読みました。
