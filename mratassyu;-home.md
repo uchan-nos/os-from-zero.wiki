@@ -15,4 +15,5 @@ VTuber [東上☆海美☆(とうじょう・うみみ)](http://atassyu.rosx.net
 
 http://atassyu.rosx.net/cpp/os.htm
 
+GitHub は https://github.com/MrAtassyu みみ。
 」
