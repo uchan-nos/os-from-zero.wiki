@@ -4,7 +4,7 @@ MikanOSをAArch64で動かしたいと思ってイロイロやっています。
 
 * [MikanOS AArch64対応オレオレ対応版](https://github.com/kaz399/mikanos-aarch64)
 
-現在、osbook_day06c相当までAArch64で動作しています。
+2021年12月の時点でosbook_day07a相当までAArch64で動作しています。
 
 ## その他情報
 
