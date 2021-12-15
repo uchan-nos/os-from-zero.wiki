@@ -106,5 +106,8 @@ $ sudo apt install python3-distutils
 
 #### 3 章 (2021/12/15)
 - 気になった点・深堀したい点
+  - 名前修飾 (name mangling) の規則を調べる。
   - `-fno-rtti` の動的型情報とは何か。なぜ必要か。
   - `-z norelro` でリロケーション情報を read only にしてはいけない理由は何か。
+  - `reinterpret_cast` を含むキャスト周りとしっかりと勉強しておきたい。https://en.cppreference.com/w/cpp/language/reinterpret_cast
+  - `alignas` と `alignof` を使ってみる。
