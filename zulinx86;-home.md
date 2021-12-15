@@ -104,3 +104,7 @@ $ sudo apt install python3-distutils
   - AppPkg 配下のアプリケーションの例を通して、UEFI に慣れたい。
   - OVMF の実装を読みたい。
 
+#### 3 章 (2021/12/15)
+- 気になった点・深堀したい点
+  - `-fno-rtti` の動的型情報とは何か。なぜ必要か。
+  - `-z norelro` でリロケーション情報を read only にしてはいけない理由は何か。
