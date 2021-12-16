@@ -105,9 +105,15 @@ $ sudo apt install python3-distutils
   - OVMF の実装を読みたい。
 
 #### 3 章 (2021/12/15)
-- 気になった点・深堀したい点
+- 気になった点・深堀りしたい点
   - 名前修飾 (name mangling) の規則を調べる。
   - `-fno-rtti` の動的型情報とは何か。なぜ必要か。
   - `-z norelro` でリロケーション情報を read only にしてはいけない理由は何か。
   - `reinterpret_cast` を含むキャスト周りとしっかりと勉強しておきたい。https://en.cppreference.com/w/cpp/language/reinterpret_cast
   - `alignas` と `alignof` を使ってみる。
+
+#### 4 章 (2021/12/16)
+- 気になった点・深堀りしたい点
+  - C++ の純粋仮想関数や継承、メソッドオーバーライド周りを復習しておきたい。
+  - 配置 new を定義するときのシンタックスを確認しておきたい。https://en.cppreference.com/w/cpp/language/new
+  - 「リンカ・ローダ実践開発テクニック」も積読にしてしまってるので、読んでおきたい。
