@@ -123,3 +123,8 @@ $ sudo apt install python3-distutils
   - `makefont.py` の中身を読んでおきたい。
   - Newlib の中身が気になる。
   - Newlib を使わずに標準ライブラリの関数を自前実装してみたい。
+
+#### 6 章 (2021/12/17)
+- 気になった点・深堀りしたい点
+  - USB ドライバーの実装を読む。
+  - PCI / PCIe について理解を深める。
