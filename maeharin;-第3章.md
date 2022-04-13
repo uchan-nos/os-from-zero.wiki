@@ -1,3 +1,7 @@
+## 輪読会資料
+
+https://docs.google.com/presentation/d/1-e6PZot13EfjeBECQUuUzoimdlQSBK4Z9Tggvds8r_k
+
 ## 引数をレジスタ渡ししてる様子を確認する
 
 レジスタで渡してるかどうかは、呼び出し型と呼び出される側のバイナリを逆アセンブルすれば確認できる
