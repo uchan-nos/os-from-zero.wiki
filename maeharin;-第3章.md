@@ -10,6 +10,9 @@ https://docs.google.com/presentation/d/1-e6PZot13EfjeBECQUuUzoimdlQSBK4Z9Tggvds8
 
 ### 呼び出す側（ブートローダ側）
 
+edk2でデバッグ情報つけてビルドする方法。3つある
+https://edk2-docs.gitbook.io/edk-ii-build-specification/12_build_changes_and_customizations/121_building_for_debug
+
 ブートローダ側（Main.c）をデバッグ情報つけてコンパイル（target.txtでDEBUGが指定されてるので、buildコマンド叩けばDEBUG情報つけたものが出力される
 
 ```
