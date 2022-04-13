@@ -2,7 +2,12 @@
 
 普段はB4AというSaaS開発のスタートアップでCTOをしています。twitterは[@maeharin](https://twitter.com/maeharin)でやってます。
 
-OS自作初学者ですが、著書にハマって2022年3月から輪読会をはじめました。
 
+## 輪読会
+
+OS自作初学者ですが、著書にハマって2022年3月から[輪読会](https://zero-os-rindoku.connpass.com/)をはじめました。
 
 [過去の輪読会資料一覧](https://docs.google.com/spreadsheets/d/14RYfwl_tIDkAD2h5Bx07XOOvpoKqAoRBl03SSYtdurk)
+
+## 個人メモ
+
