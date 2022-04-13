@@ -64,3 +64,4 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,
   101007:	0f 84 73 01 00 00    	je     101180 <KernelMain+0x180>
 ```
 
+うーん、、最適化オプションを-O2にするとよくわからない。。
