@@ -35,11 +35,15 @@ $ objdump -S -d -M intel Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.debug | g
      6b4:	48 8d 0d 81 17 00 00 	lea    rcx,[rip+0x1781]        # 1e3c <.L.str.34>
 ```
 
+確かに、rdiとrsiに値をセットしていることが分かる
+
 ### 呼び出される側（カーネル側）
 
 kernel.elf（kernel.elfは-gオプションでデバッグ情報付きになってる）
 
 ```
+$ cd ~/workspace/mikanos/kernel/
+$ source ~/osbook/devenv/buildenv.sh
 $ clang++ $CPPFLAGS  -O2   -Wall   -g   --target=x86_64-elf   -ffreestanding   -mno-red-zone   -fno-exceptions   -fno-rtti   -std=c++17   -c   main.cpp
 $ ld.lld   --entry KernelMain   -z norelro   --image-base 0x100000   --static   -o kernel.elf   main.o
 ```
@@ -65,3 +69,33 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,
 ```
 
 うーん、、最適化オプションを-O2にするとよくわからない。。
+
+最適化オプションを-O0にしｈて逆アセンブルしてみる
+
+```
+$ clang++ $CPPFLAGS  -O0   -Wall   -g   --target=x86_64-elf   -ffreestanding   -mno-red-zone   -fno-exceptions   -fno-rtti   -std=c++17   -c   main.cpp
+$ ld.lld   --entry KernelMain   -z norelro   --image-base 0x100000   --static   -o kernel.elf   main.o
+```
+
+```
+objdump -S -d -M intel kernel.elf
+```
+
+```
+セクション .text の逆アセンブル:
+
+0000000000101000 <KernelMain>:
+#include <cstdint>
+
+extern "C" void KernelMain(uint64_t frame_buffer_base,
+                           uint64_t frame_buffer_size) {
+  101000:	55                   	push   rbp
+  101001:	48 89 e5             	mov    rbp,rsp
+  101004:	48 83 ec 20          	sub    rsp,0x20
+  101008:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10100c:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  uint8_t* frame_buffer = reinterpret_cast<uint8_t*>(frame_buffer_base);
+  101010:	48 8b 75 f8          	mov    rsi,QWORD PTR [rbp-0x8]
+  101014:	48 89 75 e8          	mov    QWORD PTR [rbp-0x18],rsi
+
+```
