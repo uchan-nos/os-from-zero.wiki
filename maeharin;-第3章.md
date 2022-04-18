@@ -6,8 +6,9 @@ https://docs.google.com/presentation/d/1-e6PZot13EfjeBECQUuUzoimdlQSBK4Z9Tggvds8
 
 ### 関数呼び出しの規約
 
-https://refspecs.linuxbase.org/
-System V Application Binary Interface x86-64 Architecture Processor Supplement Draft Versionのv0.99 
+https://refspecs.linuxbase.org/  
+System V Application Binary Interface x86-64 Architecture Processor Supplement Draft Version  
+のv0.99 
 
 
 ![Screenshot from 2022-04-18 13-58-24](https://user-images.githubusercontent.com/1523308/163756956-80dde6f3-3cad-4c34-83e9-2b33bd69467b.png)
@@ -15,13 +16,17 @@ System V Application Binary Interface x86-64 Architecture Processor Supplement D
 ### 関数呼び出し時、引数をレジスタで渡してる様子を確認する
 
 
-レジスタで渡してるかどうかは、呼び出し型と呼び出される側のバイナリを逆アセンブルすれば確認できる
-
+レジスタで渡してるかどうかは、呼び出し型と呼び出される側のバイナリを逆アセンブルすれば確認できる  
 デバッグ情報つきでコンパイルして、objdumpのオプションに-Sをつけると、C言語のソースコードと機械語命令を対応づけて表示できる
 
 #### 呼び出す側（ブートローダ側）
 
-edk2でデバッグ情報つけてビルドする方法。3つある
+edk2でデバッグ情報つけてビルドする方法は3つある 
+
+- Situation A: Setup by overriding file "target.txt"
+- Situation B: Use a parameter -b BUILDTARGET when executing building command
+- Situation C: Setup in the DSC file of a platform
+
 https://edk2-docs.gitbook.io/edk-ii-build-specification/12_build_changes_and_customizations/121_building_for_debug
 
 教科書どおりにやっていれば、target.txtでDEBUGが指定されてるので、buildコマンド叩けばDEBUG情報つけたものが出力されている。
