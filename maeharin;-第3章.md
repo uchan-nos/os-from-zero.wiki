@@ -59,7 +59,7 @@ $ objdump -S -d -M intel Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.debug | g
 #### 呼び出される側（カーネル側）
 
 
-kernel.elf（clang++の-gオプションでデバッグ情報つける）
+kernel.elf（clang++の-gオプションでデバッグ情報つけてる。最適化オプションはまず教科書と同じように-O2で）
 
 ```
 $ cd ~/workspace/mikanos/kernel/
@@ -161,7 +161,7 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,
 
 ```
 
-うーん、、最適化オプションを-O2にするとよくわからない。。
+うーん、、最適化オプション-O2だとよくわからないなぁ。rdi, rsiを使っていることは確かだが、それが引数として使われているのかよくわからない
 
 最適化オプションを-O0にしｈて逆アセンブルしてみる
 
