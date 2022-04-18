@@ -18,7 +18,7 @@ System V Application Binary Interface x86-64 Architecture Processor Supplement D
 ### 関数呼び出し時、引数をレジスタで渡してる様子を確認する
 
 
-レジスタで渡してるかどうかは、呼び出し型と呼び出される側のバイナリを逆アセンブルすれば確認できる  
+レジスタで渡してるかどうかは、呼び出し側と呼び出される側のバイナリを逆アセンブルすれば確認できる  
 デバッグ情報つきでコンパイルして、objdumpのオプションに-Sをつけると、C言語のソースコードと機械語命令を対応づけて表示できる
 
 #### 呼び出す側（ブートローダ側）
@@ -31,7 +31,7 @@ edk2でデバッグ情報つけてビルドする方法は3つある
 
 https://edk2-docs.gitbook.io/edk-ii-build-specification/12_build_changes_and_customizations/121_building_for_debug
 
-教科書どおりにやっていれば、target.txtでDEBUGが指定されてるので、buildコマンド叩けばDEBUG情報つけたものが出力されている。
+教科書どおりにやっていれば、~/edk2/Conf/target.txtでDEBUGが指定されてるので、buildコマンド叩けばDEBUG情報つけたものが出力されている。
 ちなみにデバッグ情報付きのファイルはLoader.elfとは別にLoader.debugというファイルで出力される模様
 
 ```
