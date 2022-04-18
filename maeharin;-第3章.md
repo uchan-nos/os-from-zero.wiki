@@ -86,6 +86,79 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,
   for (uint64_t i = 0; i < frame_buffer_size; ++i) {
   101004:	48 85 f6             	test   rsi,rsi
   101007:	0f 84 73 01 00 00    	je     101180 <KernelMain+0x180>
+    frame_buffer[i] = i % 256;
+  10100d:	48 83 fe 10          	cmp    rsi,0x10
+  101011:	73 07                	jae    10101a <KernelMain+0x1a>
+  101013:	31 c0                	xor    eax,eax
+  101015:	e9 56 01 00 00       	jmp    101170 <KernelMain+0x170>
+  10101a:	48 89 f0             	mov    rax,rsi
+  10101d:	48 83 e0 f0          	and    rax,0xfffffffffffffff0
+  101021:	48 8d 50 f0          	lea    rdx,[rax-0x10]
+  101025:	48 89 d1             	mov    rcx,rdx
+  101028:	48 c1 e9 04          	shr    rcx,0x4
+  10102c:	48 83 c1 01          	add    rcx,0x1
+  101030:	41 89 c8             	mov    r8d,ecx
+  101033:	41 83 e0 07          	and    r8d,0x7
+  101037:	48 83 fa 70          	cmp    rdx,0x70
+  10103b:	73 18                	jae    101055 <KernelMain+0x55>
+  10103d:	66 0f 6f 15 3b f1 ff 	movdqa xmm2,XMMWORD PTR [rip+0xfffffffffffff13b]        # 100180 <KernelMain-0xe80>
+  101044:	ff 
+  101045:	31 d2                	xor    edx,edx
+  for (uint64_t i = 0; i < frame_buffer_size; ++i) {
+  101047:	4d 85 c0             	test   r8,r8
+  10104a:	0f 85 ec 00 00 00    	jne    10113c <KernelMain+0x13c>
+  101050:	e9 0d 01 00 00       	jmp    101162 <KernelMain+0x162>
+  101055:	ba 01 00 00 00       	mov    edx,0x1
+    frame_buffer[i] = i % 256;
+  10105a:	48 29 ca             	sub    rdx,rcx
+  10105d:	49 8d 0c 10          	lea    rcx,[r8+rdx*1]
+  101061:	48 83 c1 ff          	add    rcx,0xffffffffffffffff
+  101065:	66 0f 6f 15 13 f1 ff 	movdqa xmm2,XMMWORD PTR [rip+0xfffffffffffff113]        # 100180 <KernelMain-0xe80>
+  10106c:	ff 
+  10106d:	31 d2                	xor    edx,edx
+  10106f:	66 44 0f 6f 05 18 f1 	movdqa xmm8,XMMWORD PTR [rip+0xfffffffffffff118]        # 100190 <KernelMain-0xe70>
+  101076:	ff ff 
+  101078:	66 44 0f 6f 0d cf f0 	movdqa xmm9,XMMWORD PTR [rip+0xfffffffffffff0cf]        # 100150 <KernelMain-0xeb0>
+  10107f:	ff ff 
+  101081:	66 0f 6f 1d 97 f0 ff 	movdqa xmm3,XMMWORD PTR [rip+0xfffffffffffff097]        # 100120 <KernelMain-0xee0>
+  101088:	ff 
+  101089:	66 0f 6f 25 9f f0 ff 	movdqa xmm4,XMMWORD PTR [rip+0xfffffffffffff09f]        # 100130 <KernelMain-0xed0>
+  101090:	ff 
+  101091:	66 0f 6f 2d 07 f1 ff 	movdqa xmm5,XMMWORD PTR [rip+0xfffffffffffff107]        # 1001a0 <KernelMain-0xe60>
+  101098:	ff 
+  101099:	66 0f 6f 35 9f f0 ff 	movdqa xmm6,XMMWORD PTR [rip+0xfffffffffffff09f]        # 100140 <KernelMain-0xec0>
+  1010a0:	ff 
+  1010a1:	66 0f 6f 3d c7 f0 ff 	movdqa xmm7,XMMWORD PTR [rip+0xfffffffffffff0c7]        # 100170 <KernelMain-0xe90>
+  1010a8:	ff 
+  1010a9:	66 0f 6f 0d af f0 ff 	movdqa xmm1,XMMWORD PTR [rip+0xfffffffffffff0af]        # 100160 <KernelMain-0xea0>
+  1010b0:	ff 
+  1010b1:	66 2e 0f 1f 84 00 00 	nop    WORD PTR cs:[rax+rax*1+0x0]
+  1010b8:	00 00 00 
+  1010bb:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+  1010c0:	f3 0f 7f 14 17       	movdqu XMMWORD PTR [rdi+rdx*1],xmm2
+  1010c5:	66 0f 6f c2          	movdqa xmm0,xmm2
+  1010c9:	66 41 0f fc c0       	paddb  xmm0,xmm8
+  1010ce:	f3 0f 7f 44 17 10    	movdqu XMMWORD PTR [rdi+rdx*1+0x10],xmm0
+  1010d4:	66 0f 6f c2          	movdqa xmm0,xmm2
+  1010d8:	66 41 0f fc c1       	paddb  xmm0,xmm9
+  1010dd:	f3 0f 7f 44 17 20    	movdqu XMMWORD PTR [rdi+rdx*1+0x20],xmm0
+  1010e3:	66 0f 6f c2          	movdqa xmm0,xmm2
+  1010e7:	66 0f fc c3          	paddb  xmm0,xmm3
+  1010eb:	f3 0f 7f 44 17 30    	movdqu XMMWORD PTR [rdi+rdx*1+0x30],xmm0
+  1010f1:	66 0f 6f c2          	movdqa xmm0,xmm2
+  1010f5:	66 0f fc c4          	paddb  xmm0,xmm4
+  1010f9:	f3 0f 7f 44 17 40    	movdqu XMMWORD PTR [rdi+rdx*1+0x40],xmm0
+  1010ff:	66 0f 6f c2          	movdqa xmm0,xmm2
+  101103:	66 0f fc c5          	paddb  xmm0,xmm5
+  101107:	f3 0f 7f 44 17 50    	movdqu XMMWORD PTR [rdi+rdx*1+0x50],xmm0
+  10110d:	66 0f 6f c2          	movdqa xmm0,xmm2
+  101111:	66 0f fc c6          	paddb  xmm0,xmm6
+  101115:	f3 0f 7f 44 17 60    	movdqu XMMWORD PTR [rdi+rdx*1+0x60],xmm0
+  10111b:	66 0f 6f c2          	movdqa xmm0,xmm2
+  10111f:	66 0f fc c7          	paddb  xmm0,xmm7
+  101123:	f3 0f 7f 44 17 70    	movdqu XMMWORD PTR [rdi+rdx*1+0x70],xmm0
+  for (uint64_t i = 0; i < frame_buffer_size; ++i) {
+
 ```
 
 うーん、、最適化オプションを-O2にするとよくわからない。。
