@@ -13,7 +13,7 @@ https://docs.google.com/presentation/d/1-e6PZot13EfjeBECQUuUzoimdlQSBK4Z9Tggvds8
 edk2でデバッグ情報つけてビルドする方法。3つある
 https://edk2-docs.gitbook.io/edk-ii-build-specification/12_build_changes_and_customizations/121_building_for_debug
 
-ブートローダ側（Main.c）をデバッグ情報つけてコンパイル（target.txtでDEBUGが指定されてるので、buildコマンド叩けばDEBUG情報つけたものが出力される
+教科書どおりにやっていれば、target.txtでDEBUGが指定されてるので、buildコマンド叩けばDEBUG情報つけたものが出力されている
 
 ```
 $ cd ~/edk2
@@ -39,7 +39,8 @@ $ objdump -S -d -M intel Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.debug | g
 
 ### 呼び出される側（カーネル側）
 
-kernel.elf（kernel.elfは-gオプションでデバッグ情報付きになってる）
+
+kernel.elf（clang++の-gオプションでデバッグ情報つける）
 
 ```
 $ cd ~/workspace/mikanos/kernel/
