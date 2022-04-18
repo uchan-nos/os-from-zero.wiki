@@ -6,6 +6,8 @@ https://docs.google.com/presentation/d/1-e6PZot13EfjeBECQUuUzoimdlQSBK4Z9Tggvds8
 
 ### 関数呼び出しの規約
 
+System V AMD64 ABIでは、64ビットまでの整数やポインタを引数にする場合、先頭からRDI、RSI、RDX、RCX、R8、R9の順でレジスタを割り当てる
+
 https://refspecs.linuxbase.org/  
 System V Application Binary Interface x86-64 Architecture Processor Supplement Draft Version  
 のv0.99 
