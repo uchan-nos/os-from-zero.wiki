@@ -117,3 +117,5 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,
   101014:	48 89 75 e8          	mov    QWORD PTR [rbp-0x18],rsi
 
 ```
+
+確かにrdi, rsiから値を取り出していることがわかる
