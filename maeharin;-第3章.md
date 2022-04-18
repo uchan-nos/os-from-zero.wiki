@@ -2,21 +2,24 @@
 
 https://docs.google.com/presentation/d/1-e6PZot13EfjeBECQUuUzoimdlQSBK4Z9Tggvds8r_k
 
-## 関数呼び出し時、引数をレジスタで渡してる様子を確認する
+## ブートローダからカーネルを呼び出す部分
 
-関数呼び出しの規約
+### 関数呼び出しの規約
+
 https://refspecs.linuxbase.org/
 System V Application Binary Interface x86-64 Architecture Processor Supplement Draft Versionのv0.99 
 
 
 ![Screenshot from 2022-04-18 13-58-24](https://user-images.githubusercontent.com/1523308/163756956-80dde6f3-3cad-4c34-83e9-2b33bd69467b.png)
 
+### 関数呼び出し時、引数をレジスタで渡してる様子を確認する
+
 
 レジスタで渡してるかどうかは、呼び出し型と呼び出される側のバイナリを逆アセンブルすれば確認できる
 
 デバッグ情報つきでコンパイルして、objdumpのオプションに-Sをつけると、C言語のソースコードと機械語命令を対応づけて表示できる
 
-### 呼び出す側（ブートローダ側）
+#### 呼び出す側（ブートローダ側）
 
 edk2でデバッグ情報つけてビルドする方法。3つある
 https://edk2-docs.gitbook.io/edk-ii-build-specification/12_build_changes_and_customizations/121_building_for_debug
@@ -46,7 +49,7 @@ $ objdump -S -d -M intel Build/MikanLoaderX64/DEBUG_CLANG38/X64/Loader.debug | g
 
 確かに、callする直前にrdiとrsiに値をセットしていることが分かる
 
-### 呼び出される側（カーネル側）
+#### 呼び出される側（カーネル側）
 
 
 kernel.elf（clang++の-gオプションでデバッグ情報つける）
