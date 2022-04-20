@@ -17,7 +17,6 @@ void* operator new(size_t size, void* buf) {
 ```
 
 なぜこのような簡単な定義だけで配置newが使用可能になるのか？ということが分からないので、C++の仕様書を読んでみる。　　
-
 　　
 ### 仕様書に書いてあったこと
 
@@ -83,9 +82,10 @@ C++ではnewやdeleteによる動的なオブジェクト生成がグローバ�
 ### 通常のnewの実装も見てみる（未解決）
 
 配置newではないnew（引数を取らない、ヒープ領域にインスタンスを生成するnew）はどのように定義されているのか。
-手元にあるC++ライブラリのファイルはコンパイルされているので、OSSのライブラリを見てみる
+配置newとは違って呼び出し側からどこにインスタンスを生成するかの指定を行わないため、allocation functionの中でmallocのようなメモリ管理関数を呼び出してヒープ領域の中から使える領域を探し出していると予想。
+手元にあるC++ライブラリのファイルはコンパイルされているので、代わりにOSSとして公開されているC++ライブラリを見てみる。
 
-[Microsoft's C++ Standard Library](https://github.com/microsoft/STL)
+[Microsoft's C++ Standard Library](https://github.com/microsoft/STL)  
 grepしたが、各クラスの中に定義されたoperator newしか見つからなかった。  
 グローバル領域のnewはどこにあるんだろうか・・・
 
