@@ -36,7 +36,7 @@ new式（new-expression）の記法が記載されている。
 > ::<sub>opt</sub>new new-placement<sub>opt</sub>( type-id ) new-initializer<sub>opt</sub>
 
 添字の<sub>opt</sub>はその左にある要素はあってもなくてもいいという意味である。  
-配置newはnewとは異なる演算子ではなく、あくまでnew演算子のパターンの一つだということかもしれない。
+配置newはnewとは異なる演算子ではなく、あくまでnew演算子のパターンの一つだということか。
 
 > If the entity is a non-array object, the new-expression returns a pointer to the object created.  
 > If it is an array, the new-expression returns a pointer to the initial element of the array.
@@ -71,16 +71,14 @@ newやdeleteに関しては別の節を見よ、という誘導があったの�
 > The library provides default definitions for the global allocation and deallocation functions.  
 > Some global allocation and deallocation functions are replaceable (18.6.1).
 
-C++ではnewやdeleteによる動的なオブジェクト生成がグローバルなallocation/deallocation functionを通して可能になっているという記載がある。  
-そしてそれらは置き換え可能である。
+C++ではnewやdeleteによる動的なオブジェクト生成がグローバルなallocation/deallocation functionを通して可能になっているという記載がある。そしてそれらは置き換え可能である。
 
 **3.7.4.1 Allocation functions**  
 
 > The return type shall be void*. The first parameter shall have type std::size_t (18.2).  
 > The first parameter shall not have an associated default argument (8.3.6). 
 
-戻り値の型が`void*`であること、1つ目の仮引数(parameter)が`std::size_t`であること、
-1つ目の引数はデフォルトの値を保つべきではないことが書かれている。
+戻り値の型が`void*`であること、1つ目の仮引数(parameter)が`std::size_t`であること、1つ目の引数はデフォルトの値を持つべきではないことが書かれている。
 
 ### 通常のnewの実装も見てみる（未解決）
 
@@ -88,7 +86,7 @@ C++ではnewやdeleteによる動的なオブジェクト生成がグローバ�
 手元にあるC++ライブラリのファイルはコンパイルされているので、OSSのライブラリを見てみる
 
 [Microsoft's C++ Standard Library](https://github.com/microsoft/STL)
-grepしたが、各クラスの中に定義されたoperator newしか見つからなかった。
+grepしたが、各クラスの中に定義されたoperator newしか見つからなかった。  
 グローバル領域のnewはどこにあるんだろうか・・・
 
 ### まとめ  
