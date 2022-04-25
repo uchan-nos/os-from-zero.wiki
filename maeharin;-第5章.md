@@ -53,6 +53,41 @@ kFontAは uint8_tの配列なので、要素1つあたり8bitのはず。であ�
 objcopyコマンドの結果出力される hankaku.oのファイル形式はelf?（要確認）
 
 
+### p125
+
+ここの処理の理解をクリアにしたい
+
+```cpp
+const uint8_t* GetFont(char c) {
+  auto index = 16 * static_cast<unsigned int>(c);
+  if (index >= reinterpret_cast<uintptr_t>(&_binary_hankaku_bin_size)) {
+    return nullptr;
+  }
+  return &_binary_hankaku_bin_start + index;
+}
+```
+
+- indexは0, 16, 32, 48, 64...と進んでいく
+- `&_binary_hankaku_bin_size` は_binary_hankaku_bin_size変数のアドレス
+- _binary_hankaku_bin_size変数は8bit(1byte)なので、そのアドレスである`&_binary_hankaku_bin_size`に整数を足すと、整数1 = 1byteとして増えていく
+- なので、`&_binary_hankaku_bin_start + index` は、&_binary_hankaku_bin_startが仮に `0x101000` だとすると、 `0x101000`, `0x101010`, `0x101020` のように16byteごと増えていく
+
+こういうイメージのはず
+
+![スクリーンショット 2022-04-25 20 40 51](https://user-images.githubusercontent.com/1523308/165082031-ee54d57e-b98d-4aaf-9147-8cdce9ff4a47.png)
+
+
+
+演算の順番は
+
+```cpp
+return (&_binary_hankaku_bin_start) + index;
+```
+
+となる？
+
+_binary_hankaku_bin_start変数のアドレス？？？
+
 ### p132
 
 ```cpp
