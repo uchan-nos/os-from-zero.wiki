@@ -58,6 +58,10 @@ objcopyコマンドの結果出力される hankaku.oのファイル形式はelf
 ここの処理の理解をクリアにしたい
 
 ```cpp
+extern const uint8_t _binary_hankaku_bin_start;
+extern const uint8_t _binary_hankaku_bin_end;
+extern const uint8_t _binary_hankaku_bin_size;
+
 const uint8_t* GetFont(char c) {
   auto index = 16 * static_cast<unsigned int>(c);
   if (index >= reinterpret_cast<uintptr_t>(&_binary_hankaku_bin_size)) {
@@ -70,23 +74,14 @@ const uint8_t* GetFont(char c) {
 - indexは0, 16, 32, 48, 64...と進んでいく
 - `&_binary_hankaku_bin_size` は_binary_hankaku_bin_size変数のアドレス
 - _binary_hankaku_bin_size変数は8bit(1byte)なので、そのアドレスである`&_binary_hankaku_bin_size`に整数を足すと、整数1 = 1byteとして増えていく
-- なので、`&_binary_hankaku_bin_start + index` は、&_binary_hankaku_bin_startが仮に `0x101000` だとすると、 `0x101000`, `0x101010`, `0x101020` のように16byteごと増えていく
+- なので、`&_binary_hankaku_bin_start + index` は、&_binary_hankaku_bin_startが仮に `0x101000` だとすると、 `0x101000`, `0x101010`, `0x101020` のように16byteごと増えていく。ちなみに、 `_binary_hankaku_bin_start + index`とすると当然おかしくなってしまう。_binary_hankaku_bin_startの中身はフォントデータの最初の8bitそのものだから。`&`をつけてアドレスに対しての演算にしないと意味がない
+
 
 こういうイメージのはず
 
 ![スクリーンショット 2022-04-25 20 40 51](https://user-images.githubusercontent.com/1523308/165082031-ee54d57e-b98d-4aaf-9147-8cdce9ff4a47.png)
 
 
-
-演算の順番は
-
-```cpp
-return (&_binary_hankaku_bin_start) + index;
-```
-
-となる？
-
-_binary_hankaku_bin_start変数のアドレス？？？
 
 ### p132
 
