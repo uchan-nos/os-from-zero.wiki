@@ -58,13 +58,34 @@ $ xxd -c 1 -b hankaku.bin
 
 asciiコードで0は48。16x48=768=0x300 あたりを見てみる。たしかに0っぽいフォントになりそう
 
-
+![Screenshot from 2022-04-25 23-29-50](https://user-images.githubusercontent.com/1523308/165110394-4e443924-0002-4f26-a403-06ad9af42bba.png)
 
 ### p125
 
-objcopyコマンドの結果出力される hankaku.oのファイル形式はelf?（要確認）
+objcopyコマンドの結果出力される hankaku.oとは？
 
-![Screenshot from 2022-04-25 23-29-50](https://user-images.githubusercontent.com/1523308/165110394-4e443924-0002-4f26-a403-06ad9af42bba.png)
+```
+$ objcopy -I binary -O elf64-x86-64 -B i386:x86-64 hankaku.bin hankaku.o
+```
+
+※オプションの意味は？
+
+elf形式
+
+```
+$ readelf -a hankaku.o
+```
+
+```
+Symbol table '.symtab' contains 5 entries:
+   番号:      値         サイズ タイプ  Bind   Vis      索引名
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 
+     2: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    1 _binary_hankaku_bin_start
+     3: 0000000000001000     0 NOTYPE  GLOBAL DEFAULT    1 _binary_hankaku_bin_end
+     4: 0000000000001000     0 NOTYPE  GLOBAL DEFAULT  ABS _binary_hankaku_bin_size
+```
+
 
 ### p125
 
