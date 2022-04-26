@@ -105,6 +105,7 @@ const uint8_t* GetFont(char c) {
 }
 ```
 
+- なんでuint8_t？
 - indexは0, 16, 32, 48, 64...と進んでいく
 - サイズを取得するのに、なんで `_binary_hankaku_bin_size` ではなく `&_binary_hankaku_bin_size`? うーん、objcpyの仕様？
 - `&_binary_hankaku_bin_start` は_binary_hankaku_bin_start変数のアドレス
