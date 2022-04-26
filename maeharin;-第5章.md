@@ -61,23 +61,32 @@ int main() {
 ```
 
 ```
-clang++ -O0 main.cpp
-objdump -M intel -d a.out
+clang++ -O0 -g main.cpp
+objdump -S -M intel -d a.out
 ```
 
 ```
 0000000000401110 <main>:
+#include <cstdint>
+
+int main() {
   401110:       55                      push   rbp
   401111:       48 89 e5                mov    rbp,rsp
   401114:       c7 45 fc 00 00 00 00    mov    DWORD PTR [rbp-0x4],0x0
+  uint8_t a = 16;
   40111b:       c6 45 fb 10             mov    BYTE PTR [rbp-0x5],0x10
+  int b = 2;
   40111f:       c7 45 f4 02 00 00 00    mov    DWORD PTR [rbp-0xc],0x2
+  if (a << b) {
   401126:       0f b6 45 fb             movzx  eax,BYTE PTR [rbp-0x5]
   40112a:       8b 4d f4                mov    ecx,DWORD PTR [rbp-0xc]
   40112d:       d3 e0                   shl    eax,cl
   40112f:       83 f8 00                cmp    eax,0x0
   401132:       0f 84 05 00 00 00       je     40113d <main+0x2d>
+    // do notion
+  }
   401138:       e9 00 00 00 00          jmp    40113d <main+0x2d>
+}
   40113d:       8b 45 fc                mov    eax,DWORD PTR [rbp-0x4]
   401140:       5d                      pop    rbp
   401141:       c3                      ret    
