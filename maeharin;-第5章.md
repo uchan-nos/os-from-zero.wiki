@@ -46,6 +46,46 @@ c++では演算結果が0ならfalse。「それ以外なら」trueになるか�
 
 kFontAは uint8_tの配列なので、要素1つあたり8bitのはず。であれば  kFont[dy] << dxの結果も8bitのはずなのに、なんで16bit分表に書かれている？
 
+サンプル
+
+```cpp
+#include <cstdint>
+
+int main() {
+  uint8_t a = 16;
+  int b = 2;
+  if (a << b) {
+    // do notion
+  }
+}
+```
+
+```
+clang++ -O0 main.cpp
+objdump -M intel -d a.out
+```
+
+```
+0000000000401110 <main>:
+  401110:       55                      push   rbp
+  401111:       48 89 e5                mov    rbp,rsp
+  401114:       c7 45 fc 00 00 00 00    mov    DWORD PTR [rbp-0x4],0x0
+  40111b:       c6 45 fb 10             mov    BYTE PTR [rbp-0x5],0x10
+  40111f:       c7 45 f4 02 00 00 00    mov    DWORD PTR [rbp-0xc],0x2
+  401126:       0f b6 45 fb             movzx  eax,BYTE PTR [rbp-0x5]
+  40112a:       8b 4d f4                mov    ecx,DWORD PTR [rbp-0xc]
+  40112d:       d3 e0                   shl    eax,cl
+  40112f:       83 f8 00                cmp    eax,0x0
+  401132:       0f 84 05 00 00 00       je     40113d <main+0x2d>
+  401138:       e9 00 00 00 00          jmp    40113d <main+0x2d>
+  40113d:       8b 45 fc                mov    eax,DWORD PTR [rbp-0x4]
+  401140:       5d                      pop    rbp
+  401141:       c3                      ret    
+  401142:       66 2e 0f 1f 84 00 00    nop    WORD PTR cs:[rax+rax*1+0x0]
+  401149:       00 00 00 
+  40114c:       0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+
+```
 
 ### p125
 
