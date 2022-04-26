@@ -70,6 +70,13 @@ $ objcopy -I binary -O elf64-x86-64 -B i386:x86-64 hankaku.bin hankaku.o
 
 ※オプションの意味は？
 
+|option|意味|
+|---|---|
+|-I bfdname --input-target=bfdname|Consider the source file’s object format to be bfdname, rather than attempting to deduce it. See Target Selection, for more information.|
+|-O bfdname --output-target=bfdname|Write the output file using the object format bfdname. See Target Selection, for more information.|
+|-B bfdarch --binary-architecture=bfdarch|Useful when transforming a architecture-less input file into an object file. In this case the output architecture can be set to bfdarch. This option will be ignored if the input file has a known bfdarch. You can access this binary data inside a program by referencing the special symbols that are created by the conversion process. These symbols are called _binary_objfile_start, _binary_objfile_end and _binary_objfile_size. e.g. you can transform a picture file into an object file and then access it in your code using these symbols.|
+
+
 elf形式
 
 ```
