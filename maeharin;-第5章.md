@@ -130,13 +130,15 @@ const uint8_t* GetFont(char c) {
 
 - なんでuint8_t？
 - indexは0, 16, 32, 48, 64...と進んでいく
-- サイズを取得するのに、なんで `_binary_hankaku_bin_size` ではなく `&_binary_hankaku_bin_size`? うーん、objcpyの仕様？
+- サイズを取得するのに、なんで `_binary_hankaku_bin_size` ではなく `&_binary_hankaku_bin_size`? うーん、objcopyの仕様？
+- objcopyのmanを見ても詳細は書かれてない
+- 参考になりそう？ http://elm-chan.org/junk/32bit/binclude_j.html　でも、どうしてアドレスで取得するのかは分からない
 - `&_binary_hankaku_bin_start` は_binary_hankaku_bin_start変数のアドレス
 - _binary_hankaku_bin_start変数は8bit(1byte)なので、そのアドレスである`&_binary_hankaku_bin_start`に整数を足すと、整数1 = 1byteとして増えていく
 - なので、`&_binary_hankaku_bin_start + index` は、&_binary_hankaku_bin_startが仮に `0x101000` だとすると、 `0x101000`, `0x101010`, `0x101020` のように16byteごと増えていく。ちなみに、 `_binary_hankaku_bin_start + index`とすると当然おかしくなってしまう。_binary_hankaku_bin_startの中身はフォントデータの最初の8bitそのものだから。`&`をつけてアドレスに対しての演算にしないと意味がない
 
 
-こういうイメージのはず
+こういうイメージ?
 
 ![スクリーンショット 2022-04-25 20 40 51](https://user-images.githubusercontent.com/1523308/165082031-ee54d57e-b98d-4aaf-9147-8cdce9ff4a47.png)
 
