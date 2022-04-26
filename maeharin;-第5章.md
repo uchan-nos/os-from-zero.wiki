@@ -134,8 +134,7 @@ const uint8_t* GetFont(char c) {
 - objcopyのmanを見ても詳細は書かれてない
 - 参考になりそう？ http://elm-chan.org/junk/32bit/binclude_j.html　でも、どうしてアドレスで取得するのかは分からない
 - `&_binary_hankaku_bin_start` は_binary_hankaku_bin_start変数のアドレス
-- _binary_hankaku_bin_start変数は8bit(1byte)なので、そのアドレスである`&_binary_hankaku_bin_start`に整数を足すと、整数1 = 1byteとして増えていく
-- なので、`&_binary_hankaku_bin_start + index` は、&_binary_hankaku_bin_startが仮に `0x101000` だとすると、 `0x101000`, `0x101010`, `0x101020` のように16byteごと増えていく。ちなみに、 `_binary_hankaku_bin_start + index`とすると当然おかしくなってしまう。_binary_hankaku_bin_startの中身はフォントデータの最初の8bitそのものだから。`&`をつけてアドレスに対しての演算にしないと意味がない
+- _binary_hankaku_bin_start変数は8bit(1byte)なので、そのアドレスである`&_binary_hankaku_bin_start`に整数を足すと、整数1 = 1byteとして増えていく。そして、indexは0, 16, 32..と進んでいくので、`&_binary_hankaku_bin_start + index` は、&_binary_hankaku_bin_startが仮に `0x101000` だとすると、 `0x101000`, `0x101010`, `0x101020` のように16byteごと増えていく。ちなみに、 `_binary_hankaku_bin_start + index`とすると当然おかしくなってしまう。_binary_hankaku_bin_startの中身はフォントデータの最初の8bitそのものだから。`&`をつけてアドレスに対しての演算にしないと意味がない
 
 
 こういうイメージ?
