@@ -210,3 +210,70 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,
 ```
 
 ## 3.7 ポインタ入門（2）：ポインタとアセンブリ言語
+
+
+例
+
+
+foo.cpp
+
+```cpp
+void foo() {
+  int aa = 1;
+  int bb = 2;
+  int cc = 3;
+}
+
+int main() {
+  int a = 1;
+  int b = 2;
+  foo();
+} 
+```
+
+```
+$ clang++ -g -mno-red-zone foo.cpp
+$ objdump -S -d -M intel a.out 
+```
+
+```
+0000000000401110 <_Z3foov>:
+void foo() {
+  401110:	55                   	push   rbp
+  401111:	48 89 e5             	mov    rbp,rsp
+  401114:	48 83 ec 0c          	sub    rsp,0xc
+  int aa = 1;
+  401118:	c7 45 fc 01 00 00 00 	mov    DWORD PTR [rbp-0x4],0x1
+  int bb = 2;
+  40111f:	c7 45 f8 02 00 00 00 	mov    DWORD PTR [rbp-0x8],0x2
+  int cc = 3;
+  401126:	c7 45 f4 03 00 00 00 	mov    DWORD PTR [rbp-0xc],0x3
+}
+  40112d:	48 83 c4 0c          	add    rsp,0xc
+  401131:	5d                   	pop    rbp
+  401132:	c3                   	ret    
+  401133:	66 2e 0f 1f 84 00 00 	nop    WORD PTR cs:[rax+rax*1+0x0]
+  40113a:	00 00 00 
+  40113d:	0f 1f 00             	nop    DWORD PTR [rax]
+
+0000000000401140 <main>:
+
+int main() {
+  401140:	55                   	push   rbp
+  401141:	48 89 e5             	mov    rbp,rsp
+  401144:	48 83 ec 10          	sub    rsp,0x10
+  int a = 1;
+  401148:	c7 45 fc 01 00 00 00 	mov    DWORD PTR [rbp-0x4],0x1
+  int b = 2;
+  40114f:	c7 45 f8 02 00 00 00 	mov    DWORD PTR [rbp-0x8],0x2
+  foo();
+  401156:	e8 b5 ff ff ff       	call   401110 <_Z3foov>
+  40115b:	31 c0                	xor    eax,eax
+}
+  40115d:	48 83 c4 10          	add    rsp,0x10
+  401161:	5d                   	pop    rbp
+  401162:	c3                   	ret    
+  401163:	66 2e 0f 1f 84 00 00 	nop    WORD PTR cs:[rax+rax*1+0x0]
+  40116a:	00 00 00 
+  40116d:	0f 1f 00             	nop    DWORD PTR [rax]
+```
