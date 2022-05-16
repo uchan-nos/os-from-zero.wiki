@@ -277,3 +277,6 @@ int main() {
   40116a:	00 00 00 
   40116d:	0f 1f 00             	nop    DWORD PTR [rax]
 ```
+
+図解
+https://docs.google.com/spreadsheets/d/1gG41Xx8ncTesHQwiwZVsUEBU5J-hkJBqC1EBcnpocRQ/edit#gid=926203692
