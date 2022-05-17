@@ -102,7 +102,10 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,+
 > - レッドゾーンはスタックポインタを少し超えたスタック領域のこと
 > - System V AMD64 ABIではRSPの手前128バイトの領域がレッドゾーンと規定されている
 > - この領域は実行中の関数により予約されていて、割り込みハンドラが勝手に変更してはならない、と決められている
-> - すなわち、他の関数を呼び出さない関数（leaf function）はRSPの値を調整することなくレッドゾーンを使って良い。通常、スタックを一時領域としｈて使うにはRSPから使いたい大きさだけ数値を引くが、欲しい領域の大きさが128バイト以下であればRSPの値を調整せずにレッドゾーンを利用できる
+> - すなわち、他の関数を呼び出さない関数（leaf function）はRSPの値を調整することなくレッドゾーンを使って良い。通常、スタックを一時領域として使うにはRSPから使いたい大きさだけ数値を引くが、欲しい領域の大きさが128バイト以下であればRSPの値を調整せずにレッドゾーンを利用できる
+
+
+![redzone](https://user-images.githubusercontent.com/1523308/168774037-2f9a4021-396c-4f4c-b216-2d6e11c6f11a.png)
 
 例
 
@@ -170,6 +173,9 @@ g.o:     ファイル形式 elf64-x86-64
 
 ↑たしかに rspの値は変えずにrsp-0x10のようにrspより手前の番地にアクセスしてる（つまり、redzoneを使っている）
 
+![use_redzone](https://user-images.githubusercontent.com/1523308/168774185-132d2bfb-9116-4dfa-bf65-3ec60e1087be.png)
+
+
 -mno-red-zoneつけてコンパイル
 
 ```
@@ -217,6 +223,8 @@ g.o:     ファイル形式 elf64-x86-64
 ```
 
 ↑たしかに rspの値をsubで手前に更新して、その後rsp+0x10のようにrspより後ろの番地にアクセスしてる（つまり、redzoneを使っていない）
+
+![no_use_redzone](https://user-images.githubusercontent.com/1523308/168774236-cd64ef44-2501-45ae-a468-5d121f1a78b3.png)
 
 
 
