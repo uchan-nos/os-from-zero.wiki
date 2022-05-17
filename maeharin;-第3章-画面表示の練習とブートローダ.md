@@ -222,18 +222,18 @@ int main() {
 }
 ```
 
+-mno-red-zoneつけない場合
+
 ```
-# -mno-red-zoneつけない場合
+$ clang++ -O1 -mno-sse -c g.cpp
+$ objdump -d -M intel g.o
 
-$ clang++ -O1 -mno-sse -c -g g.cpp
-$ objdump -S -d -M intel g.o
+g.o:     ファイル形式 elf64-x86-64
 
-===
+
+セクション .text の逆アセンブル:
 
 0000000000000000 <_Z1gi>:
-
-int g(int index) {
-  int a[16] = {1, 1};
    0:	48 c7 44 24 f0 00 00 	mov    QWORD PTR [rsp-0x10],0x0
    7:	00 00 
    9:	48 c7 44 24 e8 00 00 	mov    QWORD PTR [rsp-0x18],0x0
@@ -255,32 +255,31 @@ int g(int index) {
   53:	b9 02 00 00 00       	mov    ecx,0x2
   58:	0f 1f 84 00 00 00 00 	nop    DWORD PTR [rax+rax*1+0x0]
   5f:	00 
-  for (int i = 2; i < 16; ++i) {
-    a[i] = a[i - 2] + a[i - 1];
   60:	03 44 8c b0          	add    eax,DWORD PTR [rsp+rcx*4-0x50]
   64:	89 44 8c b8          	mov    DWORD PTR [rsp+rcx*4-0x48],eax
-  for (int i = 2; i < 16; ++i) {
   68:	48 83 c1 01          	add    rcx,0x1
   6c:	48 83 f9 10          	cmp    rcx,0x10
   70:	75 ee                	jne    60 <_Z1gi+0x60>
-  }
-  return a[index];
   72:	48 63 c7             	movsxd rax,edi
   75:	8b 44 84 b8          	mov    eax,DWORD PTR [rsp+rax*4-0x48]
   79:	c3                   	ret    
   7a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
-```
 
 ```
-# -mno-red-zoneつける
-$ clang++ -O1 -mno-sse -mno-red-zone -c -g g.cpp
-$ objdump -S -d -M intel g.o
+
+-mno-red-zoneつける
+
+```
+$ clang++ -O1 -mno-sse -mno-red-zone -c g.cpp
+$ objdump -d -M intel g.o
+
+g.o:     ファイル形式 elf64-x86-64
+
+
+セクション .text の逆アセンブル:
 
 0000000000000000 <_Z1gi>:
-
-int g(int index) {
    0:	48 83 ec 48          	sub    rsp,0x48
-  int a[16] = {1, 1};
    4:	48 c7 44 24 38 00 00 	mov    QWORD PTR [rsp+0x38],0x0
    b:	00 00 
    d:	48 c7 44 24 30 00 00 	mov    QWORD PTR [rsp+0x30],0x0
@@ -301,16 +300,11 @@ int g(int index) {
   51:	b8 01 00 00 00       	mov    eax,0x1
   56:	b9 02 00 00 00       	mov    ecx,0x2
   5b:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
-  for (int i = 2; i < 16; ++i) {
-    a[i] = a[i - 2] + a[i - 1];
   60:	03 44 8c f8          	add    eax,DWORD PTR [rsp+rcx*4-0x8]
   64:	89 04 8c             	mov    DWORD PTR [rsp+rcx*4],eax
-  for (int i = 2; i < 16; ++i) {
   67:	48 83 c1 01          	add    rcx,0x1
   6b:	48 83 f9 10          	cmp    rcx,0x10
   6f:	75 ef                	jne    60 <_Z1gi+0x60>
-  }
-  return a[index];
   71:	48 63 c7             	movsxd rax,edi
   74:	8b 04 84             	mov    eax,DWORD PTR [rsp+rax*4]
   77:	48 83 c4 48          	add    rsp,0x48
