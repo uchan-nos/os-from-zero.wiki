@@ -180,7 +180,7 @@ objdump -S -d -M intel kernel.elf
 0000000000101000 <KernelMain>:
 #include <cstdint>
 
-extern "C" void KernelMain(uint64_t frame_buffer_base,
+extern "C" void KernelMain(uint64_t frame_buffer_base,+
                            uint64_t frame_buffer_size) {
   101000:	55                   	push   rbp
   101001:	48 89 e5             	mov    rbp,rsp
@@ -222,7 +222,7 @@ int main() {
 }
 ```
 
--mno-red-zoneつけない場合
+-mno-red-zoneつけずにコンパイル（つまり、red-zoneを使う）
 
 ```
 $ clang++ -O1 -mno-sse -c g.cpp
@@ -267,7 +267,9 @@ g.o:     ファイル形式 elf64-x86-64
 
 ```
 
--mno-red-zoneつける
+↑たしかに rspの値は変えずにrsp-0x10のようにrspより手前の番地にアクセスしてる（つまり、redzoneを使っている）
+
+-mno-red-zoneつけてコンパイル
 
 ```
 $ clang++ -O1 -mno-sse -mno-red-zone -c g.cpp
@@ -312,6 +314,9 @@ g.o:     ファイル形式 elf64-x86-64
   7c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
 
 ```
+
+↑たしかに rspの値をsubで手前に更新して、その後rsp+0x10のようにrspより後ろの番地にアクセスしてる（つまり、redzoneを使っていない）
+
 
 ## 3.7 ポインタ入門（2）：ポインタとアセンブリ言語
 
