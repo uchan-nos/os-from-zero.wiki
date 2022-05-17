@@ -107,7 +107,7 @@ extern "C" void KernelMain(uint64_t frame_buffer_base,+
 
 ![redzone](https://user-images.githubusercontent.com/1523308/168774037-2f9a4021-396c-4f4c-b216-2d6e11c6f11a.png)
 
-例
+例（教科書P81）
 
 g.cpp
 
@@ -234,10 +234,24 @@ g.o:     ファイル形式 elf64-x86-64
 > - ポインタとは「指し示す先のアドレスと型を組み合わせたもの」といえる
 > - キャスト後のポインタが指すアドレスは同じで、指す先の型が変わるだけ
 
-教科書P87のコードを図示すると
+例（教科書P87）
 
+```cpp
+#include <iostream>
+int main() {
+  unsigned long long_var = 0x40200000;
+  float* float_ptr = (float*)&long_var;
+  std::cout << *float_ptr << std::endl; // 2.5
 
+  *float_ptr = 1.0;
+  std::cout << std::hex << long_var << std::endl; // 3f800000
+  return 0;
+}
+```
 
+![cast01](https://user-images.githubusercontent.com/1523308/168776374-99dae648-0326-49a2-886a-e26c58ccef05.png)
+
+![cast02](https://user-images.githubusercontent.com/1523308/168776386-d3dc80a5-6fa7-4e2e-bdcc-43f05bc0a90e.png)
 
 
 ## 3.7 ポインタ入門（2）：ポインタとアセンブリ言語
