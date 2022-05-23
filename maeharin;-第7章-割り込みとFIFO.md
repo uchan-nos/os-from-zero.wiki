@@ -52,6 +52,18 @@ std::array<InterruptDescriptor, 256> idt;
 ```
 
 ```cpp
+// 割り込み記述子を表す構造体
+// 計16バイト
+// __attribute__((packed))を使うことでパディング防止してる
+struct InterruptDescriptor {
+  uint16_t offset_low;
+  uint16_t segment_selector;
+  InterruptDescriptorAttribute attr;
+  uint16_t offset_middle;
+  uint32_t offset_high;
+  uint32_t reserved;
+} __attribute__((packed));
+
 union InterruptDescriptorAttribute {
   uint16_t data;
   struct {
@@ -62,16 +74,6 @@ union InterruptDescriptorAttribute {
     uint16_t descriptor_privilege_level : 2;
     uint16_t present : 1;
   } __attribute__((packed)) bits;
-} __attribute__((packed));
-
-
-struct InterruptDescriptor {
-  uint16_t offset_low;
-  uint16_t segment_selector;
-  InterruptDescriptorAttribute attr;
-  uint16_t offset_middle;
-  uint32_t offset_high;
-  uint32_t reserved;
 } __attribute__((packed));
 ```
 
