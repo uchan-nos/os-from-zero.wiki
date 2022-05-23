@@ -55,39 +55,56 @@ std::array<InterruptDescriptor, 256> idt;
 // 割り込み記述子を表す構造体
 // 計16バイト
 // __attribute__((packed))を使うことでパディング防止してる
+// `__attribute__((packed))` とは構造体の各フィールドを詰めて配置するためのコンパイラ拡張
+// ハードウェアの仕様で定まったデータ構造を構造体として表現するには、コンパイラが勝手にパディング入れたらまずいから
 struct InterruptDescriptor {
+  // offset_low, offset_middle, offset_highの3つは組み合わせて64ビットアドレスを表現すうｒ
+  // 割り込みハンドラのアドレスを設定するフィールド
+  // 3つを組み合わせて64ビットアドレスを表現。3つに別れているのは歴史的経緯
   uint16_t offset_low;
+
+  // この割り込みハンドラを実行する際のコードセグメント
+  // コードセグメントとは実行可能コードがおいてあるメモリ区間（セグメント）
+  // セグメンテーション機能について：x86-64の64ビットモードでは、メモリを区間に分ける機能は無効化されており、
+  // 単にメモリ全体の属性を指定するだけの機能になっている
   uint16_t segment_selector;
+
   InterruptDescriptorAttribute attr;
+
+  // 前述の通り
   uint16_t offset_middle;
   uint32_t offset_high;
+
+  // 予約フィールド
   uint32_t reserved;
 } __attribute__((packed));
 
 union InterruptDescriptorAttribute {
   uint16_t data;
+  // 型 フィード名 : ビット幅 という書き方でビットフィールドになる
+  // 構造体の通常のフィールドは1バイト単位でしか名前を付けられないが、
+  // ビットフィールドを用いるとビット単位で名前を付けられる
+  // 各行に書いてある型はあまり重要ではなく、ビット幅以上の幅を持つ符号なし整数を指定すればOK
   struct {
+    // 本書では常に0
     uint16_t interrupt_stack_table : 3;
+
     uint16_t : 5;
+
+    // 記述子の種別（設定可能な値は14(Interrupt Gate)か15（Trap Gate）のみ。通常の割り込みなら14を設定）
     DescriptorType type : 4;
+
     uint16_t : 1;
+
+    // DPL: 割り込みハンドラの実行権限。20.2を参照。割り込み記述子のDPLには殆どの場合0で大丈夫
     uint16_t descriptor_privilege_level : 2;
+
+    // 記述子が有効であるかどうかのフラグ。1にする
     uint16_t present : 1;
   } __attribute__((packed)) bits;
 } __attribute__((packed));
 ```
 
-
-- offset_low, offset_middle, offset_high: 割り込みハンドラのアドレスを設定するフィールド。3つを組み合わせて64ビットアドレスを表現。3つに別れているのは歴史的経緯|
-- segment_selector: この割り込みハンドラを実行する際のコードセグメント。コードセグメントは実行可能コードがおいてあるメモリ区間（セグメント）。セグメンテーション機能。x86-64の64ビットモードでは、メモリを区間に分ける機能は無効化されており、単にメモリ全体の属性を指定するだけの機能になっている
-- attr
-  - type：記述子の種別（設定可能な値は14(Interrupt Gate)か15（Trap Gate）のみ。通常の割り込みなら14を設定）
-  - descriptor_privilege_level（DPL): 割り込みハンドラの実行権限。20.2を参照。割り込み記述子のDPLには殆どの場合0で大丈夫
-  - interrupt_stack_table：本書では常に0
-  - present：記述子が有効であるかどうかのフラグ。1
-
-
-`__attribute__((packed))` とは構造体の各フィールドを詰めて配置するためのコンパイラ拡張（パディングを防止）。ハードウェアの仕様で定まったデータ構造を構造体として表現するには、コンパイラが勝手にパディング入れたらまずいから
 
 ## 7.4 割り込み記述子の設定
 
@@ -113,7 +130,7 @@ union InterruptDescriptorAttribute {
 global GetCS  ; uint16_t GetCS(void);
 GetCS:
     xor eax, eax  ; also clears upper 32 bits of rax
-    mov ax, cs
+    mov ax, cs ; csレジスタの値が現在のコードセグメントのセレクタ値？
     ret
 ```
 
@@ -153,7 +170,7 @@ LoadIDT:
     sub rsp, 10
     mov [rsp], di  ; limit
     mov [rsp + 2], rsi  ; offset
-    lidt [rsp]
+    lidt [rsp] ; この命令でIDTの場所をCPUに登録
     mov rsp, rbp
     pop rbp
     ret
