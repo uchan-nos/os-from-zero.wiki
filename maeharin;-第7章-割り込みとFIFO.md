@@ -176,11 +176,112 @@ LoadIDT:
     ret
 ```
 
-
+ここまでで事前準備は完了。ここからは割り込みをどうやって発生させるか
 
 ## 7.5 MSI割り込み
 
+- xHCIでは割り込みの発生方法として PCI規格が定めるMSI（Mwssage Signaled Interrupts)を採用
+- MSI（および拡張規格のMSI-X)は信号制は使わず、メモリバスへの書き込み動作により割り込みを発生させる
+- MSIおよびMSI-Xわりい込みでは、特定のメモリアドレス（Message Address）に対して32ビットの値（Message Data）を書き込むことで割り込みを発生させる
+- メモリアドレスと値のフォーマットはPCI規格の外側（CPU側）の仕様で規定されている
+  - x86-64の場合のフォーマット：
+    - Message Addressレジスタ: Destination IDには割り込みを通知するCPUコアの番号（Local APIC ID)を設定
+    - Message Dataレジスタ：Vectorには割り込みベクタ番号を設定
+
+```cpp
+  const uint8_t bsp_local_apic_id = *reinterpret_cast<const uint32_t*>(0xfee00020) >> 24;
+
+  // xHCに対してMSI割り込みを設定する
+  // ※bsp_local_apic_idで指定されるCPUコアに対し、InterruptVector::kXHCIで指定される割り込みを発生させるという設定になる
+  pci::ConfigureMSIFixedDestination(
+      *xhc_dev,
+      bsp_local_apic_id,
+      pci::MSITriggerMode::kLevel,
+      pci::MSIDeliveryMode::kFixed,
+      InterruptVector::kXHCI,
+      0
+  );
+```
+
+```cpp
+  Error ConfigureMSIFixedDestination(
+      const Device& dev, uint8_t apic_id,
+      MSITriggerMode trigger_mode, MSIDeliveryMode delivery_mode,
+      uint8_t vector, unsigned int num_vector_exponent) {
+    uint32_t msg_addr = 0xfee00000u | (apic_id << 12);
+    uint32_t msg_data = (static_cast<uint32_t>(delivery_mode) << 8) | vector;
+    if (trigger_mode == MSITriggerMode::kLevel) {
+      msg_data |= 0xc000;
+    }
+    return ConfigureMSI(dev, msg_addr, msg_data, num_vector_exponent);
+  }
+
+  Error ConfigureMSI(const Device& dev, uint32_t msg_addr, uint32_t msg_data,
+                     unsigned int num_vector_exponent) {
+    uint8_t cap_addr = ReadConfReg(dev, 0x34) & 0xffu;
+    uint8_t msi_cap_addr = 0, msix_cap_addr = 0;
+    while (cap_addr != 0) {
+      auto header = ReadCapabilityHeader(dev, cap_addr);
+      if (header.bits.cap_id == kCapabilityMSI) {
+        msi_cap_addr = cap_addr;
+      } else if (header.bits.cap_id == kCapabilityMSIX) {
+        msix_cap_addr = cap_addr;
+      }
+      cap_addr = header.bits.next_ptr;
+    }
+
+    if (msi_cap_addr) {
+      return ConfigureMSIRegister(dev, msi_cap_addr, msg_addr, msg_data, num_vector_exponent);
+    } else if (msix_cap_addr) {
+      return ConfigureMSIXRegister(dev, msix_cap_addr, msg_addr, msg_data, num_vector_exponent);
+    }
+    return MAKE_ERROR(Error::kNoPCIMSI);
+  }
+
+  /** @brief 指定された MSI レジスタを設定する */
+  Error ConfigureMSIRegister(const Device& dev, uint8_t cap_addr,
+                            uint32_t msg_addr, uint32_t msg_data,
+                            unsigned int num_vector_exponent) {
+    auto msi_cap = ReadMSICapability(dev, cap_addr);
+
+    if (msi_cap.header.bits.multi_msg_capable <= num_vector_exponent) {
+      msi_cap.header.bits.multi_msg_enable =
+        msi_cap.header.bits.multi_msg_capable;
+    } else {
+      msi_cap.header.bits.multi_msg_enable = num_vector_exponent;
+    }
+
+    msi_cap.header.bits.msi_enable = 1;
+    msi_cap.msg_addr = msg_addr;
+    msi_cap.msg_data = msg_data;
+
+    WriteMSICapability(dev, cap_addr, msi_cap);
+    return MAKE_ERROR(Error::kSuccess);
+  }
+
+  /** @brief 指定された MSI レジスタを設定する */
+  Error ConfigureMSIXRegister(const Device& dev, uint8_t cap_addr,
+                             uint32_t msg_addr, uint32_t msg_data,
+                             unsigned int num_vector_exponent) {
+    return MAKE_ERROR(Error::kNotImplemented);
+  }
+```
+
 
 ## 7.6 割り込みのまとめ
+
+教科書に書いてあるとおり
+
+## 7.7 割り込みハンドラの高速化
+
+
+## 7.8 FIFOとFILO
+
+
+## 7.9 キューの実装
+
+
+## 7.10 キューを使った割り込み高速化
+
 
 
