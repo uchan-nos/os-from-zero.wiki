@@ -75,7 +75,87 @@ struct InterruptDescriptor {
 } __attribute__((packed));
 ```
 
+
+- offset_low, offset_middle, offset_high: 割り込みハンドラのアドレスを設定するフィールド。3つを組み合わせて64ビットアドレスを表現。3つに別れているのは歴史的経緯|
+- segment_selector: この割り込みハンドラを実行する際のコードセグメント。コードセグメントは実行可能コードがおいてあるメモリ区間（セグメント）。セグメンテーション機能。x86-64の64ビットモードでは、メモリを区間に分ける機能は無効化されており、単にメモリ全体の属性を指定するだけの機能になっている
+- attr
+  - type：記述子の種別（設定可能な値は14(Interrupt Gate)か15（Trap Gate）のみ。通常の割り込みなら14を設定）
+  - descriptor_privilege_level（DPL): 割り込みハンドラの実行権限。20.2を参照。割り込み記述子のDPLには殆どの場合0で大丈夫
+  - interrupt_stack_table：本書では常に0
+  - present：記述子が有効であるかどうかのフラグ。1
+
+
+`__attribute__((packed))` とは構造体の各フィールドを詰めて配置するためのコンパイラ拡張（パディングを防止）。ハードウェアの仕様で定まったデータ構造を構造体として表現するには、コンパイラが勝手にパディング入れたらまずいから
+
 ## 7.4 割り込み記述子の設定
+
+```cpp
+  // 現在のコードセグメントのセレクタ値を取得
+  const uint16_t cs = GetCS();
+
+  // 
+  SetIDTEntry(
+    idt[InterruptVector::kXHCI],
+    MakeIDTAttr(DescriptorType::kInterruptGate, 0),
+    reinterpret_cast<uint64_t>(IntHandlerXHCI),
+    cs
+  );
+
+  LoadIDT(
+    sizeof(idt) - 1,
+    reinterpret_cast<uintptr_t>(&idt[0])
+  );
+```
+
+```asm
+global GetCS  ; uint16_t GetCS(void);
+GetCS:
+    xor eax, eax  ; also clears upper 32 bits of rax
+    mov ax, cs
+    ret
+```
+
+```cpp
+void SetIDTEntry(InterruptDescriptor& desc,
+                 InterruptDescriptorAttribute attr,
+                 uint64_t offset,
+                 uint16_t segment_selector) {
+  desc.attr = attr;
+  desc.offset_low = offset & 0xffffu;
+  desc.offset_middle = (offset >> 16) & 0xffffu;
+  desc.offset_high = offset >> 32;
+  desc.segment_selector = segment_selector;
+}
+```
+
+```cpp
+constexpr InterruptDescriptorAttribute MakeIDTAttr(
+    DescriptorType type,
+    uint8_t descriptor_privilege_level,
+    bool present = true,
+    uint8_t interrupt_stack_table = 0) {
+  InterruptDescriptorAttribute attr{};
+  attr.bits.interrupt_stack_table = interrupt_stack_table;
+  attr.bits.type = type;
+  attr.bits.descriptor_privilege_level = descriptor_privilege_level;
+  attr.bits.present = present;
+  return attr;
+}
+```
+
+```asm
+global LoadIDT  ; void LoadIDT(uint16_t limit, uint64_t offset);
+LoadIDT:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 10
+    mov [rsp], di  ; limit
+    mov [rsp + 2], rsi  ; offset
+    lidt [rsp]
+    mov rsp, rbp
+    pop rbp
+    ret
+```
 
 
 
