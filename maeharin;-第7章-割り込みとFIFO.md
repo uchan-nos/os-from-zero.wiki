@@ -274,6 +274,10 @@ LoadIDT:
 
 ## 7.7 割り込みハンドラの高速化
 
+差分を見るのがわかりやすい
+
+https://github.com/uchan-nos/mikanos/compare/osbook_day07a...osbook_day07b
+
 
 ## 7.8 FIFOとFILO
 
