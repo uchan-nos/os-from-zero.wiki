@@ -5,6 +5,10 @@ USB MIDIキーボードをmikanosにつないで、音を出せるようにし�
 - [Universal Serial Bus Device Class Definition for MIDI Devices 1.0 1999](https://www.usb.org/sites/default/files/midi10.pdf)
 - [Universal Serial Bus Device Class Definition for Audio Devices 1.0 1998](https://www.usb.org/sites/default/files/audio10.pdf)
 
+## 環境
+
+- KORG USB MIDIキーボード microKEY-25 
+
 ## USB MIDIキーボードをQEMUで認識する
 
 QEMUでMIDIキーボード認識するには、uchanさんが書いてくれてるこちらをやれば出来た
