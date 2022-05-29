@@ -32,3 +32,35 @@ https://www.usb.org/sites/default/files/audio10.pdf
 いずれもbInterfaceClassは0x01
 
 mikanosでデバッグしたら、bInterfaceClass, bInterfaceSubClass, bInterfaceProtocolはそれぞれ「1, 3, 0」だったので、この値の場合はmidi用のクラスドライバをnewするようにすればよさそう
+
+## endpointの設定
+
+前提として、転送方法の種類は以下4つがある
+
+1. control
+2. isochronous
+3. bulk
+4. interrupt
+
+mikanos上だとここで定義されてる
+
+```cpp
+namespace usb {
+  enum class EndpointType {
+    kControl = 0,
+    kIsochronous = 1,
+    kBulk = 2,
+    kInterrupt = 3,
+  };
+```
+
+https://github.com/uchan-nos/mikanos/blob/d4048a3a0eda64c6c533bcdba0e2f494d17c3b06/kernel/usb/endpoint.hpp#L12-L17
+
+MIDIはエンドポイントでの転送方法にbulkを使うみたい
+
+> 3.2.1 MIDI Endpoints and Embedded MIDI Jacks
+The USB-MIDI Converter typically contains one or more MIDI IN and/or MIDI OUT endpoints. These
+endpoints use bulk transfers to exchange data with the Host. Consequently, a large quantity of USB-MIDI
+data can simultaneously be sent by an application without missing any MIDI events. Therefore, music
+applications can perform complex MIDI operations, including sending many MIDI Note On messages at the
+same time to more smoothly play the most complex music.
