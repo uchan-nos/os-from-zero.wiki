@@ -1,24 +1,33 @@
 自作OSモクモクめも
 
-MIDIキーボードが繋がってることをmikanosで確認したぞ。繋がってるだけで、キーボードは反応してない。ここからスタート。（まだ何もコード変更してない） 
+## 仕様等
 
-![FT1G0h4akAAw67V](https://user-images.githubusercontent.com/1523308/170816978-4a2e3816-dde5-43f8-9eab-bf8ea77e8016.jpeg)
+- [Universal Serial Bus Device Class Definition for MIDI Devices 1.0 1999](https://www.usb.org/sites/default/files/midi10.pdf)
+- [Universal Serial Bus Device Class Definition for Audio Devices 1.0 1998](https://www.usb.org/sites/default/files/audio10.pdf)
 
-hikaliumさんに教えてもらったMIDIデバイス用のUSBクラス定義
-
-https://www.usb.org/sites/default/files/midi10.pdf
+## USB MIDIキーボードをQEMUで認識する
 
 QEMUでMIDIキーボード認識するには、uchanさんが書いてくれてるこちらをやれば出来た
 
 https://github.com/uchan-nos/os-from-zero/wiki/uchan%3B-MikanOS%E3%81%ABUSB-CDC%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%AB%E9%80%9A%E4%BF%A1
 
+MIDIキーボードが繋がってることをmikanosで確認したぞ。繋がってるだけで、キーボードは反応してない。ここからスタート。（まだ何もコード変更してない） 
+
+![FT1G0h4akAAw67V](https://user-images.githubusercontent.com/1523308/170816978-4a2e3816-dde5-43f8-9eab-bf8ea77e8016.jpeg)
+
+
+
+## MIDIクラスドライバを作る
+
 USB MIDIデバイスのbDeviceClassは0みたい。mikanosでデバッグしてもそうだった。bDeviceClassが0なら、mikanosのNewClassDriver()内の分岐でmidi用のクラスドライバをnewすればよさそう
 
 ここの分岐
 
+https://github.com/uchan-nos/mikanos/blob/86b63b36e438ae40d37e91a4bda2166f06e31a71/kernel/usb/device.cpp#L82-L100
+
+
 ![スクリーンショット 2022-05-28 17 04 45](https://user-images.githubusercontent.com/1523308/170817013-5850392c-42e3-410e-a378-26715821431d.png)
 
-https://github.com/uchan-nos/mikanos/blob/86b63b36e438ae40d37e91a4bda2166f06e31a71/kernel/usb/device.cpp#L82-L100
 
 bInterfaceClass, bInterfaceSubClassは「Universal Serial Bus Device Class Definition for Audio Devices」を参照とのこと。bInterfaceProtocolは0
 
