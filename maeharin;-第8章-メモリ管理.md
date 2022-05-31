@@ -37,4 +37,52 @@ are now of type MemoryType.
 つまり、上記のAllocatePagesメソッド実行によって、kernel.elfの読み込み先メモリ領域はEfiLoaderDataとしてラベル付けされるから、その領域はIsAvailable()では使用中として扱われる。よって問題にならないということか？
 
 
-### P190 特に0番地から0xfffffバイト分というのはどこから出てきた？
+### P190 0番地から0xfffffバイト分というのはどういう意味？
+
+P193,194を読むと、CS（gdt[1])の方は64bitモードでも有効に作用するとあるので、ここの設定は重要なはず。
+
+
+```cpp
+void SetupSegments() {
+  gdt[0].data = 0;
+  SetCodeSegment(gdt[1], DescriptorType::kExecuteRead, 0, 0, 0xfffff);
+  SetDataSegment(gdt[2], DescriptorType::kReadWrite, 0, 0, 0xfffff);
+  LoadGDT(sizeof(gdt) - 1, reinterpret_cast<uintptr_t>(&gdt[0]));
+}
+```
+
+CSに関する設定は `SetCodeSegment(gdt[1], DescriptorType::kExecuteRead, 0, 0, 0xfffff);` の部分
+
+```cpp
+void SetCodeSegment(SegmentDescriptor& desc,
+                    DescriptorType type,
+                    unsigned int descriptor_privilege_level,
+                    uint32_t base,
+                    uint32_t limit) {
+  desc.data = 0;
+
+  desc.bits.base_low = base & 0xffffu;
+  desc.bits.base_middle = (base >> 16) & 0xffu;
+  desc.bits.base_high = (base >> 24) & 0xffu;
+
+  desc.bits.limit_low = limit & 0xffffu;
+  desc.bits.limit_high = (limit >> 16) & 0xfu;
+
+  desc.bits.type = type;
+  desc.bits.system_segment = 1; // 1: code & data segment
+  desc.bits.descriptor_privilege_level = descriptor_privilege_level;
+  desc.bits.present = 1;
+  desc.bits.available = 0;
+  desc.bits.long_mode = 1;
+  desc.bits.default_operation_size = 0; // should be 0 when long_mode == 1
+  desc.bits.granularity = 1;
+}
+```
+
+- desc: gdt[1]
+- type: DescriptorType::kExecuteRead
+- descriptor_privilege_level: 0
+- base: 0
+- limit: 0xfffff
+
+ということになるが、baseが0, limitが0xfffffというのはどういう意味で、どういう根拠でこの値を設定しているのか？ 
