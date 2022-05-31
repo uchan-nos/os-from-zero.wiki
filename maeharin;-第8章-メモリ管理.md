@@ -37,7 +37,7 @@ are now of type MemoryType.
 つまり、上記のAllocatePagesメソッド実行によって、kernel.elfの読み込み先メモリ領域はEfiLoaderDataとしてラベル付けされるから、その領域はIsAvailable()では使用中として扱われる。よって問題にならないということか？
 
 
-### P190 0番地から0xfffffバイト分というのはどういう意味？
+### P190 SetCodeSegmentは結局何のためにやってるのか？
 
 P193,194を読むと、CS（gdt[1])の方は64bitモードでも有効に作用するとあるので、ここの設定は重要なはず。
 
@@ -81,8 +81,19 @@ void SetCodeSegment(SegmentDescriptor& desc,
 
 - desc: gdt[1]
 - type: DescriptorType::kExecuteRead
-- descriptor_privilege_level（ディスクリプタの権限レベル）: 0
+- descriptor_privilege_level（ディスクリプタの権限レベル）: 0（もっとも高い権限）
 - base（セグメントの開始アドレス）: 0
 - limit（セグメントのバイト数-1）: 0xfffff（約1MB）
 
-ということになるが、baseが0, limitが0xfffffというのはどういう意味で、どういう根拠でこの値を設定しているのか？ 
+ということになるが、これは一体何のためにやってるのか？
+
+まず、baseが0, limitが0xfffffというのは、教科書に以下の記載がある通り、適当な値（なんでもよい？）を設定しているのだと思われる
+
+> 64ビットモードではそもそもbaseとlimitは無視されるため値を設定する必要はありませんが、なんとなく値を設定できるようにしておきました (P190)
+
+となると、
+
+- type: DescriptorType::kExecuteRead
+- descriptor_privilege_level（ディスクリプタの権限レベル）: 0（もっとも高い権限）
+
+だけが意味を持つことになるが、これはどういう意味になるのか？
