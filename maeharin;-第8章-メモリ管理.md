@@ -80,7 +80,7 @@ void SetCodeSegment(SegmentDescriptor& desc,
 ```
 
 - desc: gdt[1]
-- type: DescriptorType::kExecuteRead
+- type: DescriptorType::kExecuteRead（読み込み可能、実行可能）
 - descriptor_privilege_level（ディスクリプタの権限レベル）: 0（もっとも高い権限）
 - base（セグメントの開始アドレス）: 0
 - limit（セグメントのバイト数-1）: 0xfffff（約1MB）
@@ -93,7 +93,13 @@ void SetCodeSegment(SegmentDescriptor& desc,
 
 となると、
 
-- type: DescriptorType::kExecuteRead
+- type: DescriptorType::kExecuteRead（読み込み可能、実行可能）
 - descriptor_privilege_level（ディスクリプタの権限レベル）: 0（もっとも高い権限）
 
-だけが意味を持つことになるが、これはどういう意味になるのか？
+はどういう意味になるのか？
+
+> system_segmentフィールドとtypeフィールドを組み合わせてディスクリプタのタイプが決定されます。system_segmentを1、typeを10とすると、読み込み可能、実行可能なセグメントという意味になります。実行可能なセグメントのことをコードセグメントと呼びます。...(P190-191)
+
+> descriptor_privilege_levelは略してDPLと呼ばれ、CPUの動作権限のレベルを0から3の数値で指定します。...今回のようなコードセグメントディスクリプタに対するDPLの場合は、CPUの現在の権限レベル（CPL*5)を設定する役割があります。後述するSetCSSS()でCPUが参照するコードセグメントを切り替えますが、そのときにDPLの値がCPUの権限レベルとしてセットされます。CPUの権限レベルは特権命令の使用可否やページングでアクセス制限をするときなどに影響を及ぼします。(P191)
+
+とあるので、メモリの区間は全く関係なく、現在のCPUの権限レベルをセットしていると考えればよい？
