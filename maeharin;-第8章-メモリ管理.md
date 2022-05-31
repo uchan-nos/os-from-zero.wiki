@@ -1,8 +1,9 @@
-## 8.3 データ構造の移動
 
 ## 疑問
 
-P185。スタック領域、GDT、ページテーブルを「OSが所有するメモリ領域（IsAvailable()が未使用と判定しないメモリ領域）」に移動するとあるが、それぞれなんでOSが所有するメモリ領域に移動できたといえるのか？スタック領域、GDT、ページテーブルいずれもグローバル変数。なので、これはkernel.elfのBSSセクション？（初期値なしグローバル変数なので）。kernel.elfは--image-baseで指定したアドレスにロードしており、そのアドレスは「メモリマップを確認してEfiConventionalMemoryとなっている十分な大きさの領域」（P77)を設定しているはずなので、EfiConventionalMemoryの中のどこかになる。あれ、、これだとIsAvailable()が未使用と判別してしまうのでは？つまり，カーネルが読み込まれたメモリ領域を上書きしてしまう可能性があるのでは？
+### P185。スタック領域、GDT、ページテーブルを「OSが所有するメモリ領域（IsAvailable()が未使用と判定しないメモリ領域）」に移動するとあるが、それぞれなんでOSが所有するメモリ領域に移動できたといえるのか？
+
+スタック領域、GDT、ページテーブルいずれもグローバル変数。なので、これはkernel.elfのBSSセクション？（初期値なしグローバル変数なので）。kernel.elfは--image-baseで指定したアドレスにロードしており、そのアドレスは「メモリマップを確認してEfiConventionalMemoryとなっている十分な大きさの領域」（P77)を設定しているはずなので、EfiConventionalMemoryの中のどこかになる。あれ、、これだとIsAvailable()が未使用と判別してしまうのでは？つまり，カーネルが読み込まれたメモリ領域を上書きしてしまう可能性があるのでは？
 
 それともkernel.elfをロードした段階でEfiConventionalMemoryではなくなっているのか
 
@@ -34,3 +35,6 @@ also satisfies the allocation requirements of Type, it changes the memory map to
 are now of type MemoryType. 
 
 つまり、上記のAllocatePagesメソッド実行によって、kernel.elfの読み込み先メモリ領域はEfiLoaderDataとしてラベル付けされるから、その領域はIsAvailable()では使用中として扱われる。よって問題にならないということか？
+
+
+### P190 特に0番地から0xfffffバイト分というのはどこから出てきた？
