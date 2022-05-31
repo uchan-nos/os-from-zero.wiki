@@ -81,8 +81,8 @@ void SetCodeSegment(SegmentDescriptor& desc,
 
 - desc: gdt[1]
 - type: DescriptorType::kExecuteRead
-- descriptor_privilege_level: 0
-- base: 0
-- limit: 0xfffff
+- descriptor_privilege_level（ディスクリプタの権限レベル）: 0
+- base（セグメントの開始アドレス）: 0
+- limit（セグメントのバイト数-1）: 0xfffff（約1MB）
 
 ということになるが、baseが0, limitが0xfffffというのはどういう意味で、どういう根拠でこの値を設定しているのか？ 
