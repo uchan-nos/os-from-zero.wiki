@@ -1,4 +1,4 @@
-**調査中です。まだ何も成果得られてない**
+**調査中です。以下の記述は大いに間違っている可能性があります**
 
 USB MIDIキーボードをmikanosにつないで、音を出せるようにしたい
 
@@ -10,6 +10,7 @@ USB MIDIキーボードをmikanosにつないで、音を出せるようにし�
 ## 参考
 
 - https://pcm1723.hateblo.jp/entry/20141206/1417861340
+- http://picmidi.seesaa.net/article/150728556.html
 
 ## 環境
 
