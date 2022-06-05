@@ -5,6 +5,10 @@ USB MIDIキーボードをmikanosにつないで、音を出せるようにし�
 - [Universal Serial Bus Device Class Definition for MIDI Devices 1.0 1999](https://www.usb.org/sites/default/files/midi10.pdf)
 - [Universal Serial Bus Device Class Definition for Audio Devices 1.0 1998](https://www.usb.org/sites/default/files/audio10.pdf)
 
+## 参考
+
+- https://pcm1723.hateblo.jp/entry/20141206/1417861340
+
 ## 環境
 
 - KORG USB MIDIキーボード microKEY-25 
