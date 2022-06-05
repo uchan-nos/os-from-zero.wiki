@@ -221,6 +221,8 @@ aseqdump -p 24
 さきほどの実行では20のところで止まってその後midiキーボード押下しても何も反応しなかったが、今回はaseqdump実行したあとずっとパケットが流れ続けてる。midiキーボードを押下すると何か反応してるわけではない？となるとbulkの場合はmidiキーボード押下されたら割り込み発生するわけではなく、ポーリングみたいな仕組みなのか？
 
 ```
+$ tshark -i usbmon2
+Capturing on 'usbmon2'
     1   0.000000         host → 2.18.0       USB 64 GET DESCRIPTOR Request DEVICE
     2   0.000115       2.18.0 → host         USB 82 GET DESCRIPTOR Response DEVICE
     3   0.000184         host → 2.1.0        USBHUB 64 GET_STATUS Request     [Port 6]
@@ -287,6 +289,6 @@ aseqdump -p 24
 
 
 
-## linuxはどうやってるか
+## linuxのコードはどうなってるか
 
 https://github.com/torvalds/linux/blob/master/sound/usb/midi.c
