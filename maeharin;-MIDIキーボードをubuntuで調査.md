@@ -210,7 +210,72 @@ tsharkを実行している状態で、別ターミナルで以下を実行
 aseqdump -p 24
 ```
 
-するとtsharkの方に反応が。bulkの場合はmidiキーボード押下されたら割り込み発生するわけではなく、ポーリングみたいな仕組みなのか？
+するとtsharkの方に反応が。
+さきほどの実行では20のところで止まってその後midiキーボード押下しても何も反応しなかったが、今回はaseqdump実行したあとずっとパケットが流れ続けてる。midiキーボードを押下すると何か反応してるわけではない？となるとbulkの場合はmidiキーボード押下されたら割り込み発生するわけではなく、ポーリングみたいな仕組みなのか？
+
+```
+    1   0.000000         host → 2.18.0       USB 64 GET DESCRIPTOR Request DEVICE
+    2   0.000115       2.18.0 → host         USB 82 GET DESCRIPTOR Response DEVICE
+    3   0.000184         host → 2.1.0        USBHUB 64 GET_STATUS Request     [Port 6]
+    4   0.000194        2.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 6]
+    5   0.000199         host → 2.1.0        USBHUB 64 CLEAR_FEATURE Request  [Port 6: PORT_SUSPEND]
+    6   0.044343        2.1.0 → host         USBHUB 64 CLEAR_FEATURE Response [Port 6: PORT_SUSPEND]
+    7   0.044346        2.1.1 → host         USB 66 URB_INTERRUPT in
+    8   0.044358         host → 2.1.1        USB 64 URB_INTERRUPT in
+    9   0.092449         host → 2.1.0        USBHUB 64 GET_STATUS Request     [Port 6]
+   10   0.092472        2.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 6]
+   11   0.092482         host → 2.1.0        USBHUB 64 CLEAR_FEATURE Request  [Port 6: C_PORT_SUSPEND]
+   12   0.092490        2.1.0 → host         USBHUB 64 CLEAR_FEATURE Response [Port 6: C_PORT_SUSPEND]
+   13   0.116422         host → 2.2.0        USB 64 GET STATUS Request
+   14   0.116596        2.2.0 → host         USB 66 GET STATUS Response
+   15   0.116733         host → 2.2.0        USB 64 GET DESCRIPTOR Request DEVICE
+   16   0.116747         host → 2.1.0        USBHUB 64 GET_STATUS Request     [Port 6]
+   17   0.116771        2.1.0 → host         USBHUB 68 GET_STATUS Response    [Port 6]
+   18   0.117391        2.2.0 → host         USB 82 GET DESCRIPTOR Response DEVICE
+   19   2.596432         host → 2.1.0        USBHUB 64 SET_FEATURE Request    [Port 6: PORT_SUSPEND]
+   20   2.616452        2.1.0 → host         USBHUB 64 SET_FEATURE Response   [Port 6: PORT_SUSPEND]
+   21   7.085733         host → 2.18.2       USB 64 URB_BULK in
+   22   7.085749         host → 2.18.2       USB 64 URB_BULK in
+   23   7.085752         host → 2.18.2       USB 64 URB_BULK in
+   24   7.085754         host → 2.18.2       USB 64 URB_BULK in
+   25   7.085757         host → 2.18.2       USB 64 URB_BULK in
+   26   7.085760         host → 2.18.2       USB 64 URB_BULK in
+   27   7.085762         host → 2.18.2       USB 64 URB_BULK in
+   28   7.085824       2.18.2 → host         USB 128 URB_BULK in
+   29   7.085828         host → 2.18.2       USB 64 URB_BULK in
+   30   7.085865       2.18.2 → host         USB 128 URB_BULK in
+   31   7.085867         host → 2.18.2       USB 64 URB_BULK in
+   32   7.110990       2.18.2 → host         USB 128 URB_BULK in
+   33   7.111015         host → 2.18.2       USB 64 URB_BULK in
+   34   7.135979       2.18.2 → host         USB 128 URB_BULK in
+   35   7.136002         host → 2.18.2       USB 64 URB_BULK in
+   36   7.161015       2.18.2 → host         USB 128 URB_BULK in
+   37   7.161038         host → 2.18.2       USB 64 URB_BULK in
+   38   7.186048       2.18.2 → host         USB 128 URB_BULK in
+   39   7.186071         host → 2.18.2       USB 64 URB_BULK in
+   40   7.211045       2.18.2 → host         USB 128 URB_BULK in
+   41   7.211067         host → 2.18.2       USB 64 URB_BULK in
+   42   7.235958       2.18.2 → host         USB 128 URB_BULK in
+   43   7.235995         host → 2.18.2       USB 64 URB_BULK in
+   44   7.261077       2.18.2 → host         USB 128 URB_BULK in
+   45   7.261108         host → 2.18.2       USB 64 URB_BULK in
+   46   7.286078       2.18.2 → host         USB 128 URB_BULK in
+   47   7.286110         host → 2.18.2       USB 64 URB_BULK in
+   48   7.311102       2.18.2 → host         USB 128 URB_BULK in
+   49   7.311134         host → 2.18.2       USB 64 URB_BULK in
+   50   7.336104       2.18.2 → host         USB 128 URB_BULK in
+   51   7.336135         host → 2.18.2       USB 64 URB_BULK in
+   52   7.361091       2.18.2 → host         USB 128 URB_BULK in
+   53   7.361123         host → 2.18.2       USB 64 URB_BULK in
+   54   7.386129       2.18.2 → host         USB 128 URB_BULK in
+   55   7.386161         host → 2.18.2       USB 64 URB_BULK in
+   56   7.411156       2.18.2 → host         USB 128 URB_BULK in
+   57   7.411176         host → 2.18.2       USB 64 URB_BULK in
+   58   7.436157       2.18.2 → host         USB 128 URB_BULK in
+   59   7.436189         host → 2.18.2       USB 64 URB_BULK in
+   60   7.461185       2.18.2 → host         USB 128 URB_BULK in
+...
+```
 
 
 
