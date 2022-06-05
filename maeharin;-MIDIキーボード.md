@@ -210,6 +210,12 @@ Device Status:     0x0000
   (Bus Powered)
 ```
 
+
+```
+$ sudo apt install alsa-utils
+```
+
+https://wiki.archlinux.jp/index.php/USB_MIDI_%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89
 > 3.2.1 MIDI Endpoints and Embedded MIDI Jacks
 The USB-MIDI Converter typically contains one or more MIDI IN and/or MIDI OUT endpoints. These
 endpoints use bulk transfers to exchange data with the Host. Consequently, a large quantity of USB-MIDI
