@@ -287,12 +287,16 @@ Capturing on 'usbmon2'
 
 21-27のところで7個host -> 2.18.2へのURB_BULK in要求？
 
+## aseqdumpコマンドは何をやっているのか
+
+https://github.com/alsa-project/alsa-utils/blob/7a7e064f83f128e4e115c24ef15ba6788b1709a6/seq/aseqdump/aseqdump.c
+
 
 ## linuxのコードはどうなってるか
 
 https://github.com/torvalds/linux/blob/master/sound/usb/midi.c
 
-この部分で7って指定してるのは、上記21-27フレームで7個のURB_BULK in要求をしていることに該当してるのかな？
+この部分で7って指定してるのは、前述の21-27フレームで7個のURB_BULK in要求をしていることに該当してるのかな？
 
 ```
 #define OUTPUT_URBS 7
