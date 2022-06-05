@@ -83,6 +83,13 @@ applications can perform complex MIDI operations, including sending many MIDI No
 same time to more smoothly play the most complex music.
 
 
+うーん、midiキーボード押下しても何も反応しない。
+仕様と挙動をちゃんと理解する必要がある
+以下にメモしていく
+
+- [[maeharin;-MIDIキーボードをubuntuで調査]]
+
+
 ## lsusb
 
 ```
