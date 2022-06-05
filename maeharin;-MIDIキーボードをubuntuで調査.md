@@ -166,10 +166,17 @@ Source  Event                  Ch  Data
 ```
 
 
-## tsharkでパケットキャプチャ
+## tsharkでUSBパケットキャプチャ
+
+以下を参考にtsharkでUSBパケットキャプチャできるようにする
+[[uchan;-USB-CDC機器のパケットキャプチャを解析]]
+
+
+準備できたらtsharkでキャプチャする。まず対象USBデバイス（midiキーボード）のバス番号を確認
 
 ```
-$ lsusb | grep KORG
+$ lsusb
+...
 Bus 002 Device 018: ID 0944:0121 KORG, Inc. microKEY-25
 ```
 
