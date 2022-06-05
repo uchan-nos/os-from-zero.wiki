@@ -1,19 +1,19 @@
 ## lsusb
 
 ```
-maeharin@maeharin-ThinkPad-T450s:~$ lsusb
+$ lsusb
 Bus 001 Device 002: ID 8087:8001 Intel Corp. 
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 Bus 003 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 Bus 002 Device 004: ID 04f2:b449 Chicony Electronics Co., Ltd Integrated Camera
 Bus 002 Device 003: ID 8087:0a2a Intel Corp. 
 Bus 002 Device 002: ID 138a:0017 Validity Sensors, Inc. VFS 5011 fingerprint sensor
-Bus 002 Device 017: ID 0944:0121 KORG, Inc. microKEY-25
+Bus 002 Device 018: ID 0944:0121 KORG, Inc. microKEY-25
 Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
 ```
-maeharin@maeharin-ThinkPad-T450s:~$ lsusb -v -s 2:17
+maeharin@maeharin-ThinkPad-T450s:~$ lsusb -v -s 2:18
 
 Bus 002 Device 017: ID 0944:0121 KORG, Inc. microKEY-25
 Device Descriptor:
