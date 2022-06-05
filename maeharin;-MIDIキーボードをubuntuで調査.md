@@ -13,9 +13,9 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
 ```
-maeharin@maeharin-ThinkPad-T450s:~$ lsusb -v -s 2:18
+$ lsusb -v -s 2:18
 
-Bus 002 Device 017: ID 0944:0121 KORG, Inc. microKEY-25
+Bus 002 Device 018: ID 0944:0121 KORG, Inc. microKEY-25
 Device Descriptor:
   bLength                18
   bDescriptorType         1
@@ -27,8 +27,8 @@ Device Descriptor:
   idVendor           0x0944 KORG, Inc.
   idProduct          0x0121 
   bcdDevice            1.50
-  iManufacturer           1 KORG INC.
-  iProduct                2 microKEY-25
+  iManufacturer           1 (error)
+  iProduct                2 (error)
   iSerial                 0 
   bNumConfigurations      1
   Configuration Descriptor:
@@ -63,7 +63,7 @@ Device Descriptor:
         bDescriptorSubtype      2 (MIDI_IN_JACK)
         bJackType               1 Embedded
         bJackID                16
-        iJack                   3 microKEY-25 _ CTRL
+        iJack                   3 (error)
       MIDIStreaming Interface Descriptor:
         bLength                 9
         bDescriptorType        36
@@ -83,7 +83,7 @@ Device Descriptor:
         bNrInputPins            1
         baSourceID( 0)         32
         BaSourcePin( 0)         1
-        iJack                   4 microKEY-25 _ KEYBOARD
+        iJack                   4 (error)
       MIDIStreaming Interface Descriptor:
         bLength                 6
         bDescriptorType        36
@@ -128,8 +128,7 @@ Device Descriptor:
           bNumEmbMIDIJack         1
           baAssocJackID( 0)      48
 can't get debug descriptor: Resource temporarily unavailable
-Device Status:     0x0000
-  (Bus Powered)
+cannot read device status, Resource temporarily unavailable (11)
 ```
 
 ## ubuntuでどう動いてるか
