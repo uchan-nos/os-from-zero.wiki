@@ -13,6 +13,7 @@ USB MIDIキーボードをmikanosにつないで、音を出せるようにし�
 
 - https://pcm1723.hateblo.jp/entry/20141206/1417861340
 - http://picmidi.seesaa.net/article/150728556.html
+- https://www.renesas.com/jp/ja/application/key-technology/usb-technology/usb1-1
 
 ## 環境
 
