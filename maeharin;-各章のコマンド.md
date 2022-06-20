@@ -4,8 +4,25 @@
 $ cd $HOME/workspace/mikanos
 # 引数にrunをつけるとビルドしたあとでQEMUを起動する
 $ ./build.sh run
+```
 
-# ブートローダ側のビルドが必要な場合、別ターミナルで以下を実行してブートローダを最新に更新してから上記コマンド実行
+## osbook_day25a〜
+
+```
+$ APPS_DIR=apps ./build.sh run
+```
+
+## osbook_day28b〜
+
+```
+$ APPS_DIR=apps RESOURCE_DIR=resource ./build.sh run
+```
+
+
+## 補足
+
+```
+# ブートローダ側のビルドが必要な場合、別ターミナルで以下を実行してブートローダを最新に更新する
 $ cd $HOME/edk2
 $ build
 ```
