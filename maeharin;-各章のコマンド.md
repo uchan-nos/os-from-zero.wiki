@@ -9,12 +9,14 @@ $ ./build.sh run
 ## osbook_day25a〜
 
 ```
+$ cd $HOME/workspace/mikanos
 $ APPS_DIR=apps ./build.sh run
 ```
 
 ## osbook_day28b〜
 
 ```
+$ cd $HOME/workspace/mikanos
 $ APPS_DIR=apps RESOURCE_DIR=resource ./build.sh run
 ```
 
