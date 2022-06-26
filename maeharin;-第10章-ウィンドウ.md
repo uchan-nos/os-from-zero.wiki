@@ -40,6 +40,8 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 ```cpp
   // 最下層から全レイヤー、全範囲描画
   layer_manager->Draw({{0, 0}, screen_size});
+
+// layer_manager->Draw(bglayer_id); としても同じことになる
 ```
 
 カウンタ更新
