@@ -86,10 +86,72 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 
 ## 10.5 バックバッファ
 
-[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10d...osbook_day10e)
 
 > マウスカーソルをカウンタの上に重ねるとちらつくのは、カウンタを描画した後にマウスを描いているため、マウスカーソルが表示されていない期間があるからです
 
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10d...osbook_day10e)
+
+
+```diff
+--- a/kernel/frame_buffer.hpp
++++ b/kernel/frame_buffer.hpp
+@@ -14,6 +14,7 @@ class FrameBuffer {
+   void Move(Vector2D<int> dst_pos, const Rectangle<int>& src);
+
+   FrameBufferWriter& Writer() { return *writer_; }
++  const FrameBufferConfig& Config() const { return config_; }
+```
+
+```diff
+--- a/kernel/layer.hpp
++++ b/kernel/layer.hpp
+@@ -77,8 +77,11 @@ class LayerManager {
+   /** @brief レイヤーを非表示とする。 */
+   void Hide(unsigned int id);
+
+  private:
+   FrameBuffer* screen_{nullptr};
++  mutable FrameBuffer back_buffer_{};
+```
+
+```diff
+--- a/kernel/layer.cpp
++++ b/kernel/layer.cpp
+@@ -32,31 +32,38 @@ Layer& Layer::MoveRelative(Vector2D<int> pos_diff) {
+   return *this;
+ }
+
+ void LayerManager::SetWriter(FrameBuffer* screen) {
+   screen_ = screen;
++
++  FrameBufferConfig back_config = screen->Config();
++  back_config.frame_buffer = nullptr;
++  back_buffer_.Initialize(back_config);
+ }
+
+ void LayerManager::Draw(const Rectangle<int>& area) const {
+   for (auto layer : layer_stack_) {
+-    layer->DrawTo(*screen_, area);
++    layer->DrawTo(back_buffer_, area);
+   }
++  screen_->Copy(area.pos, back_buffer_, area);
+ }
+
+ void LayerManager::Draw(unsigned int id) const {
+   bool draw = false;
+   Rectangle<int> window_area;
+@@ -67,13 +74,13 @@ void LayerManager::Draw(unsigned int id) const {
+       draw = true;
+     }
+     if (draw) {
+-      layer->DrawTo(*screen_, window_area);
++      layer->DrawTo(back_buffer_, window_area);
+     }
+   }
++  screen_->Copy(window_area.pos, back_buffer_, window_area);
+ }
+```
 
 ## 10.6 ウィンドウのドラッグ移動
 
