@@ -4,10 +4,16 @@ TODO
 
 ## 10.1 もっとマウス
 
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day09e...osbook_day10a)
+
+
 newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
 -1してるのは、座標は0スタートだから
 
 ## 10.2 はじめてのウィンドウ
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10a...osbook_day10b)
+
 
 ### ラムダ式 `[&writer](..) {}`
 
@@ -28,9 +34,15 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 
 ## 10.3 高速カウンタ
 
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10b...osbook_day10c)
+
+
 チラチラするようになってしまう
 
 ## 10.4 チラチラ解消
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10c...osbook_day10d)
+
 
 チラチラしてるのは、カウンタを1増やすたびにlayer_manager->Draw()により画面全体を書き換えているから。  
 なので、描画範囲を制限するようにすれば解消が見込まれる
@@ -94,11 +106,10 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 
 ## 10.5 バックバッファ
 
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10d...osbook_day10e)
+
 
 > マウスカーソルをカウンタの上に重ねるとちらつくのは、カウンタを描画した後にマウスを描いているため、マウスカーソルが表示されていない期間があるからです
-
-
-[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10d...osbook_day10e)
 
 
 ```diff
