@@ -2,7 +2,8 @@
 
 ## 10.1 もっとマウス
 
-newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
+newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
+-1してるのは、座標は0スタートだから
 
 ## 10.2 はじめてのウィンドウ
 
