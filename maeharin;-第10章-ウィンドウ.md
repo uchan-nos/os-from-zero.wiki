@@ -35,6 +35,48 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
   void Draw(unsigned int id) const;
 ```
 
+初回描画
+
+```cpp
+  // 最下層から全レイヤー、全範囲描画
+  layer_manager->Draw({{0, 0}, screen_size});
+```
+
+カウンタ更新
+
+```cpp
+  while (true) {
+    ...
+    // メインウィンドウレイヤー以上のレイヤーすべて（つまり、メインウィンドウレイヤーとマウスウィンドウレイヤー）を描画
+    layer_manager->Draw(main_window_layer_id);
+```
+
+マウスのハンドラ
+
+```cpp
+void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
+  auto newpos = mouse_position + Vector2D<int>{displacement_x, displacement_y};
+  newpos = ElementMin(newpos, screen_size + Vector2D<int>{-1, -1});
+  mouse_position = ElementMax(newpos, {0, 0});
+
+  layer_manager->Move(mouse_layer_id, mouse_position);
+}
+```
+
+Moveはどう変わったか
+
+```cpp
+void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
+  auto layer = FindLayer(id);
+  const auto window_size = layer->GetWindow()->Size();
+  const auto old_pos = layer->GetPosition();
+  layer->Move(new_pos);
+  // 移動前の領域について、全レイヤー描画
+  Draw({old_pos, window_size});
+  // 対象レイヤー以上のレイヤーについて、全描画
+  Draw(id);
+}
+```
 
 ## 10.5 バックバッファ
 
