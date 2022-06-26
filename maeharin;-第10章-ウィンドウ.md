@@ -1,5 +1,7 @@
 ## 疑問
 
+TODO
+
 ## 10.1 もっとマウス
 
 newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
@@ -18,7 +20,7 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 
 ## 10.3 高速カウンタ
 
-
+チラチラするようになってしまう
 
 ## 10.4 チラチラ解消
 
@@ -80,7 +82,14 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 }
 ```
 
+マウスをカウンタに重ねるとまだチラチラする
+
 ## 10.5 バックバッファ
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10d...osbook_day10e)
+
+> マウスカーソルをカウンタの上に重ねるとちらつくのは、カウンタを描画した後にマウスを描いているため、マウスカーソルが表示されていない期間があるからです
+
 
 ## 10.6 ウィンドウのドラッグ移動
 
