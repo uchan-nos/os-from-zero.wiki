@@ -163,4 +163,8 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 
 ## 10.6 ウィンドウのドラッグ移動
 
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10e...osbook_day10f)
+
 ## 10.7 ウィンドウだけドラッグ移動
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10f...osbook_day10g)
