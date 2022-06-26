@@ -317,3 +317,100 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 ## 10.7 ウィンドウだけドラッグ移動
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10f...osbook_day10g)
+
+
+```diff
+--- a/kernel/main.cpp
++++ b/kernel/main.cpp
+@@ -59,7 +59,6 @@ unsigned int mouse_layer_id;
+ Vector2D<int> screen_size;
+ Vector2D<int> mouse_position;
+
+-// #@@range_begin(mouse_observer)
+ void MouseObserver(uint8_t buttons, int8_t displacement_x, int8_t displacement_y) {
+   static unsigned int mouse_drag_layer_id = 0;
+   static uint8_t previous_buttons = 0;
+@@ -75,11 +74,13 @@ void MouseObserver(uint8_t buttons, int8_t displacement_x, int8_t displacement_y
+
+   const bool previous_left_pressed = (previous_buttons & 0x01);
+   const bool left_pressed = (buttons & 0x01);
++  // #@@range_begin(check_draggable)
+   if (!previous_left_pressed && left_pressed) {
+     auto layer = layer_manager->FindLayerByPosition(mouse_position, mouse_layer_id);
+-    if (layer) {
++    if (layer && layer->IsDraggable()) {
+       mouse_drag_layer_id = layer->ID();
+     }
++  // #@@range_end(check_draggable)
+   } else if (previous_left_pressed && left_pressed) {
+     if (mouse_drag_layer_id > 0) {
+       layer_manager->MoveRelative(mouse_drag_layer_id, posdiff);
+@@ -90,7 +91,6 @@ void MouseObserver(uint8_t buttons, int8_t displacement_x, int8_t displacement_y
+
+   previous_buttons = buttons;
+ }
+-// #@@range_end(mouse_observer)
+
+ void SwitchEhci2Xhci(const pci::Device& xhc_dev) {
+   bool intel_ehc_exist = false;
+@@ -317,10 +317,13 @@ extern "C" void KernelMainNewStack(
+     .SetWindow(mouse_window)
+     .Move(mouse_position)
+     .ID();
++  // #@@range_begin(main_window_draggable)
+   auto main_window_layer_id = layer_manager->NewLayer()
+     .SetWindow(main_window)
++    .SetDraggable(true)
+     .Move({300, 100})
+     .ID();
+```
+
+```diff
+--- a/kernel/layer.hpp
++++ b/kernel/layer.hpp
+@@ -31,6 +31,10 @@ class Layer {
+   std::shared_ptr<Window> GetWindow() const;
+   /** @brief レイヤーの原点座標を取得する。 */
+   Vector2D<int> GetPosition() const;
++  /** @brief true でレイヤーがドラッグ移動可能となる。 */
++  Layer& SetDraggable(bool draggable);
++  /** @brief レイヤーがドラッグ移動可能なら true を返す。 */
++  bool IsDraggable() const;
+
+   /** @brief レイヤーの位置情報を指定された絶対座標へと更新する。再描画はしない。 */
+   Layer& Move(Vector2D<int> pos);
+@@ -40,10 +44,13 @@ class Layer {
+   /** @brief 指定された描画先にウィンドウの内容を描画する。 */
+   void DrawTo(FrameBuffer& screen, const Rectangle<int>& area) const;
+
++  // #@@range_begin(fields)
+  private:
+   unsigned int id_;
+-  Vector2D<int> pos_;
+-  std::shared_ptr<Window> window_;
++  Vector2D<int> pos_{};
++  std::shared_ptr<Window> window_{};
++  bool draggable_{false};
++  // #@@range_end(fields)
+ };
+```
+
+```diff
+--- a/kernel/layer.cpp
++++ b/kernel/layer.cpp
+@@ -22,6 +22,17 @@ Vector2D<int> Layer::GetPosition() const {
+   return pos_;
+ }
+
++// #@@range_begin(set_draggable)
++Layer& Layer::SetDraggable(bool draggable) {
++  draggable_ = draggable;
++  return *this;
++}
++
++bool Layer::IsDraggable() const {
++  return draggable_;
++}
++// #@@range_end(set_draggable)
++
+```
