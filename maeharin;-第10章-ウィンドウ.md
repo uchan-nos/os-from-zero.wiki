@@ -165,6 +165,155 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10e...osbook_day10f)
 
+ウィンドウをドラッグできるようにする
+
+```diff
+--- a/kernel/main.cpp
++++ b/kernel/main.cpp
+@@ -59,13 +59,38 @@ unsigned int mouse_layer_id;
+ Vector2D<int> screen_size;
+ Vector2D<int> mouse_position;
+
+-void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
++// #@@range_begin(mouse_observer)
++void MouseObserver(uint8_t buttons, int8_t displacement_x, int8_t displacement_y) {
++  static unsigned int mouse_drag_layer_id = 0;
++  static uint8_t previous_buttons = 0;
++
++  const auto oldpos = mouse_position;
+   auto newpos = mouse_position + Vector2D<int>{displacement_x, displacement_y};
+   newpos = ElementMin(newpos, screen_size + Vector2D<int>{-1, -1});
+   mouse_position = ElementMax(newpos, {0, 0});
+
++  const auto posdiff = mouse_position - oldpos;
++
+   layer_manager->Move(mouse_layer_id, mouse_position);
++
++  const bool previous_left_pressed = (previous_buttons & 0x01);
++  const bool left_pressed = (buttons & 0x01);
++  if (!previous_left_pressed && left_pressed) {
++    auto layer = layer_manager->FindLayerByPosition(mouse_position, mouse_layer_id);
++    if (layer) {
++      mouse_drag_layer_id = layer->ID();
++    }
++  } else if (previous_left_pressed && left_pressed) {
++    if (mouse_drag_layer_id > 0) {
++      layer_manager->MoveRelative(mouse_drag_layer_id, posdiff);
++    }
++  } else if (previous_left_pressed && !left_pressed) {
++    mouse_drag_layer_id = 0;
++  }
++
++  previous_buttons = buttons;
+ }
+```
+
+
+
+```diff
+--- a/kernel/layer.hpp
++++ b/kernel/layer.hpp
+
++  /** @brief 指定された座標にウィンドウを持つ最も上に表示されているレイヤーを探す。 */
++  Layer* FindLayerByPosition(Vector2D<int> pos, unsigned int exclude_id) const;
++
+```
+
+```diff
+-- a/kernel/layer.cpp
++++ b/kernel/layer.cpp
+
++Layer* LayerManager::FindLayerByPosition(Vector2D<int> pos, unsigned int exclude_id) const {
++  auto pred = [pos, exclude_id](Layer* layer) {
++    if (layer->ID() == exclude_id) {
++      return false;
++    }
++    const auto& win = layer->GetWindow();
++    if (!win) {
++      return false;
++    }
++    const auto win_pos = layer->GetPosition();
++    const auto win_end_pos = win_pos + win->Size();
++    return win_pos.x <= pos.x && pos.x < win_end_pos.x &&
++           win_pos.y <= pos.y && pos.y < win_end_pos.y;
++  };
++  auto it = std::find_if(layer_stack_.rbegin(), layer_stack_.rend(), pred);
++  if (it == layer_stack_.rend()) {
++    return nullptr;
++  }
++  return *it;
++}
+```
+
+```diff
+--- a/kernel/usb/classdriver/mouse.hpp
++++ b/kernel/usb/classdriver/mouse.hpp
+@@ -19,7 +19,7 @@ namespace usb {
+
+     Error OnDataReceived() override;
+
+-    using ObserverType = void (int8_t displacement_x, int8_t displacement_y);
++    using ObserverType = void (uint8_t buttons, int8_t displacement_x, int8_t displacement_y);
+     void SubscribeMouseMove(std::function<ObserverType> observer);
+     static std::function<ObserverType> default_observer;
+
+@@ -27,6 +27,6 @@ namespace usb {
+     std::array<std::function<ObserverType>, 4> observers_;
+     int num_observers_ = 0;
+
+-    void NotifyMouseMove(int8_t displacement_x, int8_t displacement_y);
++    void NotifyMouseMove(uint8_t buttons, int8_t displacement_x, int8_t displacement_y);
+   };
+ }
+```
+
+```diff
+--- a/kernel/usb/classdriver/mouse.cpp
++++ b/kernel/usb/classdriver/mouse.cpp
+@@ -10,13 +10,16 @@ namespace usb {
+       : HIDBaseDriver{dev, interface_index, 3} {
+   }
+
++  // #@@range_begin(on_data_received)
+   Error HIDMouseDriver::OnDataReceived() {
++    uint8_t buttons = Buffer()[0];
+     int8_t displacement_x = Buffer()[1];
+     int8_t displacement_y = Buffer()[2];
+-    NotifyMouseMove(displacement_x, displacement_y);
+-    Log(kDebug, "%02x,(%3d,%3d)\n", Buffer()[0], displacement_x, displacement_y);
++    NotifyMouseMove(buttons, displacement_x, displacement_y);
++    Log(kDebug, "%02x,(%3d,%3d)\n", buttons, displacement_x, displacement_y);
+     return MAKE_ERROR(Error::kSuccess);
+   }
++  // #@@range_end(on_data_received)
+
+   void* HIDMouseDriver::operator new(size_t size) {
+     return AllocMem(sizeof(HIDMouseDriver), 0, 0);
+@@ -26,17 +29,19 @@ namespace usb {
+     FreeMem(ptr);
+   }
+
+-  void HIDMouseDriver::SubscribeMouseMove(
+-      std::function<void (int8_t displacement_x, int8_t displacement_y)> observer) {
++  void HIDMouseDriver::SubscribeMouseMove(std::function<ObserverType> observer) {
+     observers_[num_observers_++] = observer;
+   }
+
+   std::function<HIDMouseDriver::ObserverType> HIDMouseDriver::default_observer;
+
+-  void HIDMouseDriver::NotifyMouseMove(int8_t displacement_x, int8_t displacement_y) {
++  // #@@range_begin(notify_mousemove)
++  void HIDMouseDriver::NotifyMouseMove(
++      uint8_t buttons, int8_t displacement_x, int8_t displacement_y) {
+     for (int i = 0; i < num_observers_; ++i) {
+-      observers_[i](displacement_x, displacement_y);
++      observers_[i](buttons, displacement_x, displacement_y);
+     }
+   }
++  // #@@range_end(notify_mousemove)
+ }
+```
+
 ## 10.7 ウィンドウだけドラッグ移動
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10f...osbook_day10g)
