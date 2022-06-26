@@ -18,6 +18,11 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 定数式。定数式として定義された関数は、引数に定数を指定するとコンパイル時に計算を実行してくれるようになる  
 ※ToColor(0x848484)とかソースコードに書いた時にPixcelColorへの変換はコンパイル時に済ませておきたいから
 
+色変えて遊んでみる
+![Screenshot from 2022-06-26 16-30-16](https://user-images.githubusercontent.com/1523308/175804234-bdc50e30-c49a-4879-aed3-d90293eb25bb.png)
+
+
+
 ## 10.3 高速カウンタ
 
 チラチラするようになってしまう
