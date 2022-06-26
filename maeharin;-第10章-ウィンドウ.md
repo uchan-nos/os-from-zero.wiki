@@ -19,7 +19,10 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 ※ToColor(0x848484)とかソースコードに書いた時にPixcelColorへの変換はコンパイル時に済ませておきたいから
 
 色変えて遊んでみる
-![Screenshot from 2022-06-26 16-30-16](https://user-images.githubusercontent.com/1523308/175804234-bdc50e30-c49a-4879-aed3-d90293eb25bb.png)
+
+
+![Screenshot from 2022-06-26 16-34-16](https://user-images.githubusercontent.com/1523308/175804319-8ed8b785-f6e3-48c2-a82c-c0870098947d.png)
+
 
 
 
