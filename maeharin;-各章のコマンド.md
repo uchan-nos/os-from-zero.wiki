@@ -1,3 +1,18 @@
+## osbook_day05d〜
+
+```
+$ cd $HOME/workspace/mikanos/kernel
+$ source $HOME/osbook/devenv/buildenv.sh
+$ make
+```
+
+```
+$ cd $HOME/edk2
+$ source edksetup.sh
+$ build
+$ $HOME/osbook/devenv/run_qemu.sh ...
+```
+
 ## osbook_day18b〜
 
 ```
