@@ -77,7 +77,7 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 +  for (int y = std::max(0, 0 - position.y);
 +       y < std::min(Height(), writer.Height() - position.y);
 +       ++y) {
-     // 理解が曖昧だが、端を超えたらこのループが回らないはず
+     // 理解が曖昧だが、端を超えたらループが回らないはず
 +    for (int x = std::max(0, 0 - position.x);
 +         x < std::min(Width(), writer.Width() - position.x);
 +         ++x) {
