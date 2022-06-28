@@ -21,6 +21,7 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10a...osbook_day10b)
 
+ウィンドウっぽい画面を出す
 
 ### ラムダ式 `[&writer](..) {}`
 
@@ -39,6 +40,8 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 ## 10.3 高速カウンタ
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10b...osbook_day10c)
+
+ウィンドウに動きのあるものを表示してみる
 
 
 チラチラするようになってしまう
@@ -111,6 +114,11 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 ## 10.5 バックバッファ
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10d...osbook_day10e)
+
+- マウスをカウンタに重ねるとチラチラする問題が残っている
+- 原因は、カウンタを描画した後にマウスを描いているため、マウスカーソルが表示されていない期間があるから
+- 解決するためにバックバッファという仕組みを使う
+- バックバッファはフレームバッファと同じ大きさを持つバッファ。バックバッファに描画を行った後でバックバッファをフレームバッファに転送することで、マウスカーソルが表示されていない期間を無くす
 
 
 > マウスカーソルをカウンタの上に重ねるとちらつくのは、カウンタを描画した後にマウスを描いているため、マウスカーソルが表示されていない期間があるからです
