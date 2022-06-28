@@ -833,12 +833,6 @@ Moveはどう変わったか
 
 ## 改造
 
-色変えて遊んでみる
-
-
-![Screenshot from 2022-06-26 16-34-16](https://user-images.githubusercontent.com/1523308/175804319-8ed8b785-f6e3-48c2-a82c-c0870098947d.png)
-
-
 ウィンドウをクリックしたらダークモードに切り替えられるようにする
 
 https://twitter.com/maeharin/status/1541300148768493569?s=20&t=srL63VP__NqTbJVq01znvA
