@@ -840,7 +840,8 @@ Moveはどう変わったか
 
 https://twitter.com/maeharin/status/1541300148768493569?s=20&t=srL63VP__NqTbJVq01znvA
 
-
+diff
+https://github.com/uchan-nos/mikanos/compare/osbook_day10g...maeharin:mikanos-maeharin:maeharin_day10g_cyber_design
 
 ## 疑問点
 
