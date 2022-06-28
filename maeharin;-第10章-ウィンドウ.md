@@ -51,7 +51,7 @@
 -  layer_manager->MoveRelative(mouse_layer_id, {displacement_x, displacement_y});
 -  StartLAPICTimer();
 +  auto newpos = mouse_position + Vector2D<int>{displacement_x, displacement_y};
-// newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
+// mouse_positionを(0,0)〜(screen_size.x-1, screen_size.y-1)の範囲に収めてる  
 // -1してるのは、座標は0スタートだから
 +  newpos = ElementMin(newpos, screen_size + Vector2D<int>{-1, -1});
 +  mouse_position = ElementMax(newpos, {0, 0});
