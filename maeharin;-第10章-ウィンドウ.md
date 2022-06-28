@@ -75,44 +75,12 @@
 ```diff
 --- a/kernel/main.cpp
 +++ b/kernel/main.cpp
-@@ -55,7 +55,6 @@ int printk(const char* format, ...) {
- char memory_manager_buf[sizeof(BitmapMemoryManager)];
- BitmapMemoryManager* memory_manager;
 
--// #@@range_begin(limit_mouse_area)
- unsigned int mouse_layer_id;
- Vector2D<int> screen_size;
- Vector2D<int> mouse_position;
-@@ -68,7 +67,6 @@ void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
-   layer_manager->Move(mouse_layer_id, mouse_position);
-   layer_manager->Draw();
- }
--// #@@range_end(limit_mouse_area)
-
- void SwitchEhci2Xhci(const pci::Device& xhc_dev) {
-   bool intel_ehc_exist = false;
-@@ -255,10 +253,8 @@ extern "C" void KernelMainNewStack(
-     }
-   }
-
--  // #@@range_begin(screen_size)
-   screen_size.x = frame_buffer_config.horizontal_resolution;
-   screen_size.y = frame_buffer_config.vertical_resolution;
--  // #@@range_end(screen_size)
-
-   auto bgwindow = std::make_shared<Window>(
-       screen_size.x, screen_size.y, frame_buffer_config.pixel_format);
-@@ -273,6 +269,14 @@ extern "C" void KernelMainNewStack(
-   DrawMouseCursor(mouse_window->Writer(), {0, 0});
-   mouse_position = {200, 200};
-
-+  // #@@range_begin(make_window)
 +  auto main_window = std::make_shared<Window>(
 +      160, 68, frame_buffer_config.pixel_format);
 +  DrawWindow(*main_window->Writer(), "Hello Window");
 +  WriteString(*main_window->Writer(), {24, 28}, "Welcome to", {0, 0, 0});
 +  WriteString(*main_window->Writer(), {24, 44}, " MikanOS world!", {0, 0, 0});
-+  // #@@range_end(make_window)
 +
    FrameBuffer screen;
    if (auto err = screen.Initialize(frame_buffer_config)) {
@@ -121,56 +89,6 @@
      .SetWindow(mouse_window)
      .Move(mouse_position)
      .ID();
-+  // #@@range_begin(register_window)
---- a/kernel/main.cpp
-+++ b/kernel/main.cpp
-@@ -55,7 +55,6 @@ int printk(const char* format, ...) {
- char memory_manager_buf[sizeof(BitmapMemoryManager)];
- BitmapMemoryManager* memory_manager;
-
--// #@@range_begin(limit_mouse_area)
- unsigned int mouse_layer_id;
- Vector2D<int> screen_size;
- Vector2D<int> mouse_position;
-@@ -68,7 +67,6 @@ void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
-   layer_manager->Move(mouse_layer_id, mouse_position);
-   layer_manager->Draw();
- }
--// #@@range_end(limit_mouse_area)
-
- void SwitchEhci2Xhci(const pci::Device& xhc_dev) {
-   bool intel_ehc_exist = false;
-@@ -255,10 +253,8 @@ extern "C" void KernelMainNewStack(
-     }
-   }
-
--  // #@@range_begin(screen_size)
-   screen_size.x = frame_buffer_config.horizontal_resolution;
-   screen_size.y = frame_buffer_config.vertical_resolution;
--  // #@@range_end(screen_size)
-
-   auto bgwindow = std::make_shared<Window>(
-       screen_size.x, screen_size.y, frame_buffer_config.pixel_format);
-@@ -273,6 +269,14 @@ extern "C" void KernelMainNewStack(
-   DrawMouseCursor(mouse_window->Writer(), {0, 0});
-   mouse_position = {200, 200};
-
-+  // #@@range_begin(make_window)
-+  auto main_window = std::make_shared<Window>(
-+      160, 68, frame_buffer_config.pixel_format);
-+  DrawWindow(*main_window->Writer(), "Hello Window");
-+  WriteString(*main_window->Writer(), {24, 28}, "Welcome to", {0, 0, 0});
-+  WriteString(*main_window->Writer(), {24, 44}, " MikanOS world!", {0, 0, 0});
-+  // #@@range_end(make_window)
-+
-   FrameBuffer screen;
-   if (auto err = screen.Initialize(frame_buffer_config)) {
-     Log(kError, "failed to initialize frame buffer: %s at %s:%d\n",
-@@ -290,10 +294,17 @@ extern "C" void KernelMainNewStack(
-     .SetWindow(mouse_window)
-     .Move(mouse_position)
-     .ID();
-+  // #@@range_begin(register_window)
 +  auto main_window_layer_id = layer_manager->NewLayer()
 +    .SetWindow(main_window)
 +    .Move({300, 100})
@@ -182,19 +100,77 @@
    layer_manager->Draw();
 ```
 
-### ラムダ式 `[&writer](..) {}`
-
-参照型キャプチャ
-
-### constexpr
-
-定数式。定数式として定義された関数は、引数に定数を指定するとコンパイル時に計算を実行してくれるようになる  
-※ToColor(0x848484)とかソースコードに書いた時にPixcelColorへの変換はコンパイル時に済ませておきたいから
+```diff
+--- a/kernel/window.cpp
++++ b/kernel/window.cpp
 
 
++namespace {
++  const int kCloseButtonWidth = 16;
++  const int kCloseButtonHeight = 14;
++  const char close_button[kCloseButtonHeight][kCloseButtonWidth + 1] = {
++    "...............@",
++    ".:::::::::::::$@",
++    ".:::::::::::::$@",
++    ".:::@@::::@@::$@",
++    ".::::@@::@@:::$@",
++    ".:::::@@@@::::$@",
++    ".::::::@@:::::$@",
++    ".:::::@@@@::::$@",
++    ".::::@@::@@:::$@",
++    ".:::@@::::@@::$@",
++    ".:::::::::::::$@",
++    ".:::::::::::::$@",
++    ".$$$$$$$$$$$$$$@",
++    "@@@@@@@@@@@@@@@@",
++  };
++
+// 定数式。定数式として定義された関数は、引数に定数を指定するとコンパイル時に計算を実行してくれるようになる  
+// ※ToColor(0x848484)とかソースコードに書いた時にPixcelColorへの変換はコンパイル時に済ませておきたいから
++  constexpr PixelColor ToColor(uint32_t c) {
++    return {
++      static_cast<uint8_t>((c >> 16) & 0xff),
++      static_cast<uint8_t>((c >> 8) & 0xff),
++      static_cast<uint8_t>(c & 0xff)
++    };
++  }
++}
 
-
-
++void DrawWindow(PixelWriter& writer, const char* title) {
++  auto fill_rect = [&writer](Vector2D<int> pos, Vector2D<int> size, uint32_t c) {
++    FillRectangle(writer, pos, size, ToColor(c));
++  };
++  const auto win_w = writer.Width();
++  const auto win_h = writer.Height();
++
++  fill_rect({0, 0},         {win_w, 1},             0xc6c6c6);
++  fill_rect({1, 1},         {win_w - 2, 1},         0xffffff);
++  fill_rect({0, 0},         {1, win_h},             0xc6c6c6);
++  fill_rect({1, 1},         {1, win_h - 2},         0xffffff);
++  fill_rect({win_w - 2, 1}, {1, win_h - 2},         0x848484);
++  fill_rect({win_w - 1, 0}, {1, win_h},             0x000000);
++  fill_rect({2, 2},         {win_w - 4, win_h - 4}, 0xc6c6c6);
++  fill_rect({3, 3},         {win_w - 6, 18},        0x000084);
++  fill_rect({1, win_h - 2}, {win_w - 2, 1},         0x848484);
++  fill_rect({0, win_h - 1}, {win_w, 1},             0x000000);
++
++  WriteString(writer, {24, 4}, title, ToColor(0xffffff));
++
++  for (int y = 0; y < kCloseButtonHeight; ++y) {
++    for (int x = 0; x < kCloseButtonWidth; ++x) {
++      PixelColor c = ToColor(0xffffff);
++      if (close_button[y][x] == '@') {
++        c = ToColor(0x000000);
++      } else if (close_button[y][x] == '$') {
++        c = ToColor(0x848484);
++      } else if (close_button[y][x] == ':') {
++        c = ToColor(0xc6c6c6);
++      }
++      writer.Write({win_w - 5 - kCloseButtonWidth + x, 5 + y}, c);
++    }
++  }
++}
+```
 
 ## 10.3 高速カウンタ
 
