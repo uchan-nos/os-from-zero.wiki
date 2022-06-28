@@ -441,6 +441,9 @@ operator&()で共通部分を計算できるように
 +}
 ```
 
+operator&図解  
+https://docs.google.com/presentation/d/1PudpLUx4uQyGLM3YADYde_FJ86gY--D0l788O2QUeFo/edit#slide=id.g13a7411c8f6_2_49
+
 Copy()にコピー元の範囲を指定できるように
 
 ```diff
