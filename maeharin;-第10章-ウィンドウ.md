@@ -128,6 +128,7 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 
 +  auto main_window = std::make_shared<Window>(
 +      160, 68, frame_buffer_config.pixel_format);
+   // ここが肝
 +  DrawWindow(*main_window->Writer(), "Hello Window");
 +  WriteString(*main_window->Writer(), {24, 28}, "Welcome to", {0, 0, 0});
 +  WriteString(*main_window->Writer(), {24, 44}, " MikanOS world!", {0, 0, 0});
@@ -241,7 +242,6 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 
 
    while (true) {
-+    // #@@range_begin(show_count)
 +    ++count;
 +    sprintf(str, "%010u", count);
 +    FillRectangle(*main_window->Writer(), {24, 28}, {8 * 10, 16}, {0xc6, 0xc6, 0xc6});
@@ -266,21 +266,29 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 チラチラしてるのは、カウンタを1増やすたびにlayer_manager->Draw()により画面全体を書き換えているから。  
 なので、描画範囲を制限するようにすれば解消が見込まれる
 
-```cpp
-  /** @brief 現在表示状態にあるレイヤーを描画する。 */
-  // 最下層のレイヤーから順に、その範囲に絞って描画（レイヤは全部）
-  void Draw(const Rectangle<int>& area) const;
+2種類のDraw()を用意
 
-  /** @brief 指定したレイヤーに設定されているウィンドウの描画領域内を再描画する。 */
-  // 指定されたレイヤとそれより上にあるレイヤだけを描画（範囲は全部）
-  void Draw(unsigned int id) const;
+```diff
+--- a/kernel/layer.hpp
++++ b/kernel/layer.hpp
+
+
+   /** @brief 現在表示状態にあるレイヤーを描画する。 */
+-  void Draw() const;
++  void Draw(const Rectangle<int>& area) const;
++  /** @brief 指定したレイヤーに設定されているウィンドウの描画領域内を再描画する。 */
++  void Draw(unsigned int id) const;
 ```
+
+- Draw(const Rectangle<int>& area): 最下層のレイヤーから順に、その範囲に絞って描画（レイヤは全部）
+- Draw(unsigned int id): 指定された以上レイヤだけを描画（範囲は全部）
+
 
 初回描画
 
-```cpp
-  // 最下層から全レイヤー、全範囲描画
-  layer_manager->Draw({{0, 0}, screen_size});
+```diff
+-  layer_manager->Draw();
++  layer_manager->Draw({{0, 0}, screen_size});
 
 // layer_manager->Draw(bglayer_id); としても同じことになる
 ```
@@ -288,22 +296,6 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 コンソール描画
 
 ```diff
---- a/kernel/console.cpp
-+++ b/kernel/console.cpp
-@@ -12,7 +12,7 @@
-
- Console::Console(const PixelColor& fg_color, const PixelColor& bg_color)
-     : writer_{nullptr}, window_{}, fg_color_{fg_color}, bg_color_{bg_color},
--      buffer_{}, cursor_row_{0}, cursor_column_{0} {
-+      buffer_{}, cursor_row_{0}, cursor_column_{0}, layer_id_{0} {
- }
-
- void Console::PutString(const char* s) {
-@@ -26,9 +26,11 @@ void Console::PutString(const char* s) {
-     }
-     ++s;
-   }
-+  // #@@range_begin(draw_specific_layer)
    if (layer_manager) {
 -    layer_manager->Draw();
 +    layer_manager->Draw(layer_id_);
@@ -312,11 +304,15 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 
 カウンタ更新
 
-```cpp
-  while (true) {
-    ...
-    // メインウィンドウレイヤー以上のレイヤーすべて（つまり、メインウィンドウレイヤーとマウスウィンドウレイヤー）を描画
-    layer_manager->Draw(main_window_layer_id);
+```diff
+   while (true) {
+     ++count;
+     sprintf(str, "%010u", count);
+     FillRectangle(*main_window->Writer(), {24, 28}, {8 * 10, 16}, {0xc6, 0xc6, 0xc6});
+     WriteString(*main_window->Writer(), {24, 28}, str, {0, 0, 0});
+-    layer_manager->Draw();
+     // メインウィンドウレイヤー以上のレイヤーすべて（つまり、メインウィンドウレイヤーとマウスウィンドウレイヤー）を描画
++    layer_manager->Draw(main_window_layer_id);
 ```
 
 LayerManagerのDraw()変更
@@ -345,7 +341,7 @@ LayerManagerのDraw()変更
  }
 ```
 
-LayerのDraw()変更
+LayerのDrawTo()変更
 
 ```diff
 -void Layer::DrawTo(FrameBuffer& screen) const {
@@ -488,34 +484,37 @@ Copy()にコピー元の範囲を指定できるように
  }
 ```
 
-Copy()の図解
+Copy()の図解  
 https://docs.google.com/presentation/d/1PudpLUx4uQyGLM3YADYde_FJ86gY--D0l788O2QUeFo/edit#slide=id.g137ec70c6ea_0_62
 
 マウスのハンドラ
 
-```cpp
-void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
-  auto newpos = mouse_position + Vector2D<int>{displacement_x, displacement_y};
-  newpos = ElementMin(newpos, screen_size + Vector2D<int>{-1, -1});
-  mouse_position = ElementMax(newpos, {0, 0});
+```diff
+--- a/kernel/main.cpp
++++ b/kernel/main.cpp
+@@ -65,7 +65,6 @@ void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
+   mouse_position = ElementMax(newpos, {0, 0});
 
-  layer_manager->Move(mouse_layer_id, mouse_position);
-}
+   layer_manager->Move(mouse_layer_id, mouse_position);
+-  layer_manager->Draw();
+ }
 ```
 
 Moveはどう変わったか
 
-```cpp
-void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
-  auto layer = FindLayer(id);
-  const auto window_size = layer->GetWindow()->Size();
-  const auto old_pos = layer->GetPosition();
-  layer->Move(new_pos);
-  // 移動前の領域について、全レイヤー描画
-  Draw({old_pos, window_size});
-  // 対象レイヤー以上のレイヤーについて、全描画
-  Draw(id);
-}
+```diff
+-void LayerManager::Move(unsigned int id, Vector2D<int> new_position) {
+-  FindLayer(id)->Move(new_position);
++void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
++  auto layer = FindLayer(id);
++  const auto window_size = layer->GetWindow()->Size();
++  const auto old_pos = layer->GetPosition();
++  layer->Move(new_pos);
+   // 移動前の領域（全レイヤー）を描画
++  Draw({old_pos, window_size});
+   // 対象レイヤー以上を描画
++  Draw(id);
+ }
 ```
 
 マウスをカウンタに重ねるとまだチラチラする
@@ -529,19 +528,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 - 解決するためにバックバッファという仕組みを使う
 - バックバッファはフレームバッファと同じ大きさを持つバッファ。バックバッファに描画を行った後でバックバッファをフレームバッファに転送することで、マウスカーソルが表示されていない期間を無くす
 
-
-> マウスカーソルをカウンタの上に重ねるとちらつくのは、カウンタを描画した後にマウスを描いているため、マウスカーソルが表示されていない期間があるからです
-
-
-```diff
---- a/kernel/frame_buffer.hpp
-+++ b/kernel/frame_buffer.hpp
-@@ -14,6 +14,7 @@ class FrameBuffer {
-   void Move(Vector2D<int> dst_pos, const Rectangle<int>& src);
-
-   FrameBufferWriter& Writer() { return *writer_; }
-+  const FrameBufferConfig& Config() const { return config_; }
-```
 
 ```diff
 --- a/kernel/layer.hpp
@@ -607,7 +593,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
  Vector2D<int> mouse_position;
 
 -void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
-+// #@@range_begin(mouse_observer)
 +void MouseObserver(uint8_t buttons, int8_t displacement_x, int8_t displacement_y) {
 +  static unsigned int mouse_drag_layer_id = 0;
 +  static uint8_t previous_buttons = 0;
@@ -706,7 +691,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
        : HIDBaseDriver{dev, interface_index, 3} {
    }
 
-+  // #@@range_begin(on_data_received)
    Error HIDMouseDriver::OnDataReceived() {
 +    uint8_t buttons = Buffer()[0];
      int8_t displacement_x = Buffer()[1];
@@ -717,7 +701,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 +    Log(kDebug, "%02x,(%3d,%3d)\n", buttons, displacement_x, displacement_y);
      return MAKE_ERROR(Error::kSuccess);
    }
-+  // #@@range_end(on_data_received)
 
    void* HIDMouseDriver::operator new(size_t size) {
      return AllocMem(sizeof(HIDMouseDriver), 0, 0);
@@ -734,7 +717,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
    std::function<HIDMouseDriver::ObserverType> HIDMouseDriver::default_observer;
 
 -  void HIDMouseDriver::NotifyMouseMove(int8_t displacement_x, int8_t displacement_y) {
-+  // #@@range_begin(notify_mousemove)
 +  void HIDMouseDriver::NotifyMouseMove(
 +      uint8_t buttons, int8_t displacement_x, int8_t displacement_y) {
      for (int i = 0; i < num_observers_; ++i) {
@@ -742,7 +724,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 +      observers_[i](buttons, displacement_x, displacement_y);
      }
    }
-+  // #@@range_end(notify_mousemove)
  }
 ```
 
@@ -758,7 +739,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
  Vector2D<int> screen_size;
  Vector2D<int> mouse_position;
 
--// #@@range_begin(mouse_observer)
  void MouseObserver(uint8_t buttons, int8_t displacement_x, int8_t displacement_y) {
    static unsigned int mouse_drag_layer_id = 0;
    static uint8_t previous_buttons = 0;
@@ -766,14 +746,12 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 
    const bool previous_left_pressed = (previous_buttons & 0x01);
    const bool left_pressed = (buttons & 0x01);
-+  // #@@range_begin(check_draggable)
    if (!previous_left_pressed && left_pressed) {
      auto layer = layer_manager->FindLayerByPosition(mouse_position, mouse_layer_id);
 -    if (layer) {
 +    if (layer && layer->IsDraggable()) {
        mouse_drag_layer_id = layer->ID();
      }
-+  // #@@range_end(check_draggable)
    } else if (previous_left_pressed && left_pressed) {
      if (mouse_drag_layer_id > 0) {
        layer_manager->MoveRelative(mouse_drag_layer_id, posdiff);
@@ -781,7 +759,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 
    previous_buttons = buttons;
  }
--// #@@range_end(mouse_observer)
 
  void SwitchEhci2Xhci(const pci::Device& xhc_dev) {
    bool intel_ehc_exist = false;
@@ -789,7 +766,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
      .SetWindow(mouse_window)
      .Move(mouse_position)
      .ID();
-+  // #@@range_begin(main_window_draggable)
    auto main_window_layer_id = layer_manager->NewLayer()
      .SetWindow(main_window)
 +    .SetDraggable(true)
@@ -815,7 +791,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
    /** @brief 指定された描画先にウィンドウの内容を描画する。 */
    void DrawTo(FrameBuffer& screen, const Rectangle<int>& area) const;
 
-+  // #@@range_begin(fields)
   private:
    unsigned int id_;
 -  Vector2D<int> pos_;
@@ -823,7 +798,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 +  Vector2D<int> pos_{};
 +  std::shared_ptr<Window> window_{};
 +  bool draggable_{false};
-+  // #@@range_end(fields)
  };
 ```
 
@@ -834,7 +808,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
    return pos_;
  }
 
-+// #@@range_begin(set_draggable)
 +Layer& Layer::SetDraggable(bool draggable) {
 +  draggable_ = draggable;
 +  return *this;
@@ -843,7 +816,6 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 +bool Layer::IsDraggable() const {
 +  return draggable_;
 +}
-+// #@@range_end(set_draggable)
 +
 ```
 
