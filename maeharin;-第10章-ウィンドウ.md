@@ -617,15 +617,18 @@ Moveはどう変わったか
 +  const bool previous_left_pressed = (previous_buttons & 0x01);
 +  const bool left_pressed = (buttons & 0x01);
 +  if (!previous_left_pressed && left_pressed) {
+     // ドラッグ開始
 +    auto layer = layer_manager->FindLayerByPosition(mouse_position, mouse_layer_id);
 +    if (layer) {
 +      mouse_drag_layer_id = layer->ID();
 +    }
 +  } else if (previous_left_pressed && left_pressed) {
+     // ドラッグ中
 +    if (mouse_drag_layer_id > 0) {
 +      layer_manager->MoveRelative(mouse_drag_layer_id, posdiff);
 +    }
 +  } else if (previous_left_pressed && !left_pressed) {
+     // ドラッグ終了
 +    mouse_drag_layer_id = 0;
 +  }
 +
