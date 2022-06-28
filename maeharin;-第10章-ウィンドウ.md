@@ -1,6 +1,4 @@
-## 疑問
 
-TODO
 
 ## 10.1 もっとマウス
 
@@ -24,10 +22,7 @@ newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる
 定数式。定数式として定義された関数は、引数に定数を指定するとコンパイル時に計算を実行してくれるようになる  
 ※ToColor(0x848484)とかソースコードに書いた時にPixcelColorへの変換はコンパイル時に済ませておきたいから
 
-色変えて遊んでみる
 
-
-![Screenshot from 2022-06-26 16-34-16](https://user-images.githubusercontent.com/1523308/175804319-8ed8b785-f6e3-48c2-a82c-c0870098947d.png)
 
 
 
@@ -425,3 +420,16 @@ void LayerManager::Move(unsigned int id, Vector2D<int> new_pos) {
 +// #@@range_end(set_draggable)
 +
 ```
+
+
+## 改造
+
+色変えて遊んでみる
+
+
+![Screenshot from 2022-06-26 16-34-16](https://user-images.githubusercontent.com/1523308/175804319-8ed8b785-f6e3-48c2-a82c-c0870098947d.png)
+
+
+## 疑問点
+
+TODO
