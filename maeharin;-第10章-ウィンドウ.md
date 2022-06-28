@@ -17,7 +17,6 @@
 --- a/kernel/window.cpp
 +++ b/kernel/window.cpp
 
--// #@@range_begin(drawto)
  void Window::DrawTo(FrameBuffer& dst, Vector2D<int> position) {
    if (!transparent_color_) {
      dst.Copy(position, shadow_buffer_);
