@@ -281,16 +281,21 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 ```
 
 - Draw(const Rectangle<int>& area): 最下層のレイヤーから順に、その範囲に絞って描画（レイヤは全部）
-- Draw(unsigned int id): 指定された以上レイヤだけを描画（範囲は全部）
+- Draw(unsigned int id): 指定された以上レイヤだけを描画
 
 
 初回描画
 
 ```diff
+   layer_manager->UpDown(bglayer_id, 0);
+-  layer_manager->UpDown(mouse_layer_id, 1);
+-  layer_manager->UpDown(main_window_layer_id, 1);
 -  layer_manager->Draw();
-+  layer_manager->Draw({{0, 0}, screen_size});
-
++  layer_manager->UpDown(console->LayerID(), 1);
++  layer_manager->UpDown(main_window_layer_id, 2);
++  layer_manager->UpDown(mouse_layer_id, 3);
 // layer_manager->Draw(bglayer_id); としても同じことになる
++  layer_manager->Draw({{0, 0}, screen_size});
 ```
 
 コンソール描画
