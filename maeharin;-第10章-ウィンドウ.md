@@ -11,7 +11,7 @@
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day09e...osbook_day10a)
 
-マウスを画面の左右の端より先に動かすと反対側から出てきてしまう問題を修正
+マウスを画面の左右の端より先に動かすと反対側から出てきてしまう
 
 なんで反対側から出てきてしまうのか：
 
@@ -58,6 +58,7 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
   }
 ```
 
+マウスを画面の左右の端より先に動かすと反対側から出てきてしまう問題を修正
 
 
 ```diff
