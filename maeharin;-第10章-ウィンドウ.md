@@ -4,6 +4,8 @@
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day09e...osbook_day10a)
 
+マウスを画面の左右の端より先に動かすと反対側から出てきてしまう問題を修正
+
 
 newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
 -1してるのは、座標は0スタートだから
