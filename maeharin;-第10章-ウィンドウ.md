@@ -223,6 +223,9 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 +}
 ```
 
+![IMG_3338](https://user-images.githubusercontent.com/1523308/176148391-6aa42eea-b141-45fb-9481-a937633c1d90.jpg)
+
+
 ## 10.3 高速カウンタ
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10b...osbook_day10c)
