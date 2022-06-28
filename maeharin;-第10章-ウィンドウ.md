@@ -77,6 +77,7 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 +  for (int y = std::max(0, 0 - position.y);
 +       y < std::min(Height(), writer.Height() - position.y);
 +       ++y) {
+     // 理解が曖昧だが、端を超えたらこのループが回らないはず
 +    for (int x = std::max(0, 0 - position.x);
 +         x < std::min(Width(), writer.Width() - position.x);
 +         ++x) {
@@ -99,8 +100,9 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
 -  layer_manager->MoveRelative(mouse_layer_id, {displacement_x, displacement_y});
 -  StartLAPICTimer();
 +  auto newpos = mouse_position + Vector2D<int>{displacement_x, displacement_y};
+
 // mouse_positionを(0,0)〜(screen_size.x-1, screen_size.y-1)の範囲に収めてる  
-// -1してるのは、座標は0スタートだから
+// {-1, -1}してるのは、座標は0スタートだから
 +  newpos = ElementMin(newpos, screen_size + Vector2D<int>{-1, -1});
 +  mouse_position = ElementMax(newpos, {0, 0});
 +
