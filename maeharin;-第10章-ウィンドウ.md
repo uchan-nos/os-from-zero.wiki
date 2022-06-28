@@ -13,7 +13,52 @@
 
 マウスを画面の左右の端より先に動かすと反対側から出てきてしまう問題を修正
 
-※なんで反対側から出てきてしまうのか読み解けなかった。。。
+なんで反対側から出てきてしまうのか：
+
+```cpp
+void Window::DrawTo(FrameBuffer& dst, Vector2D<int> position) {
+  if (!transparent_color_) {
+    dst.Copy(position, shadow_buffer_);
+    return;
+  }
+
+  const auto tc = transparent_color_.value();
+  auto& writer = dst.Writer();
+  for (int y = 0; y < Height(); ++y) {
+    for (int x = 0; x < Width(); ++x) {
+      const auto c = At(Vector2D<int>{x, y});
+      if (c != tc) {
+        // positionはひたすら大きく/小さくなる
+        writer.Write(position + Vector2D<int>{x, y}, c);
+      }
+    }
+  }
+}
+```
+
+```cpp
+void RGBResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& c) {
+  auto p = PixelAt(pos);
+  p[0] = c.r;
+  p[1] = c.g;
+  p[2] = c.b;
+}
+
+void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& c) {
+  auto p = PixelAt(pos);
+  p[0] = c.b;
+  p[1] = c.g;
+  p[2] = c.r;
+}
+
+// ここのpos.xがひたすら大きく/小さくなる
+// 例：右の端より先にマウスを動かすとpos.xが増加 => 下の行に描画される
+  uint8_t* PixelAt(Vector2D<int> pos) {
+    return config_.frame_buffer + 4 * (config_.pixels_per_scan_line * pos.y + pos.x);
+  }
+```
+
+
 
 ```diff
 --- a/kernel/window.cpp
