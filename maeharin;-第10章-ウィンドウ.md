@@ -27,7 +27,7 @@
    auto& writer = dst.Writer();
 -  for (int y = 0; y < Height(); ++y) {
 -    for (int x = 0; x < Width(); ++x) {
-+  // #@@range_begin(limit_draw_area)
+   // 描画範囲を画面端で打ち切る
 +  for (int y = std::max(0, 0 - position.y);
 +       y < std::min(Height(), writer.Height() - position.y);
 +       ++y) {
@@ -37,7 +37,7 @@
 +  // #@@range_end(limit_draw_area)
 ```
 
-これでも画面端を超えてどこまでも移動してしまう問題は解決していない。画面端で止まるように修正する
+これでも反対側から出てくるバグは治るが、画面端を超えてどこまでも移動してしまう問題は解決していない。画面端で止まるように修正する
 
 ```diff
 --- a/kernel/main.cpp
