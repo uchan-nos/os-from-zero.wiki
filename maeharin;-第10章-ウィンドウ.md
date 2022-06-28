@@ -74,14 +74,15 @@ void BGRResv8BitPerColorPixelWriter::Write(Vector2D<int> pos, const PixelColor& 
    auto& writer = dst.Writer();
 -  for (int y = 0; y < Height(); ++y) {
 -    for (int x = 0; x < Width(); ++x) {
-   // 描画範囲を画面端で打ち切る
 +  for (int y = std::max(0, 0 - position.y);
 +       y < std::min(Height(), writer.Height() - position.y);
 +       ++y) {
 +    for (int x = std::max(0, 0 - position.x);
 +         x < std::min(Width(), writer.Width() - position.x);
 +         ++x) {
-+  // #@@range_end(limit_draw_area)
+       const auto c = At(Vector2D<int>{x, y});
+       if (c != tc) {
+         writer.Write(position + Vector2D<int>{x, y}, c);
 ```
 
 これでも反対側から出てくるバグは治るが、画面端を超えてどこまでも移動してしまう問題は解決していない。画面端で止まるように修正する
