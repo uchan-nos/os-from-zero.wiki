@@ -13,15 +13,174 @@
 
 マウスを画面の左右の端より先に動かすと反対側から出てきてしまう問題を修正
 
+```diff
+--- a/kernel/window.cpp
++++ b/kernel/window.cpp
 
-newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
--1してるのは、座標は0スタートだから
+-// #@@range_begin(drawto)
+ void Window::DrawTo(FrameBuffer& dst, Vector2D<int> position) {
+   if (!transparent_color_) {
+     dst.Copy(position, shadow_buffer_);
+@@ -31,8 +28,14 @@ void Window::DrawTo(FrameBuffer& dst, Vector2D<int> position) {
+
+   const auto tc = transparent_color_.value();
+   auto& writer = dst.Writer();
+-  for (int y = 0; y < Height(); ++y) {
+-    for (int x = 0; x < Width(); ++x) {
++  // #@@range_begin(limit_draw_area)
++  for (int y = std::max(0, 0 - position.y);
++       y < std::min(Height(), writer.Height() - position.y);
++       ++y) {
++    for (int x = std::max(0, 0 - position.x);
++         x < std::min(Width(), writer.Width() - position.x);
++         ++x) {
++  // #@@range_end(limit_draw_area)
+```
+
+これでも画面端を超えてどこまでも移動してしまう問題は解決していない。画面端で止まるように修正する
+
+```diff
+--- a/kernel/main.cpp
++++ b/kernel/main.cpp
+
+ unsigned int mouse_layer_id;
++Vector2D<int> screen_size;
++Vector2D<int> mouse_position;
+
+ void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
+-  layer_manager->MoveRelative(mouse_layer_id, {displacement_x, displacement_y});
+-  StartLAPICTimer();
++  auto newpos = mouse_position + Vector2D<int>{displacement_x, displacement_y};
+// newposを(0,0) - (screen_size.x-1, screen_size.y-1)の範囲に収めてる  
+// -1してるのは、座標は0スタートだから
++  newpos = ElementMin(newpos, screen_size + Vector2D<int>{-1, -1});
++  mouse_position = ElementMax(newpos, {0, 0});
++
++  layer_manager->Move(mouse_layer_id, mouse_position);
+   layer_manager->Draw();
+-  auto elapsed = LAPICTimerElapsed();
+-  StopLAPICTimer();
+-  printk("MouseObserver: elapsed = %u\n", elapsed);
+ }
+```
+
+
 
 ## 10.2 はじめてのウィンドウ
 
 [差分](https://github.com/uchan-nos/mikanos/compare/osbook_day10a...osbook_day10b)
 
 ウィンドウっぽい画面を出す
+
+```diff
+--- a/kernel/main.cpp
++++ b/kernel/main.cpp
+@@ -55,7 +55,6 @@ int printk(const char* format, ...) {
+ char memory_manager_buf[sizeof(BitmapMemoryManager)];
+ BitmapMemoryManager* memory_manager;
+
+-// #@@range_begin(limit_mouse_area)
+ unsigned int mouse_layer_id;
+ Vector2D<int> screen_size;
+ Vector2D<int> mouse_position;
+@@ -68,7 +67,6 @@ void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
+   layer_manager->Move(mouse_layer_id, mouse_position);
+   layer_manager->Draw();
+ }
+-// #@@range_end(limit_mouse_area)
+
+ void SwitchEhci2Xhci(const pci::Device& xhc_dev) {
+   bool intel_ehc_exist = false;
+@@ -255,10 +253,8 @@ extern "C" void KernelMainNewStack(
+     }
+   }
+
+-  // #@@range_begin(screen_size)
+   screen_size.x = frame_buffer_config.horizontal_resolution;
+   screen_size.y = frame_buffer_config.vertical_resolution;
+-  // #@@range_end(screen_size)
+
+   auto bgwindow = std::make_shared<Window>(
+       screen_size.x, screen_size.y, frame_buffer_config.pixel_format);
+@@ -273,6 +269,14 @@ extern "C" void KernelMainNewStack(
+   DrawMouseCursor(mouse_window->Writer(), {0, 0});
+   mouse_position = {200, 200};
+
++  // #@@range_begin(make_window)
++  auto main_window = std::make_shared<Window>(
++      160, 68, frame_buffer_config.pixel_format);
++  DrawWindow(*main_window->Writer(), "Hello Window");
++  WriteString(*main_window->Writer(), {24, 28}, "Welcome to", {0, 0, 0});
++  WriteString(*main_window->Writer(), {24, 44}, " MikanOS world!", {0, 0, 0});
++  // #@@range_end(make_window)
++
+   FrameBuffer screen;
+   if (auto err = screen.Initialize(frame_buffer_config)) {
+     Log(kError, "failed to initialize frame buffer: %s at %s:%d\n",
+@@ -290,10 +294,17 @@ extern "C" void KernelMainNewStack(
+     .SetWindow(mouse_window)
+     .Move(mouse_position)
+     .ID();
++  // #@@range_begin(register_window)
+--- a/kernel/main.cpp
++++ b/kernel/main.cpp
+@@ -55,7 +55,6 @@ int printk(const char* format, ...) {
+ char memory_manager_buf[sizeof(BitmapMemoryManager)];
+ BitmapMemoryManager* memory_manager;
+
+-// #@@range_begin(limit_mouse_area)
+ unsigned int mouse_layer_id;
+ Vector2D<int> screen_size;
+ Vector2D<int> mouse_position;
+@@ -68,7 +67,6 @@ void MouseObserver(int8_t displacement_x, int8_t displacement_y) {
+   layer_manager->Move(mouse_layer_id, mouse_position);
+   layer_manager->Draw();
+ }
+-// #@@range_end(limit_mouse_area)
+
+ void SwitchEhci2Xhci(const pci::Device& xhc_dev) {
+   bool intel_ehc_exist = false;
+@@ -255,10 +253,8 @@ extern "C" void KernelMainNewStack(
+     }
+   }
+
+-  // #@@range_begin(screen_size)
+   screen_size.x = frame_buffer_config.horizontal_resolution;
+   screen_size.y = frame_buffer_config.vertical_resolution;
+-  // #@@range_end(screen_size)
+
+   auto bgwindow = std::make_shared<Window>(
+       screen_size.x, screen_size.y, frame_buffer_config.pixel_format);
+@@ -273,6 +269,14 @@ extern "C" void KernelMainNewStack(
+   DrawMouseCursor(mouse_window->Writer(), {0, 0});
+   mouse_position = {200, 200};
+
++  // #@@range_begin(make_window)
++  auto main_window = std::make_shared<Window>(
++      160, 68, frame_buffer_config.pixel_format);
++  DrawWindow(*main_window->Writer(), "Hello Window");
++  WriteString(*main_window->Writer(), {24, 28}, "Welcome to", {0, 0, 0});
++  WriteString(*main_window->Writer(), {24, 44}, " MikanOS world!", {0, 0, 0});
++  // #@@range_end(make_window)
++
+   FrameBuffer screen;
+   if (auto err = screen.Initialize(frame_buffer_config)) {
+     Log(kError, "failed to initialize frame buffer: %s at %s:%d\n",
+@@ -290,10 +294,17 @@ extern "C" void KernelMainNewStack(
+     .SetWindow(mouse_window)
+     .Move(mouse_position)
+     .ID();
++  // #@@range_begin(register_window)
++  auto main_window_layer_id = layer_manager->NewLayer()
++    .SetWindow(main_window)
++    .Move({300, 100})
++    .ID();
+
+   layer_manager->UpDown(bglayer_id, 0);
+   layer_manager->UpDown(mouse_layer_id, 1);
++  layer_manager->UpDown(main_window_layer_id, 1);
+   layer_manager->Draw();
+```
 
 ### ラムダ式 `[&writer](..) {}`
 
