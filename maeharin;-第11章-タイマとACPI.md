@@ -29,3 +29,59 @@
 - 動作周波数がわかっているタイマ: ACPI PMタイマ
 - ACPI PMタイマは3.579545MHz
 - ACPI PMタイマが1秒進むのを待って、其の前後でLocal APICタイマのカウンタを読む→実世界での1秒とLocal APICタイマの周期の対応関係が分かる（多少誤差は出る）・・12.2章
+
+
+osbook_day12b
+
+```cpp
+void InitializeLAPICTimer(std::deque<Message>& msg_queue) {
+  timer_manager = new TimerManager{msg_queue};
+
+  divide_config = 0b1011; // divide 1:1
+  lvt_timer = 0b001 << 16; // masked, one-shot
+
+  StartLAPICTimer();
+  acpi::WaitMilliseconds(100);
+  const auto elapsed = LAPICTimerElapsed();
+  StopLAPICTimer();
+
+  lapic_timer_freq = static_cast<unsigned long>(elapsed) * 10;
+
+  divide_config = 0b1011; // divide 1:1
+  lvt_timer = (0b010 << 16) | InterruptVector::kLAPICTimer; // not-masked, periodic
+  initial_count = lapic_timer_freq / kTimerFreq;
+}
+// #@@range_end(init_timer)
+
+void StartLAPICTimer() {
+  initial_count = kCountMax;
+}
+
+uint32_t LAPICTimerElapsed() {
+  return kCountMax - current_count;
+}
+
+void StopLAPICTimer() {
+  initial_count = 0;
+}
+```
+
+```cpp
+void WaitMilliseconds(unsigned long msec) {
+  const bool pm_timer_32 = (fadt->flags >> 8) & 1;
+  const uint32_t start = IoIn32(fadt->pm_tmr_blk);
+  uint32_t end = start + kPMTimerFreq * msec / 1000;
+  if (!pm_timer_32) {
+    end &= 0x00ffffffu;
+  }
+
+  if (end < start) { // overflow
+    while (IoIn32(fadt->pm_tmr_blk) >= start);
+  }
+  while (IoIn32(fadt->pm_tmr_blk) < end);
+}
+```
+
+```cpp
+const int kTimerFreq = 100;
+```
