@@ -91,3 +91,10 @@ void WaitMilliseconds(unsigned long msec) {
   while (IoIn32(fadt->pm_tmr_blk) < end);
 }
 ```
+
+やってることをざっくり表すと
+
+- ACPI PMタイマは1秒に3,579,545回カウント
+- ACPI PMタイマを使って、1秒にLocal APICタイマは何回カウントされるかを計算する・・(1)
+- (1) / 100すれば、10ミリ秒にLocal APICタイマは何回カウントされるかが分かる・・（2）
+- (2)をinitial_countにセットすると、割り込みが10ミリ秒毎に発生するようになる
