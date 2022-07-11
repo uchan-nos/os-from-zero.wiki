@@ -15,3 +15,16 @@
 -  initial_count = kCountMax; // 0xffffffffu
 +  initial_count = 0x1000000u;
 ```
+
+
+## 11.4
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day11c...osbook_day11d)
+
+## 11.5
+
+[差分](https://github.com/uchan-nos/mikanos/compare/osbook_day11d...osbook_day11e)
+
+- これまで使ってきたLocal APICタイマは1カウントが何秒かわからない→動作周波数がわかっているタイマを使ってLocal APICタイマの周期を測定する
+- 動作周波数がわかっているタイマ: ACPI PMタイマ
+- ACPI PMタイマは3.579545MHz
