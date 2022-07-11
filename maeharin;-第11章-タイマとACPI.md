@@ -37,23 +37,37 @@ osbook_day12b
 void InitializeLAPICTimer(std::deque<Message>& msg_queue) {
   timer_manager = new TimerManager{msg_queue};
 
+  //
+  //
+  // 
+
   divide_config = 0b1011; // divide 1:1
   lvt_timer = 0b001 << 16; // masked, one-shot
 
   // initial_countを0xffffffffuに
   StartLAPICTimer();
+
   // 100ミリ秒wait
   acpi::WaitMilliseconds(100);
+
   // 現実世界の100ミリ秒間にLocal APICタイマーが何回カウントされたか
   // kCountMax - current_count
   const auto elapsed = LAPICTimerElapsed();
+
   // initial_count = 0
   StopLAPICTimer();
+
   // 現実世界の1000ミリ秒間（=1秒間）にLocal APICタイマーが何回カウントされたか = 周波数
   lapic_timer_freq = static_cast<unsigned long>(elapsed) * 10;
 
+
+  //
+  //
+  // 
+
   divide_config = 0b1011; // divide 1:1
   lvt_timer = (0b010 << 16) | InterruptVector::kLAPICTimer; // not-masked, periodic
+
   // kTimerFreqは1秒間にTick()が呼ばれる回数。100（定数）
   // 現実世界の1秒間にLocal APICタイマーが何回カウントされたか / 100 = 約10ミリ秒毎に割り込みが発生するようにする
   initial_count = lapic_timer_freq / kTimerFreq;
