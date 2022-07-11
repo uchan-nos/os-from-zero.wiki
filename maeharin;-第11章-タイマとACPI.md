@@ -57,7 +57,7 @@ void InitializeLAPICTimer(std::deque<Message>& msg_queue) {
   // initial_count = 0
   StopLAPICTimer();
 
-  // 現実世界の1000ミリ秒間（=1秒間）にLocal APICタイマーが何回カウントされたか = 周波数
+  // 現実世界の1秒間（= 100ミリ秒 x 10）にLocal APICタイマーが何回カウントされたか = 周波数
   lapic_timer_freq = static_cast<unsigned long>(elapsed) * 10;
 
 
