@@ -54,22 +54,11 @@ void InitializeLAPICTimer(std::deque<Message>& msg_queue) {
 
   divide_config = 0b1011; // divide 1:1
   lvt_timer = (0b010 << 16) | InterruptVector::kLAPICTimer; // not-masked, periodic
+  // kTimerFreqは1秒間にTick()が呼ばれる回数。100（定数）
   // 現実世界の1秒間にLocal APICタイマーが何回カウントされたか / 100 = 約10ミリ秒毎に割り込みが発生するようにする
   initial_count = lapic_timer_freq / kTimerFreq;
 }
-// #@@range_end(init_timer)
 
-void StartLAPICTimer() {
-  initial_count = kCountMax;
-}
-
-uint32_t LAPICTimerElapsed() {
-  return kCountMax - current_count;
-}
-
-void StopLAPICTimer() {
-  initial_count = 0;
-}
 ```
 
 ```cpp
@@ -86,8 +75,4 @@ void WaitMilliseconds(unsigned long msec) {
   }
   while (IoIn32(fadt->pm_tmr_blk) < end);
 }
-```
-
-```cpp
-const int kTimerFreq = 100;
 ```
