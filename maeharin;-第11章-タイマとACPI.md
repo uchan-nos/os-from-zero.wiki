@@ -69,6 +69,7 @@ void InitializeLAPICTimer(std::deque<Message>& msg_queue) {
   lvt_timer = (0b010 << 16) | InterruptVector::kLAPICTimer; // not-masked, periodic
 
   // kTimerFreqは1秒間にTick()が呼ばれる回数。100（定数）
+  // 100] 1秒間に100回tick_がインクリメントされる。つまり10ミリ秒毎にtick_がインクリメントされる
   // 現実世界の1秒間にLocal APICタイマーが何回カウントされたか / 100 = 約10ミリ秒毎に割り込みが発生するようにする
   initial_count = lapic_timer_freq / kTimerFreq;
 }
