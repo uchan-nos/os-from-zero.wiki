@@ -212,5 +212,30 @@ $ sudo apt install python3-distutils
 
     $ ./mikanos-build/devenv/run_image.sh disk.img
     ```
+- 1.9 C 言語でハローワールド
+  - `lld-link` コマンドを使うため、`llvm` パッケージをインストールして、パスを通す。
+    ```
+    $ brew install llvm
+    $ export PATH=/opt/homebrew/opt/llvm/bin:$PATH
+    ```
+  - `mikanos-build` の `run_qemu.sh` を使うために以下の変更を加える
+    ```
+    diff --git a/devenv/mount_image.sh b/devenv/mount_image.sh
+    index ba8233e..fda1d59 100755
+    --- a/devenv/mount_image.sh
+    +++ b/devenv/mount_image.sh
+    @@ -17,4 +17,4 @@ then
+     fi
+     
+     mkdir -p $MOUNT_POINT
+    -sudo mount -o loop $DISK_IMG $MOUNT_POINT
+    +hdiutil attach -mountpoint $MOUNT_POINT $DISK_IMG
+    ```
+  - 本の通り実行
+    ```
+    $ clang -target x86_64-pc-win32-coff -o hello.o -c hello.c
+    $ lld-link /subsystem:efi_application /entry:EfiMain /out:hello.efi hello.o
+    $ ../mikanos-build/devenv/run_qemu.sh hello.efi
+    ```
 
 </details>
