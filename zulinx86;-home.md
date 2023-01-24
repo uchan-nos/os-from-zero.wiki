@@ -157,6 +157,11 @@ $ sudo apt install python3-distutils
 
 #### 0 章 (2023/01/24)
 #### 1 章
+- 1.1 ハローワールド
+  - バイナリエディタは Visual Studio Code の Hex Editor を使用
+    ```
+    $ dd if=/dev/zero of=BOOTX64.EFI bs=1 count=0x600
+    ```
 - 1.4 エミュレータでのやり方
   - 必要なパッケージのインストール
     - `qemu`: エミュレータ本体
