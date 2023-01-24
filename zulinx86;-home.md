@@ -156,7 +156,7 @@ $ sudo apt install python3-distutils
 - 今回は開発環境は M1 Mac で開発しようと思います。
 
 #### 0 章 (2023/01/24)
-#### 1 章
+#### 1 章 (2023/01/24)
 - 1.1 ハローワールド
   - バイナリエディタは Visual Studio Code の Hex Editor を使用
     ```
@@ -212,7 +212,7 @@ $ sudo apt install python3-distutils
 
     $ ./mikanos-build/devenv/run_image.sh disk.img
     ```
-- 1.9 C 言語でハローワールド (2023/01/24)
+- 1.9 C 言語でハローワールド
   - `lld-link` コマンドを使うため、`llvm` パッケージをインストールして、パスを通す。
     ```
     $ brew install llvm
@@ -237,5 +237,8 @@ $ sudo apt install python3-distutils
     $ lld-link /subsystem:efi_application /entry:EfiMain /out:hello.efi hello.o
     $ ../mikanos-build/devenv/run_qemu.sh hello.efi
     ```
+
+#### 2 章
+
 
 </details>
