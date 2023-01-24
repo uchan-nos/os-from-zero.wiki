@@ -2,19 +2,22 @@
 低レイヤーの技術に興味があり、個人的に勉強を進めています！
 まだまだ初学者ですが、頑張ります！
 
-### 過去の勉強の成果物
+## 過去の勉強の成果物
 - 「CPU の創りかた」より 4-bit CPU「TD4」作成
   - [ブレッドボード版](https://twitter.com/zulinx86/status/1242052225586753536)
   - [プリント基盤版](https://twitter.com/zulinx86/status/1288850322631176192)
 - 「作ろう！CPU」より 4-bit CPU「TD4」作成
   - [FPGA 版](https://twitter.com/zulinx86/status/1302970536763424769)
 
-### SNS
+## SNS
 - [Twitter](https://twitter.com/zulinx86)
 - [GitHub](https://github.com/zulinx86)
 
-### 「ゼロからのOS自作入門」読書記録
-#### 環境
+## 「ゼロからのOS自作入門」読書記録
+<details>
+<summary><h3>First Try (2021/03/25 - 2021/04/11)</h3></summary>
+
+### 環境
 - 開発環境
   - ローカル PC: macOS Catalina 10.15.7
   - ビルド環境: Ubuntu 18.04 on EC2 (AMI: ami-0ef85cf6e604e5650)
@@ -91,6 +94,11 @@ $ sudo apt install python3-distutils
 #### 7 章 (2021/04/11)
 - [マウスが動かない問題を解決したいが、別の優先しなければいけないタスクがあり、とりあえず読み進めることにする](https://twitter.com/zulinx86/status/1381158641584119809) (2021/04/11)
 
+</details>
+
+<details>
+<summary><h3>Second Try (2021/12/14 - 2021/12/18)</h3></summary>
+
 #### 0 章 (2021/12/14)
 - 色々あって途中で挫折してしまったが、2021 年のやり残したこと No.1 なので、再開することを決意。
 - とりあえず写経は諦めて読破を目標とし、一度読破した後に、写経したり、気になったところを深掘りしていく。
@@ -138,3 +146,10 @@ $ sudo apt install python3-distutils
 - 気になった点・深掘りしたい点
   - 64-bit mode におけるメモリ管理の知識を深めておきたい。
   - UEFI がデフォルトで設定している GDT や Paging をダンプできるようにしたい。
+</details>
+
+<details>
+<summary><h3>Third Try (2023/01/24 -)</h3></summary>
+
+
+</details>
