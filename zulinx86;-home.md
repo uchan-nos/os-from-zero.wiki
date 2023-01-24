@@ -213,7 +213,7 @@ $ sudo apt install python3-distutils
     $ ./mikanos-build/devenv/run_image.sh disk.img
     ```
 - 1.9 C 言語でハローワールド
-  - `lld-link` コマンドを使うため、`llvm` パッケージをインストールして、パスを通す。
+  - `lld-link` コマンドを使うため、`llvm` パッケージをインストールして、パスを通す。(今後のために .bashrc や .zshrc などに登録しておくとよい)
     ```
     $ brew install llvm
     $ export PATH=/opt/homebrew/opt/llvm/bin:$PATH
@@ -266,11 +266,10 @@ $ sudo apt install python3-distutils
     $ cd BaseTools/Source/C
     $ make
     ```
-  - シンボリックリンクを張ってビルド
+  - ビルド前の準備
     ```
     $ ln -s $WORKPLACE/mikanos/src/MikanLoaderPkg ./
     $ source edksetup.sh
-    $ build
     ```
 
 </details>
