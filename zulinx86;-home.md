@@ -249,8 +249,6 @@ $ sudo apt install python3-distutils
     ```
   - EDK II のビルドに当たって以下のパッチを適用
     ```
-    diff --git a/BaseTools/Source/C/Makefiles/header.makefile b/BaseTools/Source/C/Makefiles/header.makefile
-    index 4e88a4fbd8..ab40593cef 100644
     --- a/BaseTools/Source/C/Makefiles/header.makefile
     +++ b/BaseTools/Source/C/Makefiles/header.makefile
     @@ -89,7 +89,7 @@ BUILD_OPTFLAGS = -O2 $(EXTRA_OPTFLAGS)
@@ -258,7 +256,7 @@ $ sudo apt install python3-distutils
      # assume clang or clang compatible flags on OS X
      BUILD_CFLAGS = -MD -fshort-wchar -fno-strict-aliasing -Wall -Werror \
     --Wno-deprecated-declarations -Wno-self-assign -Wno-unused-result -nostdlib -g
-    +-Wno-deprecated-declarations -Wno-self-assign -Wno-unused-result -Wno-stringop-truncation -nostdlib -g^M
+    +-Wno-deprecated-declarations -Wno-self-assign -Wno-unused-result -Wno-stringop-truncation -nostdlib -g
      else
      ifeq ($(CXX), llvm)
      BUILD_CFLAGS = -MD -fshort-wchar -fno-strict-aliasing -fwrapv \
