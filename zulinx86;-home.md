@@ -159,6 +159,8 @@ $ sudo apt install python3-distutils
 #### 1 章
 - 1.4 エミュレータでのやり方
   - 必要なパッケージのインストール
+    - `qemu`: エミュレータ本体
+    - `dosfstools`: `mkfs.fat` コマンドで必要
     ```
     $ brew install qemu dosfstools
     ```
