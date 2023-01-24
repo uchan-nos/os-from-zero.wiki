@@ -212,7 +212,7 @@ $ sudo apt install python3-distutils
 
     $ ./mikanos-build/devenv/run_image.sh disk.img
     ```
-- 1.9 C 言語でハローワールド
+- 1.9 C 言語でハローワールド (2023/01/24)
   - `lld-link` コマンドを使うため、`llvm` パッケージをインストールして、パスを通す。
     ```
     $ brew install llvm
