@@ -161,6 +161,13 @@ $ sudo apt install python3-distutils
   - バイナリエディタは Visual Studio Code の Hex Editor を使用
     ```
     $ dd if=/dev/zero of=BOOTX64.EFI bs=1 count=0x600
+    1536+0 records in
+    1536+0 records out
+    1536 bytes transferred in 0.010300 secs (149126 bytes/sec)
+    ```
+    ```
+    $ sum BOOTX64.EFI 
+    12430 2 BOOTX64.EFI
     ```
 - 1.4 エミュレータでのやり方
   - 必要なパッケージのインストール
@@ -168,6 +175,32 @@ $ sudo apt install python3-distutils
     - `dosfstools`: `mkfs.fat` コマンドで必要
     ```
     $ brew install qemu dosfstools
+
+    $ qemu-img create -f raw disk.img 200M
+    Formatting 'disk.img', fmt=raw size=209715200
+
+    $ mkfs.fat -n 'MIKAN OS' -s 2 -f 2 -R 32 -F 32 disk.img
+    mkfs.fat 4.2 (2021-01-31)
+
+    $ hdiutil attach -nomount disk.img
+    /dev/disk4
+
+    $ diskutil list /dev/disk4
+    /dev/disk4 (disk image):
+       #:                       TYPE NAME                    SIZE       IDENTIFIER
+       0:                            MIKAN OS               +209.7 MB   disk4
+
+    $ sudo mount -t msdos /dev/disk4 mnt
+    Executing: /usr/bin/kmutil load -p /System/Library/Extensions/msdosfs.kext
+
+    $ sudo mkdir -p mnt/EFI/BOOT
+
+    $ sudo cp BOOTX64.EFI mnt/EFI/BOOT/BOOTX64.EFI
+
+    $ sudo umount mnt
+
+    $ hdiutil detach disk4
+    "disk4" ejected.
     ```
 
 </details>
