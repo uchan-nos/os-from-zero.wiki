@@ -151,5 +151,11 @@ $ sudo apt install python3-distutils
 <details>
 <summary><h3>Third Try (2023/01/24 -)</h3></summary>
 
+- 転職など色々あり、Second Try も挫折しました。
+- 友人が読み進めるというので、便乗して再び完走を目指します。
+- 今回は開発環境は M1 Mac で開発しようと思います。
+
+#### 0 章 (2023/01/24)
+#### 1 章
 
 </details>
