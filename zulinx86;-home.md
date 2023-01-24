@@ -175,7 +175,9 @@ $ sudo apt install python3-distutils
     - `dosfstools`: `mkfs.fat` コマンドで必要
     ```
     $ brew install qemu dosfstools
-
+    ```
+  - ループバックデバイスのマウントができない模様
+    ```
     $ qemu-img create -f raw disk.img 200M
     Formatting 'disk.img', fmt=raw size=209715200
 
