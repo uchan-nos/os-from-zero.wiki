@@ -204,5 +204,14 @@ $ sudo apt install python3-distutils
     $ hdiutil detach disk4
     "disk4" ejected.
     ```
+  - mikanos-build リポジトリを submodule に追加して、QEMU を実行。
+    ```
+    $ git submodule add https://github.com/uchan-nos/mikanos-buil
+
+    $  qemu-system-x86_64 -drive if=pflash,file=mikanos-build/devenv/OVMF_CODE.fd -drive if=pflash,file=mikanos-build/devenv/OVM
+F_VARS.fd -hda disk.img
+
+    $ ./mikanos-build/devenv/run_image.sh disk.img
+    ```
 
 </details>
