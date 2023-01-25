@@ -248,7 +248,7 @@ $ sudo apt install python3-distutils
     $ ../mikanos-build/devenv/run_qemu.sh hello.efi
     ```
 
-#### 2 章
+#### 2 章 (2023/01/25)
 - 2.2 EDK II でハローワールド
   - EDK II のリポジトリのクローン
     ```
