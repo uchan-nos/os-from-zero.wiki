@@ -266,10 +266,24 @@ $ sudo apt install python3-distutils
     $ cd BaseTools/Source/C
     $ make
     ```
+  - `MikanLoaderPkg.dsc` の `[LibraryClasses]` に以下を追加
+    ```
+    RegisterFilterLib|MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf
+    ```
   - ビルド前の準備
     ```
     $ ln -s $WORKPLACE/mikanos/src/MikanLoaderPkg ./
     $ source edksetup.sh
     ```
+  - `Conf/target.txt` の変更
+```
+ACTIVE_PLATFORM       = MikanLoaderPkg/MikanLoaderPkg.dsc
+# snipped
+TARGET                = DEBUG
+# snipped
+TARGET_ARCH           = X64
+# snipped
+TOOL_CHAIN_TAG        = CLANGPDB
+```
 
 </details>
