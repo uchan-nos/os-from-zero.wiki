@@ -220,6 +220,16 @@ $ sudo apt install python3-distutils
     ```
   - `mikanos-build` の `run_qemu.sh` を使うために以下の変更を加える
     ```
+    diff --git a/devenv/make_image.sh b/devenv/make_image.sh
+    index 1f99933..0330974 100755
+    --- a/devenv/make_image.sh
+    +++ b/devenv/make_image.sh
+    @@ -30,4 +30,4 @@ then
+         sudo cp $ANOTHER_FILE $MOUNT_POINT/
+     fi
+     sleep 0.5
+    -sudo umount $MOUNT_POINT
+    +hdiutil detach $MOUNT_POINT
     diff --git a/devenv/mount_image.sh b/devenv/mount_image.sh
     index ba8233e..fda1d59 100755
     --- a/devenv/mount_image.sh
@@ -276,14 +286,14 @@ $ sudo apt install python3-distutils
     $ source edksetup.sh
     ```
   - `Conf/target.txt` の変更
-```
-ACTIVE_PLATFORM       = MikanLoaderPkg/MikanLoaderPkg.dsc
-# snipped
-TARGET                = DEBUG
-# snipped
-TARGET_ARCH           = X64
-# snipped
-TOOL_CHAIN_TAG        = CLANGPDB
-```
+    ```
+    ACTIVE_PLATFORM       = MikanLoaderPkg/MikanLoaderPkg.dsc
+    # snipped
+    TARGET                = DEBUG
+    # snipped
+    TARGET_ARCH           = X64
+    # snipped
+    TOOL_CHAIN_TAG        = CLANGPDB
+    ```
 
 </details>
