@@ -296,4 +296,15 @@ $ sudo apt install python3-distutils
     TOOL_CHAIN_TAG        = CLANGPDB
     ```
 
+#### 3 章 (2023/01/26)
+- 3.3 初めてのカーネル
+  - readelf のインストール　
+    ```
+    $ brew install binutils
+    $ echo 'export PATH="/opt/homebrew/opt/binutils/bin:$PATH"' >> ~/.zshrc
+    $ source ~/.zshrc
+    ```
+    - readelf の代わりに greadelf が使えるようになる
+
+
 </details>
