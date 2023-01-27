@@ -305,6 +305,48 @@ $ sudo apt install python3-distutils
     $ source ~/.zshrc
     ```
     - readelf の代わりに greadelf が使えるようになる
-
+  - kernel のビルド
+    - 本の通りにビルドすると、以下のようになる。
+      ```
+      $ greadelf -l kernel.elf
+      
+      Elf file type is EXEC (Executable file)
+      Entry point 0x101120
+      There are 4 program headers, starting at offset 64
+      
+      Program Headers:
+        Type           Offset             VirtAddr           PhysAddr
+                       FileSiz            MemSiz              Flags  Align
+        PHDR           0x0000000000000040 0x0000000000100040 0x0000000000100040
+                       0x00000000000000e0 0x00000000000000e0  R      0x8
+        LOAD           0x0000000000000000 0x0000000000100000 0x0000000000100000
+                       0x0000000000000120 0x0000000000000120  R      0x1000
+        LOAD           0x0000000000000120 0x0000000000101120 0x0000000000101120
+                       0x0000000000000013 0x0000000000000013  R E    0x1000
+        GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                       0x0000000000000000 0x0000000000000000  RW     0x0
+      ```
+      - エントリーポイントは 0x101120 だが、0x100000 からファイルをそのままメモリ上に展開するので、メモリ上の `KernelMain()` のアドレスは 0x100000 + 0x120 (ファイル上のオフセット) = 0x100120 となる。
+    - 上記の問題を回避するためには、リンカに `-z separate-code` オプションを渡す。
+      ```
+      $ greadelf -l kernel.elf
+      
+      Elf file type is EXEC (Executable file)
+      Entry point 0x101000
+      There are 4 program headers, starting at offset 64
+      
+      Program Headers:
+        Type           Offset             VirtAddr           PhysAddr
+                       FileSiz            MemSiz              Flags  Align
+        PHDR           0x0000000000000040 0x0000000000100040 0x0000000000100040
+                       0x00000000000000e0 0x00000000000000e0  R      0x8
+        LOAD           0x0000000000000000 0x0000000000100000 0x0000000000100000
+                       0x0000000000000120 0x0000000000000120  R      0x1000
+        LOAD           0x0000000000001000 0x0000000000101000 0x0000000000101000
+                       0x0000000000001000 0x0000000000001000  R E    0x1000
+        GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                       0x0000000000000000 0x0000000000000000  RW     0x0
+      ```
+      - エントリーポイント 0x101000 と、メモリに展開した時の `KernelMain()` のアドレス 0x100000 + 0x1000 (ファイル上でのオフセット) が一致することになる。
 
 </details>
