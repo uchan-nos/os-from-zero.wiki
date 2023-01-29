@@ -348,5 +348,12 @@ $ sudo apt install python3-distutils
                        0x0000000000000000 0x0000000000000000  RW     0x0
       ```
       - エントリーポイント 0x101000 と、メモリに展開した時の `KernelMain()` のアドレス 0x100000 + 0x1000 (ファイル上でのオフセット) が一致することになる。
+- 3.5 カーネルからピクセルを描く
+  - `TOOL_CHAIN_TAG` に `CLANG38` ではなく `CLANGPDB` を指定している場合、Microsoft x64 ABI が使われるとのこと。
+  - したがって、SystemV AMD64 ABI で呼び出されることが想定されている `KernelMain` に、正しく引数を渡すことができない模様。
+  - これを避けるためには、以下のように宣言部分を変える必要があるとのこと。
+    ```
+    typedef void __attribute__((sysv_abi)) EntryPointType(UINT64, UINT64);
+    ```
 
 </details>
