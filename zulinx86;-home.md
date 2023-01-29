@@ -367,4 +367,6 @@ $ sudo apt install python3-distutils
       #include <stddef.h>
       ```
 
+#### 5 章 文字表示とコンソールクラス (2023/01/29)
+
 </details>
