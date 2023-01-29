@@ -356,4 +356,15 @@ $ sudo apt install python3-distutils
     typedef void __attribute__((sysv_abi)) EntryPointType(UINT64, UINT64);
     ```
 
+#### 4 章 ピクセル描画と make 入門 (2023/01/29)
+- 4.3 C++ の機能を使って書き直す
+  - カーネルをそのままコンパイルすると、以下のエラーが出ました。
+    ```c
+    error: unknown type name 'size_t'
+    ```
+    - 調べたところ、`size_t` は `stddef.h` に定義されているようなのでインクルード
+      ```c
+      #include <stddef.h>
+      ```
+
 </details>
