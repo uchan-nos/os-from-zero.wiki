@@ -296,7 +296,7 @@ $ sudo apt install python3-distutils
     TOOL_CHAIN_TAG        = CLANGPDB
     ```
 
-#### 3 章 (2023/01/26)
+#### 3 章 (2023/01/26 - 2023/01/29)
 - 3.3 初めてのカーネル
   - readelf のインストール　
     ```
