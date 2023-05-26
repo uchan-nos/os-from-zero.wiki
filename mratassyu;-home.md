@@ -13,7 +13,7 @@ VTuber [東上☆海美☆(とうじょう・うみみ)](http://atassyu.rosx.net
 川合 秀実、30 日でできる! OS 自作入門 の HariboteOS の IPL を改造して、QEMU で動かすぐらいのことが出来るみみ。
 改造した奴を CD-R や USB メモリに書き込むことには、挫折したみみ。
 
-http://atassyu.rosx.net/cpp/os.htm
+http://atassyu.php.xdomain.jp/cpp/os.htm
 
 GitHub は https://github.com/MrAtassyu みみ。」
 
