@@ -21,6 +21,7 @@ GitHub は https://github.com/MrAtassyu みみ。」
 2023(R05)-05-26(金)
 VTuber [東上☆海美☆(とうじょう・うみみ)](http://atassyu.rosx.net/vtuber/index.html )「
 - <ruby>怒田 晟也<rt>ぬた・せいや</rt></ruby>、自作 OS で学ぶマイクロカーネルの設計と実装、秀和システム
+   - <a href="http://github.com/nuta/microkernel-book">HinaOS</a>
 - 豊山 祐一、ゼロから作る OS - インターフェース 2023-07、CQ 出版 
 
 上記の書籍を購入みみ。
