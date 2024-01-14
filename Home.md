@@ -64,9 +64,10 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 | 開発環境 | 主な開発ツール | 記事へのリンク |
 |---------|---------------|---------------|
 | macOS BigSur, Intel Mac/Apple Silicon Mac | LLVM, Nasm | [Mac で始める「ゼロからのOS自作入門」](https://qiita.com/yamoridon/items/4905765cc6e4f320c9b5) |
-| Docker (Windows, macOS, Linux) | | [Docker ではじめる "ゼロからのOS自作入門"](https://zenn.dev/sarisia/articles/6b57ea835344b6)<br>[sarisia/mikanos-docker: Docker Image for developing MikanOS](https://github.com/sarisia/mikanos-docker) |
+| Docker (Windows, macOS, Linux) | | [Docker ではじめる "ゼロからのOS自作入門"](https://zenn.dev/sarisia/articles/6b57ea835344b6)
+<br>[sarisia/mikanos-docker: Docker Image for developing MikanOS](https://github.com/sarisia/mikanos-docker) |
 | Target:AArch64<br>WSL2 (Ubuntu 20.04) | clang, aarch64-linux-gnu-gcc, musl libc | [AArch64向けの環境構築手順](https://github.com/uchan-nos/os-from-zero/wiki/kaz399;-AArch64%E5%90%91%E3%81%91%E3%81%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%89%8B%E9%A0%86)
-| iPad + Raspberry Pi4 (headless) | （本の内容）+ VNCによる画面転送 | [パソコンを持っていない私が「ゼロからのOS自作入門」した](https://full-stuck-engineer.dev/osbook-start/) |
+| iPad + Raxpberry Pi4 (headless) | （本の内容）+ VNCによる画面転送 | [パソコンを持っていない私が「ゼロからのOS自作入門」した](https://full-stuck-engineer.dev/osbook-start/) |
 | Webブラウザ | GitHub Codespaces + VNC | [ブラウザだけでOS自作入門しよう](https://zenn.dev/sarisia/articles/8dbe4fe2f1c656) |
 | Linux + zsh | clang, ld | [zsh上でコンパイル&リンクする方法(osbook_day03c)](https://github.com/uchan-nos/os-from-zero/wiki/ponono-ponono;-%E3%82%B7%E3%82%A7%E3%83%AB%E3%81%ABZSH%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-(osbook_day03c)) |
 | x86-64   | Rust         | MikanOS の Rust 移植 [Mandarin OS](https://github.com/algon-320/mandarin) は USB ドライバも Rust に移植している |
