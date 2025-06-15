@@ -1,3 +1,4 @@
 # roiroiのページ
 友達からこの本の存在を知り即決で東京まで行き紀伊國屋書店で買いました。まだまだ初学者ですが頑張ります。
-作成途中です...
+## 環境
+chrome book + github codespaces + docker + vnc転送です。
