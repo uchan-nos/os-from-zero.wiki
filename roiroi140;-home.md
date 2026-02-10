@@ -4,3 +4,4 @@
 chrome book + github codespaces + docker + vnc転送です。
 ## ページ
 * [[run_qemu.shの改造|roiroi140;-run_qemu.shの改造]]
+* [[USBにefiファイルやelfファイルをコピーするスクリプト|roiroi140;USBにefiファイルやelfファイルをコピーするスクリプト]]
