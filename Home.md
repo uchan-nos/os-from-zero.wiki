@@ -36,6 +36,7 @@ GitHub Wiki の仕様で、半角空白は自動的に「-」に変換されま�
 - [[maeharin|maeharin;-home]]
 - [[three|three]]
 - [[roiroi140|roiroi140;-home]]
+- [[uyuki234|uyuki234;-home]]
 ## FAQ
 
 [よくある質問と回答はこちら](https://zero.osdev.jp/faq.html)
