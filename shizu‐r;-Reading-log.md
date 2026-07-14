@@ -16,3 +16,4 @@ $HOME/osbook/day01/cにあるhello.cを利用する。hello.cをClangとLLDで�
 ・CPUがBOOTX64.EFIの内容を直接読んでHello Worldを表示したのではなくUEFI BIOSがBOOTX64.EFIの内容を読みそれを実行している。
 ・PCを起動した後、CPUがBIOSに格納されている機械語命令を実行する。その機械語命令の中にはPCの初期化の後ストレージを探索する仕様になっており、探索中にEFI/BOOT/BOOTX64.EFIを発見したらその時点でBIOSの実行を中止しBOOTX64.EFIの内容を実行する。
 C言語をコンパイルする際に指定するオプション、「-target x86_64-pc-win32-coff」は、リンクの際にリンカが要求するファイル形式に合わせるためのもの。
+同じくリンクする際に指定するオプション、「/subsystem:efi_application」は、Windows用のPEファイルとUEFI用のPEファイルの違いを考慮してUEFI用のPEファイルを生成してくれるオプション。
